@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "RETRY_LOAD_AMPLIFICATION",
+  "version": "1.0.0",
+  "title": "Failure handling amplifies dependency load",
+  "description": "Unbounded or synchronized retries against a struggling dependency add more load exactly when it is least able to handle it, turning a partial failure into a wider outage.",
+  "families": [
+    "RELIABILITY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "Guidance on remote dependency handling documents that naive retry logic without backoff and jitter is a recurring cause of retry storms that amplify an existing failure into a larger one.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Bounding retry counts and concurrency, and adding backoff with jitter, keeps failure handling from adding load to an already-struggling dependency.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "REL-003"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

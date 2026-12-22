@@ -1,0 +1,100 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "DAT-006",
+  "version": "1.0.0",
+  "title": "Protected Transit Between Components",
+  "summary": "Name the hops that carry data worth protecting, state what protects each one, verify the far end is the intended one, and refuse an unprotected fallback.",
+  "status": "review",
+  "categories": ["DATA", "CHANGE"],
+  "applies_when": { "any": [
+    { "characteristic": "SENSITIVE_DATA", "equals": true },
+    { "characteristic": "EXTERNAL_DEPENDENCY", "equals": true },
+    { "characteristic": "DATA_EXPORT", "equals": true }
+  ] },
+  "priority": 4,
+  "failure_modes": [{
+    "id": "UNPROTECTED_TRANSIT_BOUNDARY",
+    "title": "Data crosses a boundary without a confirmed protected path",
+    "description": "A hop between two components carries data over a path nobody chose, silently falls back to an unprotected one, or reaches an endpoint whose identity was never verified."
+  }],
+  "control_objective": "Name every hop that carries data worth protecting, state what protects it and how the far end is verified, and make an unprotected attempt fail rather than proceed.",
+  "questions": [
+    {
+      "id": "DAT-006-Q1",
+      "type": "scope",
+      "text": "Which connections carry data worth protecting, and what is at the far end of each?",
+      "why": "The service cannot tell which hops matter from the feature description. An internal hop between two services is as much a decision as a public one.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["DAT-006-R1"]
+    },
+    {
+      "id": "DAT-006-Q2",
+      "type": "choice",
+      "text": "What should happen when a protected connection cannot be established?",
+      "why": "This is the decision that makes the protection real. A fallback to an unprotected path turns a safeguard into a preference, and it usually happens on exactly the day something is wrong.",
+      "choices": ["fail_the_request", "retry_then_fail", "queue_and_alert", "not_decided_yet"],
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["DAT-006-R2"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "DAT-006-R1",
+      "statement": "Record every connection that carries data worth protecting, including internal service-to-service and background jobs, and state for each what protects it and how the far end's identity is verified.",
+      "severity": "high",
+      "observability_refs": ["TRANSIT_BOUNDARY_EVENT"],
+      "test_refs": ["TRANSIT_PROTECTION_TEST"]
+    },
+    {
+      "id": "DAT-006-R2",
+      "statement": "Make a failed protected connection take the confirmed failure path rather than continuing over an unprotected one, and record the failure without recording the payload.",
+      "severity": "critical",
+      "observability_refs": ["TRANSIT_BOUNDARY_EVENT"],
+      "test_refs": ["TRANSIT_DOWNGRADE_TEST"]
+    }
+  ],
+  "observability": {
+    "required_events": ["TRANSIT_BOUNDARY_EVENT"],
+    "required_fields": ["CORRELATION_ID", "SCOPE", "OUTCOME", "FAILURE_CLASS"],
+    "excluded_fields": ["RAW_DATA", "SECRET"]
+  },
+  "verification": {
+    "required_tests": [
+      {
+        "id": "TRANSIT_PROTECTION_TEST",
+        "description": "For each recorded connection, verify the protected path is the one used and that an endpoint failing identity verification is refused."
+      },
+      {
+        "id": "TRANSIT_DOWNGRADE_TEST",
+        "description": "Present a connection that cannot be protected and verify the confirmed failure path runs instead of an unprotected attempt succeeding."
+      }
+    ],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result"]
+  },
+  "prompt_template": "List every hop that carries data worth protecting before writing transport code. Do not add an unprotected fallback, a verification bypass, or a disabled certificate check to make a connection work. If the protected path cannot be established, take the confirmed failure path and say so.",
+  "evidence_refs": [
+    { "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0", "relationship": "authoritative_guidance" },
+    { "source_id": "GUIDANCE_LEAST_AUTHORITY", "relationship": "supporting_guidance" }
+  ],
+  "incident_pattern_refs": ["UNPROTECTED_TRANSIT_BOUNDARY"],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SC-8",
+      "control_title": "Transmission Confidentiality and Integrity",
+      "relationship": "partially_addresses",
+      "rationale": "Naming protected hops, verifying the far end, and refusing an unprotected fallback address a design boundary. They do not cover cryptographic algorithm selection, key distribution, or deployed configuration.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SC-23",
+      "control_title": "Session Authenticity",
+      "relationship": "partially_addresses",
+      "rationale": "Verifying the far end before sending addresses session authenticity at the design boundary only; it does not cover session management or replay protection generally.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    }
+  ]
+}

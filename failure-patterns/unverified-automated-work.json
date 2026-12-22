@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNVERIFIED_AUTOMATED_WORK",
+  "version": "1.0.0",
+  "title": "An automated run is treated as finished without being checked",
+  "description": "An automated job, workflow, or agent completes and its output is accepted as correct and complete because it did not raise an error. Nothing states what a complete run means, nothing compares the result against a source of truth, and items the run skipped, duplicated, or got wrong are indistinguishable from items it handled correctly.",
+  "families": ["AUTOMATION", "RELIABILITY"],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2013 U.S. securities regulator's order found that an automated system was deployed and left running while producing a very large volume of unintended activity, and that the operator's controls did not detect and stop the behaviour before substantial losses accrued.",
+      "source_refs": ["INC_PROD_DEPLOY_FAILURE_2012"]
+    },
+    {
+      "id": "DISCLOSED_FACT_2",
+      "kind": "disclosed_fact",
+      "statement": "A published national risk-management framework for artificial intelligence names validity and reliability as characteristics a trustworthy system must address, and treats measurement of whether a system performed as intended as an ongoing obligation rather than a launch-time one.",
+      "source_refs": ["GUIDANCE_NIST_AI_RMF_1_0"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "Established control catalogues treat information integrity and continuous monitoring as named controls distinct from availability, which supports checking that automated output is correct as an obligation separate from checking that the job ran.",
+      "source_refs": ["GUIDANCE_NIST_SP_800_53_5_2_0"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Where an operation may be retried, a request identity that makes repeats safe is what separates a re-run from a duplicate, so completeness and duplicate-freedom are properties of the same design decision.",
+      "source_refs": ["RESEARCH_IDEMPOTENCY"]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever a batch, sync, import, reconciliation, or agent run reports success without stating what it processed — a nightly export that silently drops rows, a bulk update that skips locked records, an invoice run that pays the same invoice twice. It is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": ["GUIDANCE_AUTOMATION"]
+    }
+  ],
+  "control_implications": ["AUT-004"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The cited regulatory record describes findings about the referenced organization's own incident; it is not evidence about any other organization.",
+    "A completeness and accuracy check confirms that a run matched its stated expectation. It does not establish that the expectation itself was the right one, and it does not make the underlying data correct."
+  ]
+}

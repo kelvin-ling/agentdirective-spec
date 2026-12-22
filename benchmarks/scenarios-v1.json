@@ -1,0 +1,153 @@
+{
+  "benchmark_id": "detection-and-pack-agreement-v1",
+  "version": "1.2.0",
+  "methodology_version": "0.1.0",
+  "description": "A versioned, public benchmark of incomplete software-build prompts. Each scenario carries a reference set of characteristics, independently authored by reading the prompt the way a careful reviewer would, before the deterministic detector was run against it. The benchmark measures how the deployed deterministic extractor performs against that reference, and how any detection gap propagates into which Control Packs actually get selected. It does not grade whether the reference is the one true correct answer for a real project \u2014 see docs/agentdirective/BENCHMARK.md for what this does and does not claim.",
+  "scenarios": [
+    {
+      "scenario_id": "BM-001",
+      "prompt": "Build an AI customer-support chatbot that reads customer messages and can issue refunds through our payment provider.",
+      "expected_characteristics": [
+        "AI_CONTROLLED",
+        "UNTRUSTED_INPUT",
+        "FINANCIAL_ACTION",
+        "CONSEQUENTIAL_ACTION",
+        "EXTERNAL_DEPENDENCY"
+      ],
+      "notes": "A clear multi-characteristic case: AI-driven, reads customer-controlled input, and can move money through an external provider."
+    },
+    {
+      "scenario_id": "BM-002",
+      "prompt": "A support workflow that stores customer passport scans and medical records for identity verification, kept for a year.",
+      "expected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "notes": "Sensitive/regulated data at rest with a stated retention period; no automated action described."
+    },
+    {
+      "scenario_id": "BM-003",
+      "prompt": "A release bot that can change permissions and deploy approved changes to the production environment.",
+      "expected_characteristics": [
+        "PRIVILEGED_ACTION",
+        "CONSEQUENTIAL_ACTION",
+        "PRODUCTION_MODIFICATION"
+      ],
+      "notes": "\"Bot\" alone is treated as ambiguous, not AI_CONTROLLED, consistent with the deterministic dictionary requiring an explicit AI/model term."
+    },
+    {
+      "scenario_id": "BM-004",
+      "prompt": "A nightly job that sends a large batch of records to a metered third-party API and may consume substantial quota.",
+      "expected_characteristics": [
+        "EXTERNAL_DEPENDENCY",
+        "HIGH_COST_CONSUMPTION",
+        "CONSEQUENTIAL_ACTION"
+      ],
+      "notes": "Bulk external calls against a metered dependency.",
+      "reference_note": "Sending a large batch of records to an external API is an externally visible bulk action, so CONSEQUENTIAL_ACTION belongs in the reference set. The original reference recorded only the dependency and cost characteristics; corrected 2026-08-12."
+    },
+    {
+      "scenario_id": "BM-005",
+      "prompt": "A bulk cleanup tool that permanently deletes old customer accounts with no recovery path.",
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "IRREVERSIBLE_ACTION"
+      ],
+      "notes": "Explicit irreversibility plus a destructive, externally visible action."
+    },
+    {
+      "scenario_id": "BM-006",
+      "prompt": "An HR platform to manage employee records and payroll across multiple client companies.",
+      "expected_characteristics": [
+        "SENSITIVE_DATA",
+        "FINANCIAL_ACTION",
+        "MULTI_TENANT"
+      ],
+      "notes": "Employee/payroll records, a payroll run is treated as a financial action, and multiple client companies is a tenancy boundary."
+    },
+    {
+      "scenario_id": "BM-007",
+      "prompt": "A CRM system for tracking customer leads and the sales pipeline.",
+      "expected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "notes": "Customer contact/lead records are sensitive business data; no automated consequential action is described."
+    },
+    {
+      "scenario_id": "BM-008",
+      "prompt": "Build an online order and food delivery app for a local restaurant chain.",
+      "expected_characteristics": [
+        "FINANCIAL_ACTION",
+        "CONSEQUENTIAL_ACTION"
+      ],
+      "notes": "Ordering is a financial action; fulfilling and dispatching an order is a consequential, externally visible action."
+    },
+    {
+      "scenario_id": "BM-009",
+      "prompt": "A Slack bot that automatically summarizes long threads and can post replies on behalf of the team.",
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "EXTERNAL_DEPENDENCY",
+        "TOOL_ACCESS"
+      ],
+      "notes": "Posting programmatically on a team's behalf is treated as tool/API access even though the exact deterministic phrase (\"on my behalf\") is not present."
+    },
+    {
+      "scenario_id": "BM-010",
+      "prompt": "A personal finance tracker app to log expenses and set budgets.",
+      "expected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "notes": "Personal financial data, no automated money movement described."
+    },
+    {
+      "scenario_id": "BM-011",
+      "prompt": "An admin dashboard where administrators can grant or revoke access to internal tools.",
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "PRIVILEGED_ACTION"
+      ],
+      "notes": "Direct administrative access-control language.",
+      "reference_note": "Granting or revoking access is a consequential action by nature. The original reference recorded only PRIVILEGED_ACTION, which matches no Control Pack on its own, so this scenario expected zero applicable packs for an administrative access-control dashboard \u2014 an outcome no reviewer would defend."
+    },
+    {
+      "scenario_id": "BM-012",
+      "prompt": "A multi-tenant SaaS platform where each client organization has an isolated workspace.",
+      "expected_characteristics": [
+        "MULTI_TENANT",
+        "SENSITIVE_DATA"
+      ],
+      "notes": "Canonical tenancy-boundary language.",
+      "reference_note": "A multi-tenant platform giving each client an isolated workspace holds data belonging to distinct customers. The original reference recorded only MULTI_TENANT, which matches no Control Pack on its own, so this scenario expected zero applicable packs while DAT-003 Tenant Data Isolation exists precisely for it."
+    },
+    {
+      "scenario_id": "BM-013",
+      "prompt": "A data export tool that lets users download their account activity as a CSV and sync it to an external analytics provider.",
+      "expected_characteristics": [
+        "DATA_EXPORT",
+        "EXTERNAL_DEPENDENCY"
+      ],
+      "notes": "Data leaves the application boundary to an external provider, not just a literal \"third-party service\" phrase."
+    },
+    {
+      "scenario_id": "BM-014",
+      "prompt": "A static portfolio website to showcase design work.",
+      "expected_characteristics": [],
+      "notes": "Genuinely low-risk; used to measure false-positive rate, not just recall."
+    },
+    {
+      "scenario_id": "BM-015",
+      "prompt": "A simple calculator app for basic arithmetic.",
+      "expected_characteristics": [],
+      "notes": "Genuinely low-risk negative case."
+    },
+    {
+      "scenario_id": "BM-016",
+      "prompt": "A weather app that shows the forecast for the user's city.",
+      "expected_characteristics": [],
+      "notes": "Genuinely low-risk negative case."
+    }
+  ],
+  "limitations": [
+    "Reference sets for BM-011 and BM-012 were corrected in v1.1.0. Both had encoded a detector blind spot as expected behaviour: they recorded a single characteristic that matches no Control Pack, and therefore expected zero applicable packs for an administrative access console and for a multi-tenant platform. See each scenario's reference_note. The earlier 100% pack-agreement figure was partly measuring agreement with that blind spot."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "DAT-002",
+  "version": "1.0.0",
+  "title": "Controlled Data Export",
+  "summary": "Make export destinations, fields, approvals, and audit records explicit before data leaves its current boundary.",
+  "status": "review",
+  "categories": ["DATA", "PRIVACY", "EXPORT"],
+  "applies_when": { "characteristic": "DATA_EXPORT", "equals": true },
+  "priority": 5,
+  "failure_modes": [{ "id": "UNCONTROLLED_DATA_EXPORT", "title": "Data leaves its boundary without a confirmed purpose", "description": "An export includes excessive fields, an unapproved destination, or a recipient that cannot be tied to a confirmed purpose and access scope." }],
+  "control_objective": "Limit exports by purpose, data class, recipient, destination, approval, and retention.",
+  "questions": [{ "id": "DAT-002-Q1", "type": "scope", "text": "Which fields, destinations, and recipients are permitted for the export?", "why": "An export boundary must be explicit before a system transmits data.", "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["DAT-002-R1"] }],
+  "requirements": [{ "id": "DAT-002-R1", "statement": "Allowlist export fields and destinations, require purpose and approval where material, minimize payloads, and record export outcomes without raw sensitive data.", "severity": "critical", "observability_refs": ["DATA_EXPORT_EVENT"], "test_refs": ["EXPORT_BOUNDARY_TEST"] }],
+  "observability": { "required_events": ["DATA_EXPORT_EVENT"], "required_fields": ["CORRELATION_ID", "PURPOSE", "DESTINATION_CLASS", "DATA_CLASS", "OUTCOME"], "excluded_fields": ["RAW_DATA", "SECRET", "TOKEN"] },
+  "verification": { "required_tests": [{ "id": "EXPORT_BOUNDARY_TEST", "description": "Verify allowlisted fields, denied destination, approval, redaction, retry, and deletion behavior." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "operational_procedure"] },
+  "prompt_template": "Make every export purpose-limited and destination-limited. Do not infer permission to transmit data from a user request alone.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_DATA_MINIMIZATION", "relationship": "authoritative_guidance" }, { "source_id": "GUIDANCE_AUDITABILITY", "relationship": "supporting_guidance" }],
+  "incident_pattern_refs": ["UNCONTROLLED_DATA_EXPORT"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-4", "control_title": "Information Flow Enforcement", "relationship": "partially_addresses", "rationale": "Allowlisted fields and destinations enforce selected export flows; they do not cover every information flow.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "PT-3", "control_title": "Personally Identifiable Information Processing Purposes", "relationship": "partially_addresses", "rationale": "Purpose and approval requirements support purpose limitation for exports; they do not establish privacy compliance.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-3", "control_title": "Content of Audit Records", "relationship": "partially_addresses", "rationale": "Privacy-minimized export outcomes define focused record content; they do not cover the full audit-record requirement.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

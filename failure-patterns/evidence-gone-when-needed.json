@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "EVIDENCE_GONE_WHEN_NEEDED",
+  "version": "1.0.0",
+  "title": "The record you need is gone, or the person involved could change it",
+  "description": "The system records the right events, and then the record cannot answer the question anyone actually asks. It rolled over after a few days while the problem went unnoticed for weeks. It lives in the same place as the thing it describes, so losing one loses both. Or the account that performed the action can edit or delete the line describing it, which makes the record evidence of nothing in the one case where it matters most. Recording an event and being able to rely on it later are two different decisions, and only the first is usually made.",
+  "families": ["OBSERVABILITY", "AUDIT"],
+  "evidence_layers": [
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "A published control catalog treats protection of audit information and audit record retention as control areas separate from deciding which events to log, which supports treating survival and integrity as their own decisions rather than properties a logging system supplies by default.",
+      "source_refs": ["GUIDANCE_AUDITABILITY", "GUIDANCE_NIST_SP_800_53_5_2_0"]
+    },
+    {
+      "id": "DISCLOSED_FACT_2",
+      "kind": "disclosed_fact",
+      "statement": "A 2024 U.S. government review of a cloud email intrusion reported that the absence of certain logging and evidence made aspects of the intrusion difficult to establish after the fact.",
+      "source_refs": ["INC_TOKEN_FORGERY_INTRUSION_2023"]
+    },
+    {
+      "id": "ANALOGY_3",
+      "kind": "analogy",
+      "statement": "A comparable failure class appears where a single compromised account reaches further than expected: if that account's authority also covers the records of its own activity, the reach includes the account of what happened. This is offered as a comparable pattern, not as a claim about the cause of any specific incident.",
+      "source_refs": ["INC_PRIVILEGED_CREDENTIAL_BREACH_2022"]
+    }
+  ],
+  "control_implications": ["OBS-004"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The cited records describe findings about the referenced organizations' own events; they are not evidence about any other organization.",
+    "Stating a retention period and a separation of authority records an intended design; it does not demonstrate that the deployed system enforces either.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

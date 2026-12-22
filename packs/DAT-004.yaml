@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "DAT-004",
+  "version": "1.0.0",
+  "title": "Retention and Deletion Boundary",
+  "summary": "Require an explicit retention purpose, deletion trigger, and verification path for sensitive data and irreversible deletion.",
+  "status": "review",
+  "categories": ["DATA", "PRIVACY", "RECOVERY"],
+  "applies_when": { "all": [{ "characteristic": "SENSITIVE_DATA", "equals": true }, { "characteristic": "IRREVERSIBLE_ACTION", "equals": true }] },
+  "priority": 5,
+  "failure_modes": [{ "id": "UNBOUNDED_RETENTION", "title": "Sensitive data remains beyond its confirmed purpose", "description": "Retention or deletion is implicit, incomplete across copies, or impossible to verify without a clear trigger and evidence." }],
+  "control_objective": "Define purpose, retention trigger, deletion scope, exception handling, and evidence for sensitive data lifecycle operations.",
+  "questions": [{ "id": "DAT-004-Q1", "type": "choice", "text": "What deletion trigger and verification path applies to this data?", "why": "The system must not invent a retention period or imply deletion is complete without evidence.", "choices": ["user_or_tenant_request", "purpose_or_contract_end", "not_decided_yet"], "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["DAT-004-R1"] }],
+  "requirements": [{ "id": "DAT-004-R1", "statement": "Define retention and deletion triggers, cover replicas and derived copies, record exceptions, and provide evidence for deletion outcomes.", "severity": "high", "observability_refs": ["DATA_LIFECYCLE_EVENT"], "test_refs": ["RETENTION_DELETION_TEST"] }],
+  "observability": { "required_events": ["DATA_LIFECYCLE_EVENT"], "required_fields": ["CORRELATION_ID", "DATA_CLASS", "TRIGGER", "SCOPE", "OUTCOME"], "excluded_fields": ["RAW_DATA", "SECRET"] },
+  "verification": { "required_tests": [{ "id": "RETENTION_DELETION_TEST", "description": "Verify retention trigger, deletion across copies, exception handling, retry, and evidence of completion." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "operational_procedure"] },
+  "prompt_template": "Preserve unresolved retention and deletion decisions. Do not claim deletion is complete without evidence across the defined scope.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_DATA_MINIMIZATION", "relationship": "authoritative_guidance" }, { "source_id": "GUIDANCE_AUDITABILITY", "relationship": "supporting_guidance" }],
+  "incident_pattern_refs": ["UNBOUNDED_RETENTION"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-12", "control_title": "Information Management and Retention", "relationship": "partially_addresses", "rationale": "Retention, deletion triggers, replicas, and evidence address a defined lifecycle boundary; they do not cover all information management.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "MP-6", "control_title": "Media Sanitization", "relationship": "informs", "rationale": "Deletion across copies informs sanitization considerations; it does not establish media-sanitization compliance.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "PT-5", "control_title": "Processing Personally Identifiable Information", "relationship": "partially_addresses", "rationale": "Lifecycle triggers and exception handling support controlled PII processing; they do not establish privacy compliance.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

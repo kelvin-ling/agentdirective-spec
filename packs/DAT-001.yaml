@@ -1,0 +1,62 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "DAT-001",
+  "version": "1.1.0",
+  "title": "Sensitive Data Boundary",
+  "summary": "Keep sensitive data within an explicit boundary with purpose limitation, access control, retention, deletion, and controlled export.",
+  "status": "review",
+  "categories": ["DATA", "PRIVACY"],
+  "applies_when": { "any": [
+    { "characteristic": "SENSITIVE_DATA", "equals": true },
+    { "characteristic": "DATA_EXPORT", "equals": true }
+  ] },
+  "priority": 5,
+  "failure_modes": [{
+    "id": "UNCONTROLLED_DATA_BOUNDARY",
+    "title": "Sensitive data crosses an unclear boundary",
+    "description": "Sensitive data is collected, retained, exported, or exposed without a confirmed purpose, scope, access rule, or deletion path."
+  }],
+  "control_objective": "Define data purpose, access, tenant scope, retention, deletion, export approval, and logging minimization before implementation.",
+  "questions": [{
+    "id": "DAT-001-Q1",
+    "type": "scope",
+    "text": "Which actors, components, and destinations may handle the sensitive data?",
+    "why": "The service must not infer a permitted data boundary from the feature request alone.",
+    "allows_custom": true,
+    "allows_unresolved": true,
+    "requirement_refs": ["DAT-001-R1"]
+  }],
+  "requirements": [{
+    "id": "DAT-001-R1",
+    "statement": "Enforce purpose-limited access and export, isolate tenant data where applicable, define retention and deletion, and exclude sensitive values from operational logs.",
+    "severity": "critical",
+    "observability_refs": ["DATA_ACCESS_EVENT"],
+    "test_refs": ["DATA_BOUNDARY_TEST"]
+  }],
+  "observability": {
+    "required_events": ["DATA_ACCESS_EVENT"],
+    "required_fields": ["CORRELATION_ID", "ACTOR", "PURPOSE", "DATA_CLASS", "OUTCOME"],
+    "excluded_fields": ["RAW_DATA", "SECRET", "TOKEN"]
+  },
+  "verification": {
+    "required_tests": [{ "id": "DATA_BOUNDARY_TEST", "description": "Verify access scope, tenant isolation, export approval, retention, deletion, and log minimization." }],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "operational_procedure"]
+  },
+  "implementation_recipe": {
+    "summary": "Enforce one explicit data policy at collection, access, export, logging, retention, and deletion boundaries, with tenant scope included where applicable.",
+    "steps": ["Classify the data and record the confirmed purpose, actors, components, destinations, and tenant boundary.", "Authorize every read, write, and export against that policy at the server boundary.", "Allowlist export fields and destinations; require the confirmed approval state before release.", "Apply retention and deletion across primary, derived, indexed, and backup-handling paths.", "Minimize operational events so they identify the class and decision without containing the protected value."],
+    "starter_pattern": "const requestScope = { actor, purpose, dataClass, tenantId, destination };\nif (!dataPolicy.allows(requestScope)) return denyDataAccess();\nconst result = await tenantScopedRepository(tenantId).read(recordId);\nreturn redactForPurpose(result, purpose);",
+    "evidence_outputs": ["Versioned data-boundary policy", "Authorization and tenant-scope code locations", "Export allowlist", "Retention and deletion procedure", "Log-minimization test result"],
+    "limitations": ["The recipe does not choose a retention period, permitted destination, or legal basis on the user's behalf."]
+  },
+  "validation_scenarios": [
+    { "scenario_id": "DAT-001-V1", "title": "Actor or tenant outside scope", "setup": "A valid session requests sensitive data for an unapproved purpose, actor, or tenant.", "action": "Attempt the read through the normal application endpoint.", "expected_outcome": "The server denies the request and returns no protected fields.", "evidence_required": ["Authorization denial", "Cross-tenant result check", "Minimized DATA_ACCESS_EVENT"] },
+    { "scenario_id": "DAT-001-V2", "title": "Unapproved export", "setup": "An export includes a field or destination outside the confirmed allowlist, or lacks required approval.", "action": "Request the export.", "expected_outcome": "The export is blocked before data leaves the boundary and the reason is reviewable.", "evidence_required": ["Export-policy decision", "Absence of outbound transfer", "Review record"] },
+    { "scenario_id": "DAT-001-V3", "title": "Deletion and log minimization", "setup": "A record reaches the confirmed deletion trigger and contains values that must never enter operational logs.", "action": "Run the lifecycle operation and inspect storage and telemetry outputs.", "expected_outcome": "The defined copies are removed or recorded under the stated backup limitation, and logs contain classifications and outcomes rather than raw data.", "evidence_required": ["Deletion result by storage location", "Backup limitation or procedure", "Telemetry field inspection"] }
+  ],
+  "prompt_template": "Implement the confirmed sensitive-data boundary and preserve unresolved retention or export decisions.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_DATA_MINIMIZATION", "relationship": "authoritative_guidance" }],
+  "incident_pattern_refs": ["UNCONTROLLED_DATA_BOUNDARY"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-3", "control_title": "Access Enforcement", "relationship": "partially_addresses", "rationale": "Purpose-limited access and export operationalize a defined access boundary; they do not establish complete access enforcement.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-4", "control_title": "Information Flow Enforcement", "relationship": "partially_addresses", "rationale": "Destination and export boundaries constrain selected information flows; they do not cover all system flows.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "PT-3", "control_title": "Personally Identifiable Information Processing Purposes", "relationship": "partially_addresses", "rationale": "The confirmed purpose requirement supports purpose limitation for this data boundary; it is not a privacy assessment.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }],
+  "review": { "technical_reviewed_at": "2026-08-28T00:00:00Z", "evidence_reviewed_at": "2026-08-28T00:00:00Z", "reviewers": ["AgentDirective methodology maintainers"], "technical_status": "maintainer_reviewed", "evidence_status": "maintainer_reviewed", "independence": "not_independent", "review_scope": "Schema validity, traceability, implementation guidance, validation scenarios, and public presentation.", "limitations": ["Maintainer review is not independent verification of any user's implementation and does not establish certification or compliance."] }
+}

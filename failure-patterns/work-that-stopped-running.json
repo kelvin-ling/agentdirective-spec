@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "WORK_THAT_STOPPED_RUNNING",
+  "version": "1.0.0",
+  "title": "Scheduled work stops happening and nothing says so",
+  "description": "A nightly job, a queue worker, a sync or a reconciliation stops running. The schedule was removed, the worker died, a credential expired, an upstream change made the trigger never fire. Nothing fails, because nothing runs: there is no error to route, no failed run to count, no exception to surface. Every alarm the system has is attached to work happening badly, and none to work not happening at all. The gap is usually found by a person noticing that something downstream is stale, days or weeks later.",
+  "families": ["AUTOMATION", "RELIABILITY"],
+  "evidence_layers": [
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "A published control catalog treats continuous monitoring and system monitoring as control areas concerned with whether expected activity is occurring, not only with detecting errors in activity that occurs. That distinction supports giving absent work its own signal.",
+      "source_refs": ["GUIDANCE_NIST_SP_800_53_5_2_0", "GUIDANCE_AUDITABILITY"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Guidance on remote dependency failure handling describes bounded retries and timeouts for calls that fail or hang. A run that is never triggered produces neither, so the same handling does not detect it, which is why a separate expectation of when work should have happened is needed.",
+      "source_refs": ["GUIDANCE_RELIABILITY"]
+    },
+    {
+      "id": "ANALOGY_3",
+      "kind": "analogy",
+      "statement": "A comparable failure class appears where an automated process runs at scale without a check that its result matched what was expected. The shared shape is that the system's own signals report on the path taken and say nothing about the path not taken. This is offered as a comparable pattern, not as a claim about the cause of any specific incident.",
+      "source_refs": ["GUIDANCE_AUTOMATION"]
+    }
+  ],
+  "control_implications": ["AUT-005"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Stating when work is expected records an intended schedule; it does not demonstrate that the deployed system raises a signal when the work is absent.",
+    "A staleness signal reports that expected work did not happen. It does not establish that the work, when it does happen, is correct -- that is a separate concern.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

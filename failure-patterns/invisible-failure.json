@@ -1,0 +1,53 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "INVISIBLE_FAILURE",
+  "version": "1.0.0",
+  "title": "Something is broken and nobody finds out until a customer says so",
+  "description": "Errors are caught and swallowed, a queue backs up without a threshold, a scheduled job stops running, or a dependency degrades \u2014 and none of it reaches a person, because nothing states which conditions are worth telling someone about, who is told, or how quickly.",
+  "families": [
+    "OBSERVABILITY",
+    "RELIABILITY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2017 vendor postmortem for a large storage-service disruption described the operator's own status tooling depending on the affected service, so the disruption impaired the ability to communicate about the disruption.",
+      "source_refs": [
+        "INC_STORAGE_CAPACITY_OUTAGE_2017"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "Established control catalogues treat system monitoring, audit-record review, and incident handling as separate named controls, which supports treating detection, the review that turns a signal into a finding, and the response as distinct obligations.",
+      "source_refs": [
+        "GUIDANCE_AUDITABILITY"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Published reliability guidance treats timeouts and retries as expected conditions to be handled deliberately, which supports distinguishing a handled failure from a hidden one.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever a failure has somewhere to go but nobody to tell \u2014 a nightly job that silently stopped weeks ago, a dead-letter queue nobody reads, a retry loop that hides a permanent error. It is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "OBS-003"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The cited postmortem describes the referenced vendor's own event; it is not evidence about any other provider.",
+    "Being alerted is not the same as being able to respond. A notification path does not establish that anyone is available to act on it."
+  ]
+}

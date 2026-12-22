@@ -1,0 +1,702 @@
+{
+  "benchmark_id": "detection-and-pack-agreement-v1",
+  "characteristic_detection": {
+    "mean_precision": 1.0,
+    "mean_recall": 1.0
+  },
+  "directive_compilation": {
+    "unresolved_preserved_rate": 1.0,
+    "valid_rate": 1.0
+  },
+  "limitations": [
+    "Reference characteristics are independently authored per scenario, not derived from a survey of real projects or independent adjudicators; treat this as a versioned baseline for reproducibility and regression detection, not ground truth about any real system.",
+    "Recall and precision measure agreement with the reference set, not whether a Control Pack was the objectively correct safeguard for a hypothetical real project.",
+    "The scenario set is small (see scenario_count) and intentionally covers a range of taxonomy categories rather than a statistically representative sample of real prompts."
+  ],
+  "methodology_version": "0.1.0",
+  "pack_agreement": {
+    "exact_match_rate": 1.0,
+    "mean_jaccard": 1.0
+  },
+  "scenario_count": 16,
+  "scenarios": [
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 5
+      },
+      "detected_applicable_packs": [
+        "AI-001",
+        "AUT-001",
+        "INP-001",
+        "AI-004",
+        "AUT-004",
+        "CHG-003",
+        "DAT-006",
+        "INP-002",
+        "OBS-001",
+        "REL-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "detected_characteristics": [
+        "AI_CONTROLLED",
+        "CONSEQUENTIAL_ACTION",
+        "EXTERNAL_DEPENDENCY",
+        "FINANCIAL_ACTION",
+        "UNTRUSTED_INPUT"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "AI-001",
+        "AUT-001",
+        "INP-001",
+        "AI-004",
+        "AUT-004",
+        "CHG-003",
+        "DAT-006",
+        "INP-002",
+        "OBS-001",
+        "REL-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "expected_characteristics": [
+        "AI_CONTROLLED",
+        "CONSEQUENTIAL_ACTION",
+        "EXTERNAL_DEPENDENCY",
+        "FINANCIAL_ACTION",
+        "UNTRUSTED_INPUT"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 18,
+      "scenario_id": "BM-001",
+      "unresolved_decision_count": 18,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 1
+      },
+      "detected_applicable_packs": [
+        "DAT-001",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "detected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "DAT-001",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "expected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 12,
+      "scenario_id": "BM-002",
+      "unresolved_decision_count": 12,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 3
+      },
+      "detected_applicable_packs": [
+        "AUT-001",
+        "CHG-001",
+        "IDN-004",
+        "OBS-002",
+        "AUT-004",
+        "CHG-003",
+        "IDN-005",
+        "OBS-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004",
+        "REL-004"
+      ],
+      "detected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "PRIVILEGED_ACTION",
+        "PRODUCTION_MODIFICATION"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "AUT-001",
+        "CHG-001",
+        "IDN-004",
+        "OBS-002",
+        "AUT-004",
+        "CHG-003",
+        "IDN-005",
+        "OBS-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004",
+        "REL-004"
+      ],
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "PRIVILEGED_ACTION",
+        "PRODUCTION_MODIFICATION"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 18,
+      "scenario_id": "BM-003",
+      "unresolved_decision_count": 18,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 3
+      },
+      "detected_applicable_packs": [
+        "AUT-001",
+        "AUT-003",
+        "AUT-004",
+        "CHG-003",
+        "DAT-006",
+        "OBS-001",
+        "REL-001",
+        "REL-003",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "detected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "EXTERNAL_DEPENDENCY",
+        "HIGH_COST_CONSUMPTION"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "AUT-001",
+        "AUT-003",
+        "AUT-004",
+        "CHG-003",
+        "DAT-006",
+        "OBS-001",
+        "REL-001",
+        "REL-003",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "EXTERNAL_DEPENDENCY",
+        "HIGH_COST_CONSUMPTION"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 16,
+      "scenario_id": "BM-004",
+      "unresolved_decision_count": 16,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 2
+      },
+      "detected_applicable_packs": [
+        "AUT-001",
+        "AUT-002",
+        "AUT-004",
+        "CHG-003",
+        "OBS-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "detected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "IRREVERSIBLE_ACTION"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "AUT-001",
+        "AUT-002",
+        "AUT-004",
+        "CHG-003",
+        "OBS-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "IRREVERSIBLE_ACTION"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 12,
+      "scenario_id": "BM-005",
+      "unresolved_decision_count": 12,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 3
+      },
+      "detected_applicable_packs": [
+        "AUT-001",
+        "DAT-001",
+        "DAT-003",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "detected_characteristics": [
+        "FINANCIAL_ACTION",
+        "MULTI_TENANT",
+        "SENSITIVE_DATA"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "AUT-001",
+        "DAT-001",
+        "DAT-003",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "expected_characteristics": [
+        "FINANCIAL_ACTION",
+        "MULTI_TENANT",
+        "SENSITIVE_DATA"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 14,
+      "scenario_id": "BM-006",
+      "unresolved_decision_count": 14,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 1
+      },
+      "detected_applicable_packs": [
+        "DAT-001",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "detected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "DAT-001",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "expected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 12,
+      "scenario_id": "BM-007",
+      "unresolved_decision_count": 12,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 2
+      },
+      "detected_applicable_packs": [
+        "AUT-001",
+        "AUT-004",
+        "CHG-003",
+        "OBS-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "detected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "FINANCIAL_ACTION"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "AUT-001",
+        "AUT-004",
+        "CHG-003",
+        "OBS-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "FINANCIAL_ACTION"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 11,
+      "scenario_id": "BM-008",
+      "unresolved_decision_count": 11,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 3
+      },
+      "detected_applicable_packs": [
+        "AUT-001",
+        "IDN-001",
+        "AUT-004",
+        "CHG-003",
+        "DAT-006",
+        "OBS-001",
+        "REL-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "detected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "EXTERNAL_DEPENDENCY",
+        "TOOL_ACCESS"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "AUT-001",
+        "IDN-001",
+        "AUT-004",
+        "CHG-003",
+        "DAT-006",
+        "OBS-001",
+        "REL-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "EXTERNAL_DEPENDENCY",
+        "TOOL_ACCESS"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 15,
+      "scenario_id": "BM-009",
+      "unresolved_decision_count": 15,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 1
+      },
+      "detected_applicable_packs": [
+        "DAT-001",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "detected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "DAT-001",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "expected_characteristics": [
+        "SENSITIVE_DATA"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 12,
+      "scenario_id": "BM-010",
+      "unresolved_decision_count": 12,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 2
+      },
+      "detected_applicable_packs": [
+        "AUT-001",
+        "IDN-004",
+        "AUT-004",
+        "CHG-003",
+        "IDN-005",
+        "OBS-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "detected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "PRIVILEGED_ACTION"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "AUT-001",
+        "IDN-004",
+        "AUT-004",
+        "CHG-003",
+        "IDN-005",
+        "OBS-001",
+        "AUT-005",
+        "OBS-003",
+        "OBS-004"
+      ],
+      "expected_characteristics": [
+        "CONSEQUENTIAL_ACTION",
+        "PRIVILEGED_ACTION"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 15,
+      "scenario_id": "BM-011",
+      "unresolved_decision_count": 15,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 2
+      },
+      "detected_applicable_packs": [
+        "DAT-001",
+        "DAT-003",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "detected_characteristics": [
+        "MULTI_TENANT",
+        "SENSITIVE_DATA"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "DAT-001",
+        "DAT-003",
+        "DAT-006",
+        "DAT-007",
+        "IDN-005",
+        "DAT-005",
+        "OBS-004",
+        "REL-004"
+      ],
+      "expected_characteristics": [
+        "MULTI_TENANT",
+        "SENSITIVE_DATA"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 13,
+      "scenario_id": "BM-012",
+      "unresolved_decision_count": 13,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 2
+      },
+      "detected_applicable_packs": [
+        "DAT-001",
+        "DAT-002",
+        "DAT-006",
+        "REL-001",
+        "AUT-005",
+        "OBS-003"
+      ],
+      "detected_characteristics": [
+        "DATA_EXPORT",
+        "EXTERNAL_DEPENDENCY"
+      ],
+      "directive_valid": true,
+      "expected_applicable_packs": [
+        "DAT-001",
+        "DAT-002",
+        "DAT-006",
+        "REL-001",
+        "AUT-005",
+        "OBS-003"
+      ],
+      "expected_characteristics": [
+        "DATA_EXPORT",
+        "EXTERNAL_DEPENDENCY"
+      ],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 8,
+      "scenario_id": "BM-013",
+      "unresolved_decision_count": 8,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 0
+      },
+      "detected_applicable_packs": [],
+      "detected_characteristics": [],
+      "directive_valid": true,
+      "expected_applicable_packs": [],
+      "expected_characteristics": [],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 0,
+      "scenario_id": "BM-014",
+      "unresolved_decision_count": 0,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 0
+      },
+      "detected_applicable_packs": [],
+      "detected_characteristics": [],
+      "directive_valid": true,
+      "expected_applicable_packs": [],
+      "expected_characteristics": [],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 0,
+      "scenario_id": "BM-015",
+      "unresolved_decision_count": 0,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    },
+    {
+      "characteristic_score": {
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 0
+      },
+      "detected_applicable_packs": [],
+      "detected_characteristics": [],
+      "directive_valid": true,
+      "expected_applicable_packs": [],
+      "expected_characteristics": [],
+      "pack_set_exact_match": true,
+      "pack_set_jaccard": 1.0,
+      "requirement_count": 0,
+      "scenario_id": "BM-016",
+      "unresolved_decision_count": 0,
+      "unresolved_preserved": true,
+      "wrongly_confirmed_requirement_ids": []
+    }
+  ],
+  "snapshot_id": "BMS-2026-09-06-002",
+  "version": "1.2.0"
+}

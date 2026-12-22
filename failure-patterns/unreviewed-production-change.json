@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNREVIEWED_PRODUCTION_CHANGE",
+  "version": "1.0.0",
+  "title": "Production change deployed without a complete review boundary",
+  "description": "A change reaches production without confirmation that every target host or component actually received it, so the live system silently runs a mix of old and new logic.",
+  "families": [
+    "CHANGE_SAFETY",
+    "AUTOMATION"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2013 U.S. regulatory administrative order found that a 2012 production trading-system deployment left obsolete code active on one server because the update was not verified across all servers, and the resulting erroneous orders caused losses exceeding $460 million in 45 minutes.",
+      "source_refs": [
+        "INC_PROD_DEPLOY_FAILURE_2012"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Requiring confirmation that a change reached every target, and reviewing production changes before they take effect, reduces the chance that a partially applied deployment runs undetected.",
+      "source_refs": [
+        "GUIDANCE_AUTOMATION"
+      ]
+    }
+  ],
+  "control_implications": [
+    "CHG-001"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

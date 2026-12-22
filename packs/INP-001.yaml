@@ -1,0 +1,53 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "INP-001",
+  "version": "1.0.0",
+  "title": "Untrusted Input Handling",
+  "summary": "Validate, bound, and safely render content that people outside the system control, and keep it from reaching an interpreter, a privileged path, or another user unchecked.",
+  "status": "review",
+  "categories": ["DATA", "AUTOMATION"],
+  "applies_when": { "characteristic": "UNTRUSTED_INPUT", "equals": true },
+  "priority": 5,
+  "failure_modes": [{
+    "id": "UNCHECKED_UNTRUSTED_INPUT",
+    "title": "Content someone else controls is trusted by default",
+    "description": "Content submitted by a user, customer, partner, or automated caller is stored, rendered, or acted on without a validated shape, a size bound, or an output-encoding boundary, so it can reach an interpreter, another user's session, or a privileged code path."
+  }],
+  "control_objective": "Ensure content controlled by parties outside the system has a validated shape and bounded size on entry, is encoded for its destination on the way out, and cannot by itself widen the system's authority.",
+  "questions": [{
+    "id": "INP-001-Q1",
+    "type": "scope",
+    "text": "Which inputs come from outside the system, and what is each allowed to contain?",
+    "why": "Content the system did not author needs a stated shape and size before it is stored, rendered, or acted on; the system must not infer those limits for you.",
+    "allows_custom": true,
+    "allows_unresolved": true,
+    "requirement_refs": ["INP-001-R1"]
+  }],
+  "requirements": [{
+    "id": "INP-001-R1",
+    "statement": "Validate every externally controlled input against an explicit allowed shape and size, reject rather than coerce what does not conform, encode output for its destination, and ensure untrusted content cannot escalate authority or reach another tenant or user unchecked.",
+    "severity": "critical",
+    "observability_refs": ["INPUT_REJECTION_EVENT"],
+    "test_refs": ["UNTRUSTED_INPUT_TEST"]
+  }],
+  "observability": {
+    "required_events": ["INPUT_REJECTION_EVENT"],
+    "required_fields": ["CORRELATION_ID", "INPUT_SOURCE", "REJECTION_REASON", "OUTCOME"],
+    "excluded_fields": ["RAW_USER_CONTENT", "SECRET", "TOKEN"]
+  },
+  "verification": {
+    "required_tests": [{ "id": "UNTRUSTED_INPUT_TEST", "description": "Exercise oversize, malformed, wrong-type, and hostile-payload inputs, and confirm rejection, safe rendering, and that no authority is gained." }],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"]
+  },
+  "prompt_template": "Implement the confirmed input boundary. Validate shape and size on entry, reject rather than coerce, encode for the destination, and report any input path that cannot be bounded.",
+  "evidence_refs": [
+    { "source_id": "GUIDANCE_AI_CONTENT_BOUNDARY", "relationship": "authoritative_guidance" },
+    { "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0", "relationship": "authoritative_guidance" }
+  ],
+  "incident_pattern_refs": ["UNCHECKED_UNTRUSTED_INPUT"],
+  "control_mappings": [
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-10", "control_title": "Information Input Validation", "relationship": "partially_addresses", "rationale": "A confirmed allowed shape and size for externally controlled input is a focused form of input validation; it does not cover every information-input control in the family.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-15", "control_title": "Information Output Filtering", "relationship": "partially_addresses", "rationale": "Encoding untrusted content for its destination supports output filtering for this path; it does not establish a complete output-filtering program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SC-5", "control_title": "Denial-of-Service Protection", "relationship": "informs", "rationale": "Bounding input size limits one avenue of resource exhaustion; it is not a denial-of-service protection strategy on its own.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }
+  ]
+}

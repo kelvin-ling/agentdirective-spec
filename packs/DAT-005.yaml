@@ -1,0 +1,113 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "DAT-005",
+  "version": "1.0.0",
+  "title": "Record Accuracy and Correction",
+  "summary": "Decide how a wrong record about a person or an organization gets found and fixed, and make sure a correction reaches every copy that decisions are read from.",
+  "status": "review",
+  "categories": [
+    "DATA"
+  ],
+  "applies_when": {
+    "characteristic": "SENSITIVE_DATA",
+    "equals": true
+  },
+  "priority": 3,
+  "failure_modes": [
+    {
+      "id": "UNCORRECTABLE_RECORD",
+      "title": "A wrong record about a person cannot be found or fixed",
+      "description": "Records are created, copied between systems, and acted on with no stated way to locate every copy, no correction path, and no record of where a value came from, so one early error is reproduced by every decision that reads it."
+    }
+  ],
+  "control_objective": "Ensure a record that turns out to be wrong can be located, corrected by a named party, and propagated to the copies that decisions are read from, with the origin of a value recorded where a decision depends on it.",
+  "questions": [
+    {
+      "id": "DAT-005-Q1",
+      "type": "scope",
+      "text": "Who can correct a record when it turns out to be wrong, and where else does that correction have to reach?",
+      "why": "A fix that only lands in one place leaves the old value in the copy something else reads. Naming the copies is what makes the correction real.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": [
+        "DAT-005-R1"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "DAT-005-R1",
+      "statement": "Provide a correction path for the confirmed parties, propagate a correction to every named copy including caches, search indexes, and downstream systems, record when a value was corrected and by whom, and re-evaluate or flag any automated outcome that was derived from the superseded value.",
+      "severity": "moderate",
+      "observability_refs": [
+        "RECORD_CORRECTION_EVENT"
+      ],
+      "test_refs": [
+        "CORRECTION_PROPAGATION_TEST"
+      ]
+    }
+  ],
+  "observability": {
+    "required_events": [
+      "RECORD_CORRECTION_EVENT"
+    ],
+    "required_fields": [
+      "CORRELATION_ID",
+      "RECORD_REFERENCE",
+      "CHANGED_BY",
+      "FIELDS_CHANGED",
+      "OUTCOME"
+    ],
+    "excluded_fields": [
+      "RAW_USER_CONTENT",
+      "CUSTOMER_RECORD",
+      "SECRET"
+    ]
+  },
+  "verification": {
+    "required_tests": [
+      {
+        "id": "CORRECTION_PROPAGATION_TEST",
+        "description": "Correct a record that has been cached, indexed, and copied downstream, and confirm every named copy reflects the new value and the correction is recorded."
+      }
+    ],
+    "evidence_expected": [
+      "configuration_or_policy",
+      "implementation_location",
+      "test_result",
+      "operational_procedure"
+    ]
+  },
+  "prompt_template": "Implement the confirmed correction path and propagate a correction to every named copy. Record who corrected what and when, and report any automated outcome that cannot be re-evaluated after a correction.",
+  "evidence_refs": [
+    {
+      "source_id": "GUIDANCE_NIST_PRIVACY_FRAMEWORK_1_0",
+      "relationship": "authoritative_guidance"
+    },
+    {
+      "source_id": "GUIDANCE_DATA_MINIMIZATION",
+      "relationship": "authoritative_guidance"
+    }
+  ],
+  "incident_pattern_refs": [
+    "UNCORRECTABLE_RECORD"
+  ],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SI-18",
+      "control_title": "Personally Identifiable Information Quality Operations",
+      "relationship": "partially_addresses",
+      "rationale": "A correction path with propagation to named copies addresses part of information quality operations for this system; it does not cover the full control.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "AU-2",
+      "control_title": "Event Logging",
+      "relationship": "informs",
+      "rationale": "Recording who corrected which fields supports later reconstruction of how a value changed; it is not a complete audit programme.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    }
+  ]
+}

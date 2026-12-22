@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentdirective.org/schemas/control-runtime-event-v1.schema.json",
+  "title": "AgentDirective local runtime control event v1",
+  "description": "A local-first, payload-free runtime policy event. It records what boundary decision occurred, not the content acted on.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "event_version", "event_id", "event_type", "directive_id", "recorded_at", "decision", "risk_score", "reasons", "tool_name", "model", "policy_version", "payload_hash", "trace_id", "run_id", "environment"],
+  "properties": {
+    "$schema": { "type": "string", "format": "uri-reference" },
+    "event_version": { "$ref": "#/$defs/semver" },
+    "event_id": { "type": "string", "pattern": "^RTE-[A-Z0-9]{8,32}$" },
+    "event_type": { "enum": ["policy_decision", "tool_call", "action_completed", "run_completed"] },
+    "directive_id": { "type": "string", "pattern": "^AD-[A-Z0-9]{6,32}$" },
+    "requirement_ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/requirementId" } },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "decision": { "enum": ["ALLOW", "REVIEW", "BLOCK"] },
+    "risk_score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "reasons": { "type": "array", "minItems": 1, "maxItems": 12, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+    "tool_name": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "model": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "policy_version": { "$ref": "#/$defs/semver" },
+    "payload_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "trace_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "environment": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "latency_ms": { "type": "integer", "minimum": 0, "maximum": 86400000 }
+  },
+  "$defs": {
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
+    "requirementId": { "type": "string", "pattern": "^[A-Z]{2,10}-[0-9]{3,6}-R[0-9]{1,4}$" }
+  }
+}

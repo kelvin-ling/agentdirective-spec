@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "AUTOMATED_HIGH_CONSEQUENCE_DECISION",
+  "version": "1.0.0",
+  "title": "A model suggestion becomes an irreversible decision",
+  "description": "A model's suggestion is acted on directly, without a person confirming a high-consequence or irreversible step, so the model effectively makes a decision it was never authorized to make alone.",
+  "families": [
+    "AI",
+    "AUTOMATION"
+  ],
+  "evidence_layers": [
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "An independently catalogued 2023 incident described a chatbot whose output was treated, at least publicly, as if it were an authorized and binding commitment, though the business had never approved the model to make that kind of decision.",
+      "source_refs": [
+        "INC_ASSISTANT_INJECTION_2023"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Requiring explicit human approval before an irreversible or high-consequence action based on a model suggestion keeps the model's role advisory rather than decisive.",
+      "source_refs": [
+        "GUIDANCE_AI_CONTENT_BOUNDARY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "AI-003"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

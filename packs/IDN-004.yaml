@@ -1,0 +1,78 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "IDN-004",
+  "version": "1.0.0",
+  "title": "Access Rights and Authorization Boundary",
+  "summary": "State who may perform which operations, enforce it where the action happens rather than only in the interface, remove access deliberately rather than by habit, and record every change to who holds what.",
+  "status": "review",
+  "categories": ["IDENTITY", "OBSERVABILITY"],
+  "applies_when": { "characteristic": "PRIVILEGED_ACTION", "equals": true },
+  "priority": 5,
+  "failure_modes": [{
+    "id": "UNDEFINED_ACCESS_RIGHTS",
+    "title": "Who may do what is never written down, so everyone can do everything",
+    "description": "Roles are implied by the interface rather than stated and checked at the point of action. Access is granted on request and never removed, temporary access has no expiry, privileged operations need no second person, and changes to who holds what access are not recorded — so nobody can say what the effective permission set currently is."
+  }],
+  "control_objective": "Ensure the operations that carry authority have a stated set of who may perform them, that the check happens where the action is executed, that grants can be scoped and expired, and that every change to access is recorded.",
+  "questions": [
+    {
+      "id": "IDN-004-Q1",
+      "type": "scope",
+      "text": "Which roles may perform which privileged operations, and which are they explicitly not allowed to perform?",
+      "why": "The system cannot infer your authority model. Naming the operations and who may perform each one is what makes an enforcement point implementable rather than a guess about intent.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["IDN-004-R1"]
+    },
+    {
+      "id": "IDN-004-Q2",
+      "type": "choice",
+      "text": "How does access end when it is no longer needed?",
+      "why": "Access that is only ever granted accumulates. Whether it expires on a clock, on an offboarding event, or at a periodic review is a business decision with materially different implementations.",
+      "choices": ["expires_at_a_set_time", "removed_on_offboarding_event", "periodic_access_review", "not_decided_yet"],
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["IDN-004-R2"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "IDN-004-R1",
+      "statement": "Enforce the confirmed role-to-operation mapping at the point the operation executes, not only in the user interface or client. Deny by default for operations not granted, and do not rely on an unguessable route, a hidden control, or client-side state as the authorization boundary.",
+      "severity": "critical",
+      "observability_refs": ["AUTHORIZATION_DECISION_EVENT"],
+      "test_refs": ["AUTHORIZATION_BOUNDARY_TEST"]
+    },
+    {
+      "id": "IDN-004-R2",
+      "statement": "Implement the confirmed way access ends, record every grant, change, and removal with who made it and when, and make the current holders of each privileged operation answerable from that record.",
+      "severity": "high",
+      "observability_refs": ["ACCESS_CHANGE_EVENT"],
+      "test_refs": ["ACCESS_LIFECYCLE_TEST"]
+    }
+  ],
+  "observability": {
+    "required_events": ["AUTHORIZATION_DECISION_EVENT", "ACCESS_CHANGE_EVENT"],
+    "required_fields": ["CORRELATION_ID", "ACTOR_ROLE", "OPERATION", "DECISION", "CHANGED_BY", "OUTCOME"],
+    "excluded_fields": ["CREDENTIAL", "SECRET", "TOKEN", "RAW_USER_CONTENT"]
+  },
+  "verification": {
+    "required_tests": [
+      { "id": "AUTHORIZATION_BOUNDARY_TEST", "description": "Attempt each privileged operation as a role that is not granted it, including by calling the underlying route directly rather than through the interface, and confirm denial and a recorded decision." },
+      { "id": "ACCESS_LIFECYCLE_TEST", "description": "Grant temporary access, trigger the confirmed ending condition, and confirm the access no longer works and that the grant, change, and removal are each recorded." }
+    ],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition", "operational_procedure"]
+  },
+  "prompt_template": "Implement the confirmed role-to-operation mapping at the execution point with deny-by-default, and the confirmed way access ends. Record every access change. Report any privileged operation whose only protection is the user interface.",
+  "evidence_refs": [
+    { "source_id": "GUIDANCE_LEAST_AUTHORITY", "relationship": "authoritative_guidance" },
+    { "source_id": "GUIDANCE_AUDITABILITY", "relationship": "authoritative_guidance" }
+  ],
+  "incident_pattern_refs": ["UNDEFINED_ACCESS_RIGHTS"],
+  "control_mappings": [
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-3", "control_title": "Access Enforcement", "relationship": "partially_addresses", "rationale": "Enforcing a confirmed role-to-operation mapping where the action executes is access enforcement for these operations; it does not cover the full control family.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-2", "control_title": "Account Management", "relationship": "partially_addresses", "rationale": "A confirmed way access ends, with grants and removals recorded, addresses part of account management; it is not a complete account-management programme.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-6", "control_title": "Least Privilege", "relationship": "informs", "rationale": "Naming which roles may not perform an operation supports least privilege for this system; it does not establish least privilege across the organization.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-2", "control_title": "Event Logging", "relationship": "informs", "rationale": "Recording authorization decisions and access changes supports later reconstruction of who could do what and when; it is not a complete audit programme.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }
+  ]
+}

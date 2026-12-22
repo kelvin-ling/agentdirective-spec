@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "TENANT_DATA_MIXING",
+  "version": "1.0.0",
+  "title": "Tenant data is mixed across a boundary",
+  "description": "A shared feature or backend path does not check tenant identity before reading or writing data, so one tenant's credentials or requests can reach another tenant's records.",
+  "families": [
+    "DATA",
+    "MULTI_TENANT"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "Independent security research published in 2021 described a managed database feature that allowed one customer's credentials to be used to read and write another customer's data on the same shared cloud platform.",
+      "source_refs": [
+        "INC_TENANT_ISOLATION_RESEARCH_2021"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Checking tenant identity in every query, cache lookup, and shared feature, not only at the API boundary, prevents one tenant's request from reaching another tenant's data.",
+      "source_refs": [
+        "GUIDANCE_DATA_MINIMIZATION"
+      ]
+    }
+  ],
+  "control_implications": [
+    "DAT-003"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

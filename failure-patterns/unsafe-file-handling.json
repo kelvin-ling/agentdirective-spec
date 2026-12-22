@@ -1,0 +1,53 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNSAFE_FILE_HANDLING",
+  "version": "1.0.0",
+  "title": "A file someone else chose is treated like a file you wrote",
+  "description": "An uploaded document, image, or archive is stored under a name the uploader controls, served back from a path the application also serves code from, opened by a parser with no size or depth bound, or handed to another user without a check \u2014 so the file's content or its name becomes a way to reach something it should not.",
+  "families": [
+    "DATA",
+    "AUTOMATION"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "Established control catalogues name malicious code protection and restrictions on mobile or executable code as controls distinct from input validation, which records handling a supplied file as its own obligation rather than a special case of checking a form field.",
+      "source_refs": [
+        "GUIDANCE_NIST_SP_800_53_5_2_0"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "Published prevention guidance recommends treating content that arrives from outside the system as data rather than as instructions, which extends to a document's own name and metadata, not only its body.",
+      "source_refs": [
+        "GUIDANCE_AI_CONTENT_BOUNDARY"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "A bound on the size and nesting a parser will accept is what separates an expensive file from a denial of service, so resource limits and file acceptance are part of the same decision.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever a supplied file keeps the properties its sender chose \u2014 a filename containing path separators, an archive that expands far beyond its compressed size, a document served back from a location that also executes code. It is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": [
+        "GUIDANCE_NIST_SP_800_53_5_2_0"
+      ]
+    }
+  ],
+  "control_implications": [
+    "INP-002"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Constraining how a file is accepted and stored does not establish that its contents are safe, and does not replace scanning or sandboxing where those are warranted.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

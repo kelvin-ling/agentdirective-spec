@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "PERSISTENT_PRIVILEGE",
+  "version": "1.0.0",
+  "title": "Temporary authority becomes persistent",
+  "description": "A privileged credential or grant that should only exist briefly is left standing indefinitely, so a single account compromise long afterward still carries full privileged access.",
+  "families": [
+    "IDENTITY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A company's own 2022 public security update described how an attacker who compromised one employee account found hardcoded, standing privileged-access credentials in a script, escalating a single-account compromise into broad administrative access across internal systems.",
+      "source_refs": [
+        "INC_PRIVILEGED_CREDENTIAL_BREACH_2022"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Issuing privileged access as a time-limited, approved grant instead of a standing credential limits how much a later account compromise can reach.",
+      "source_refs": [
+        "GUIDANCE_LEAST_AUTHORITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "IDN-002"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

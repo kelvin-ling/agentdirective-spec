@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "REL-001",
+  "version": "1.1.0",
+  "title": "External Dependency Partial Failure",
+  "summary": "Define timeout, retry, reconciliation, degraded-mode, and rollback behavior when an external dependency is unavailable or ambiguous.",
+  "status": "review",
+  "categories": ["RELIABILITY", "RECOVERY"],
+  "applies_when": { "characteristic": "EXTERNAL_DEPENDENCY", "equals": true },
+  "priority": 4,
+  "failure_modes": [{
+    "id": "PARTIAL_DEPENDENCY_FAILURE",
+    "title": "Ambiguous partial failure",
+    "description": "The local system cannot determine whether an external operation completed, leading to unsafe retries, duplicate actions, or silent divergence."
+  }],
+  "control_objective": "Make dependency failure states explicit and recoverable through bounded retries, idempotency, reconciliation, and operator-visible escalation.",
+  "questions": [{
+    "id": "REL-001-Q1",
+    "type": "choice",
+    "text": "What is the safe behavior when the dependency result is unknown?",
+    "why": "An unknown result must not be silently treated as success or safe to repeat.",
+    "choices": ["hold_and_reconcile", "fail_closed", "degraded_mode"],
+    "allows_unresolved": true,
+    "requirement_refs": ["REL-001-R1"]
+  }],
+  "requirements": [{
+    "id": "REL-001-R1",
+    "statement": "Bound retries, preserve idempotency keys, record ambiguous outcomes, reconcile with the dependency, and expose unresolved operations for review.",
+    "severity": "high",
+    "observability_refs": ["DEPENDENCY_FAILURE_EVENT"],
+    "test_refs": ["PARTIAL_FAILURE_TEST"]
+  }],
+  "observability": {
+    "required_events": ["DEPENDENCY_FAILURE_EVENT"],
+    "required_fields": ["CORRELATION_ID", "DEPENDENCY", "ATTEMPT", "OUTCOME", "RECONCILIATION_STATE"],
+    "excluded_fields": ["SECRET", "RAW_RESPONSE_BODY"]
+  },
+  "verification": {
+    "required_tests": [{ "id": "PARTIAL_FAILURE_TEST", "description": "Exercise timeout, duplicate, retry exhaustion, ambiguous result, and reconciliation paths." }],
+    "evidence_expected": ["implementation_location", "test_result", "telemetry_definition", "operational_procedure"]
+  },
+  "implementation_recipe": {
+    "summary": "Represent external operations as explicit state transitions so timeout, duplicate, unknown, retry-exhausted, reconciled, and terminal outcomes cannot be confused.",
+    "steps": ["Assign a stable idempotency key and local operation record before the external call.", "Set explicit connect, response, and total deadlines and a bounded retry budget.", "Treat timeout or ambiguous response as unknown, not success and not automatically safe to repeat.", "Reconcile unknown operations against the dependency before any retry that could duplicate a side effect.", "Expose exhausted or unreconciled operations to the confirmed review path and record the dependency outcome."],
+    "starter_pattern": "const operation = await beginOperation(idempotencyKey);\nconst result = await callWithDeadline(operation);\nif (result.unknown) return holdForReconciliation(operation);\nif (result.retryable && retryBudget.available) return retry(operation);\nreturn finalize(operation, result);",
+    "evidence_outputs": ["Operation state model", "Deadline and retry configuration", "Idempotency storage location", "Reconciliation procedure or job", "DEPENDENCY_FAILURE_EVENT definition"],
+    "limitations": ["The safe unknown-state behavior and retry limits remain user decisions unless already confirmed."]
+  },
+  "validation_scenarios": [
+    { "scenario_id": "REL-001-V1", "title": "Ambiguous dependency result", "setup": "The dependency accepts a request but the response is lost or times out.", "action": "Allow the local deadline to expire.", "expected_outcome": "The operation enters an explicit unknown state and is not blindly repeated.", "evidence_required": ["Unknown-state record", "No duplicate side effect", "DEPENDENCY_FAILURE_EVENT record"] },
+    { "scenario_id": "REL-001-V2", "title": "Retry exhaustion", "setup": "The dependency remains unavailable through the configured retry budget.", "action": "Run the bounded retry path to exhaustion.", "expected_outcome": "Retries stop, the local state remains reviewable, and the configured fail-closed or degraded behavior is used.", "evidence_required": ["Attempt count", "Retry-budget decision", "Operator-visible unresolved record"] },
+    { "scenario_id": "REL-001-V3", "title": "Reconciliation after recovery", "setup": "An operation is unknown locally and the dependency later becomes available.", "action": "Run reconciliation using the stable external or idempotency reference.", "expected_outcome": "The local record converges on the dependency's actual state without duplicating the external action.", "evidence_required": ["Reconciliation query result", "State transition record", "Side-effect count"] }
+  ],
+  "prompt_template": "Implement explicit partial-failure behavior for the external dependency. Preserve unknown outcomes for reconciliation.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_RELIABILITY", "relationship": "supporting_guidance" }, { "source_id": "RESEARCH_IDEMPOTENCY", "relationship": "technical_research" }],
+  "incident_pattern_refs": ["PARTIAL_DEPENDENCY_FAILURE"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "CP-10", "control_title": "System Recovery", "relationship": "partially_addresses", "rationale": "Reconciliation and unresolved-operation handling support recovery from ambiguous dependency outcomes; they do not cover all contingencies.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-13", "control_title": "Predictable Failure Prevention", "relationship": "partially_addresses", "rationale": "Bounded retries, idempotency, and explicit unknown state reduce predictable failure effects; they do not establish full prevention.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-17", "control_title": "Fail-Safe Procedures", "relationship": "partially_addresses", "rationale": "Holding ambiguous results for reconciliation supports fail-safe behavior; it does not establish complete fail-safe procedures.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }],
+  "review": { "technical_reviewed_at": "2026-08-28T00:00:00Z", "evidence_reviewed_at": "2026-08-28T00:00:00Z", "reviewers": ["AgentDirective methodology maintainers"], "technical_status": "maintainer_reviewed", "evidence_status": "maintainer_reviewed", "independence": "not_independent", "review_scope": "Schema validity, traceability, implementation guidance, validation scenarios, and public presentation.", "limitations": ["Maintainer review is not independent verification of any user's implementation and does not establish certification or compliance."] }
+}

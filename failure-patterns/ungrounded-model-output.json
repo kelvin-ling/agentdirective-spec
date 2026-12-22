@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNGROUNDED_MODEL_OUTPUT",
+  "version": "1.0.0",
+  "title": "A fluent answer is used as if it were established fact",
+  "description": "Model output is consumed by a downstream step, shown to a person as an answer, or stored as a record without a stated permitted use, a confidence expectation, or a defined behaviour when the model is uncertain or unavailable. Retrieved content is also carried in the same channel as the component's instructions, so retrieved text can redirect what it does.",
+  "families": ["AI"],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A published national risk-management framework for artificial intelligence names validity and reliability as characteristics a trustworthy system must address, and treats the intended use of a system's output as something to be stated rather than assumed.",
+      "source_refs": ["GUIDANCE_NIST_AI_RMF_1_0"]
+    },
+    {
+      "id": "DISCLOSED_FACT_2",
+      "kind": "disclosed_fact",
+      "statement": "Published prevention guidance for language-model applications recommends separating content the system retrieves or receives from the instructions that grant it authority, because the model does not distinguish the two by itself.",
+      "source_refs": ["GUIDANCE_AI_CONTENT_BOUNDARY"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "A published catalogue entry from 2023 described a public-facing assistant producing a reply that was treated as meaningful by onlookers although the operator had not authorized that use, which is consistent with output being consumed without a stated permitted use.",
+      "source_refs": ["INC_ASSISTANT_INJECTION_2023"]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever a generated summary, classification, ranking, or recommendation is stored or acted on without recording what it was allowed to decide. It is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": ["GUIDANCE_NIST_AI_RMF_1_0"]
+    }
+  ],
+  "control_implications": ["AI-004"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The catalogued 2023 entry illustrates the failure class; the record does not attribute a root cause to any named organization.",
+    "Stating a permitted use and a fallback behaviour does not make model output accurate. It bounds what an inaccurate answer is allowed to affect."
+  ]
+}

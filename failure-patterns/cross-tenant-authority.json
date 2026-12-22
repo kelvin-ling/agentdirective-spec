@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "CROSS_TENANT_AUTHORITY",
+  "version": "1.0.0",
+  "title": "Automated authority crosses a tenant boundary",
+  "description": "A credential, key, or token that should be scoped to one tenant or context is honored more broadly than intended, so compromising it grants access across tenants that were supposed to be isolated.",
+  "families": [
+    "IDENTITY",
+    "MULTI_TENANT"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2024 U.S. government review found that a compromised cryptographic signing key had a far broader validation scope than intended, allowing forged access across many otherwise-separated customer environments.",
+      "source_refs": [
+        "INC_TOKEN_FORGERY_INTRUSION_2023"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Requiring every automated call to prove and check its tenant context, and scoping keys as narrowly as the system allows, limits how far a single compromised credential can reach across tenants.",
+      "source_refs": [
+        "GUIDANCE_LEAST_AUTHORITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "IDN-003"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

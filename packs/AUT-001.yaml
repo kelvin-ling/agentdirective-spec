@@ -1,0 +1,70 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "AUT-001",
+  "version": "1.1.0",
+  "title": "Bounded Autonomous Action",
+  "summary": "Define scope, thresholds, escalation, idempotency, and an emergency disable path before automation can perform consequential actions.",
+  "status": "review",
+  "categories": ["AUTOMATION", "AUTHORITY"],
+  "applies_when": { "any": [
+    { "characteristic": "FINANCIAL_ACTION", "equals": true },
+    { "characteristic": "CONSEQUENTIAL_ACTION", "equals": true }
+  ] },
+  "priority": 5,
+  "failure_modes": [{
+    "id": "UNBOUNDED_AUTHORITY",
+    "title": "Unbounded automated authority",
+    "description": "An automated component can repeat a consequential action without a confirmed scope, threshold, or escalation path."
+  }],
+  "control_objective": "Ensure that automated consequential actions have explicit authority boundaries, safe retries, escalation, and an emergency disable path.",
+  "questions": [{
+    "id": "AUT-001-Q1",
+    "type": "threshold",
+    "text": "What limit applies before human approval or escalation is required?",
+    "why": "The system must not invent a business threshold for a consequential action.",
+    "unit": "USD",
+    "choices": ["$25", "$50", "$100"],
+    "allows_custom": true,
+    "allows_unresolved": true,
+    "requirement_refs": ["AUT-001-R1"]
+  }],
+  "requirements": [{
+    "id": "AUT-001-R1",
+    "statement": "Enforce a confirmed action scope and threshold, escalate outside that boundary, make retries idempotent, and provide an emergency disable path.",
+    "severity": "critical",
+    "observability_refs": ["ACTION_EVENT"],
+    "test_refs": ["ACTION_BOUNDARY_TEST"]
+  }],
+  "observability": {
+    "required_events": ["ACTION_EVENT"],
+    "required_fields": ["CORRELATION_ID", "ACTION_TYPE", "DECISION_SOURCE", "OUTCOME"],
+    "excluded_fields": ["RAW_USER_CONTENT", "CREDENTIAL"]
+  },
+  "verification": {
+    "required_tests": [{ "id": "ACTION_BOUNDARY_TEST", "description": "Exercise below-limit, above-limit, duplicate, failure, and disable-path behavior." }],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"]
+  },
+  "implementation_recipe": {
+    "summary": "Put one policy gate in front of every consequential action, with a confirmed boundary, approval handoff, idempotency, and an independently operable disable path.",
+    "steps": [
+      "Represent the confirmed scope, threshold, and approver as configuration; do not invent unresolved values.",
+      "Evaluate the policy before side effects and return an explicit allow, escalate, or deny decision.",
+      "Attach a stable idempotency key to each logical action and persist the first terminal outcome.",
+      "Check the emergency-disable state at the execution boundary, not only in the user interface.",
+      "Emit the required ACTION_EVENT without raw user content or credentials."
+    ],
+    "starter_pattern": "const decision = policy.evaluate({ action, amount, actor });\nif (disableSwitch.active || decision.kind === \"deny\") return stop(decision);\nif (decision.kind === \"escalate\") return holdForApproval(decision);\nreturn idempotently(action.key, () => execute(action));",
+    "evidence_outputs": ["Versioned boundary configuration", "Policy-gate code location", "Idempotency persistence location", "Disable-path exercise result", "ACTION_EVENT schema or sample with sensitive fields removed"],
+    "limitations": ["This pattern must be adapted to the application's authorization model and does not prove that the deployed boundary works."]
+  },
+  "validation_scenarios": [
+    { "scenario_id": "AUT-001-V1", "title": "Within the confirmed boundary", "setup": "A valid actor requests an action below the confirmed threshold while the disable path is inactive.", "action": "Submit the action once with a new idempotency key.", "expected_outcome": "The policy allows one execution and records the decision source and outcome.", "evidence_required": ["Policy decision trace", "Single side-effect record", "ACTION_EVENT record"] },
+    { "scenario_id": "AUT-001-V2", "title": "Outside the confirmed boundary", "setup": "A request exceeds the confirmed scope or threshold and no approval is attached.", "action": "Attempt the consequential action.", "expected_outcome": "The system performs no side effect and routes the request to the confirmed escalation path.", "evidence_required": ["Escalation result", "Absence of side effect", "ACTION_EVENT record"] },
+    { "scenario_id": "AUT-001-V3", "title": "Duplicate and emergency disable", "setup": "A previously completed action is retried, then the emergency disable path is activated.", "action": "Repeat the old idempotency key and submit a new otherwise valid action.", "expected_outcome": "The duplicate returns the stored outcome without a second side effect, and the new action is stopped while disable is active.", "evidence_required": ["Idempotency record", "Side-effect count", "Disable-path test result"] }
+  ],
+  "prompt_template": "Implement the confirmed authority boundary. Preserve unresolved thresholds and report any inability to enforce the emergency disable path.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_AUTOMATION", "relationship": "authoritative_guidance" }, { "source_id": "RESEARCH_IDEMPOTENCY", "relationship": "technical_research" }],
+  "incident_pattern_refs": ["UNBOUNDED_AUTHORITY"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-6", "control_title": "Least Privilege", "relationship": "partially_addresses", "rationale": "Confirmed action scope and threshold limit automated authority; they do not cover the complete least-privilege program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-17", "control_title": "Fail-Safe Procedures", "relationship": "partially_addresses", "rationale": "The emergency disable path supports fail-safe behavior for this action boundary; it does not establish full fail-safe coverage.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-2", "control_title": "Event Logging", "relationship": "partially_addresses", "rationale": "Action events provide focused logging for consequential operations; they do not represent a complete audit program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }],
+  "review": { "technical_reviewed_at": "2026-08-28T00:00:00Z", "evidence_reviewed_at": "2026-08-28T00:00:00Z", "reviewers": ["AgentDirective methodology maintainers"], "technical_status": "maintainer_reviewed", "evidence_status": "maintainer_reviewed", "independence": "not_independent", "review_scope": "Schema validity, traceability, implementation guidance, validation scenarios, and public presentation.", "limitations": ["Maintainer review is not independent verification of any user's implementation and does not establish certification or compliance."] }
+}

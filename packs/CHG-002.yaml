@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "CHG-002",
+  "version": "1.0.0",
+  "title": "Deployment Rollback and Recovery",
+  "summary": "Define how a production deployment detects failure, stops safely, rolls back, and reconciles state.",
+  "status": "review",
+  "categories": ["CHANGE_SAFETY", "RELIABILITY", "RECOVERY"],
+  "applies_when": { "all": [{ "characteristic": "PRODUCTION_MODIFICATION", "equals": true }, { "characteristic": "EXTERNAL_DEPENDENCY", "equals": true }] },
+  "priority": 5,
+  "failure_modes": [{ "id": "UNRECOVERABLE_DEPLOYMENT", "title": "Deployment failure leaves production in an unknown state", "description": "A change partially applies across services or dependencies without a tested rollback, reconciliation, or operator handoff." }],
+  "control_objective": "Make deployment failure states explicit through health checks, bounded rollout, rollback, reconciliation, and operator-visible escalation.",
+  "questions": [{ "id": "CHG-002-Q1", "type": "choice", "text": "What is the recovery path when a production deployment partially applies?", "why": "Rollback, forward fix, and operator hold have different safety and data consequences.", "choices": ["rollback_and_reconcile", "hold_for_operator", "forward_fix_with_guard"], "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["CHG-002-R1"] }],
+  "requirements": [{ "id": "CHG-002-R1", "statement": "Use pre-deployment checks, staged rollout, health-based stop conditions, tested rollback or forward recovery, and reconciliation for dependent state.", "severity": "critical", "observability_refs": ["DEPLOYMENT_RECOVERY_EVENT"], "test_refs": ["DEPLOYMENT_ROLLBACK_TEST"] }],
+  "observability": { "required_events": ["DEPLOYMENT_RECOVERY_EVENT"], "required_fields": ["CORRELATION_ID", "CHANGE_ID", "STAGE", "HEALTH_STATE", "RECOVERY_STATE"], "excluded_fields": ["SECRET", "RAW_CONFIGURATION"] },
+  "verification": { "required_tests": [{ "id": "DEPLOYMENT_ROLLBACK_TEST", "description": "Exercise preflight failure, staged failure, dependency outage, rollback, forward recovery, and reconciliation." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition", "operational_procedure"] },
+  "prompt_template": "Do not describe deployment rollback as a promise without testing the partial-failure and reconciliation paths.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_RELIABILITY", "relationship": "supporting_guidance" }, { "source_id": "RESEARCH_IDEMPOTENCY", "relationship": "technical_research" }],
+  "incident_pattern_refs": ["UNRECOVERABLE_DEPLOYMENT"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "CM-3", "control_title": "Configuration Change Control", "relationship": "partially_addresses", "rationale": "Staged rollout and health-based stop conditions support controlled change; they do not cover complete configuration governance.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "CP-10", "control_title": "System Recovery", "relationship": "partially_addresses", "rationale": "Rollback, forward recovery, and reconciliation address a defined deployment-recovery scenario; they do not cover all contingencies.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "IR-4", "control_title": "Incident Handling", "relationship": "informs", "rationale": "Deployment failure handling informs incident response coordination; it is not an incident-handling program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

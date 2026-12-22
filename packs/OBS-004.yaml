@@ -1,0 +1,110 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "OBS-004",
+  "version": "1.0.0",
+  "title": "Records That Survive and Can Be Relied On",
+  "summary": "Decide how long the record has to answer questions, keep it where losing the system does not lose the record, and stop the account that acted from editing its own trail.",
+  "status": "review",
+  "categories": ["OBSERVABILITY", "AUDIT", "RECOVERY"],
+  "applies_when": { "any": [
+    { "characteristic": "CONSEQUENTIAL_ACTION", "equals": true },
+    { "characteristic": "PRIVILEGED_ACTION", "equals": true },
+    { "characteristic": "SENSITIVE_DATA", "equals": true }
+  ] },
+  "priority": 3,
+  "failure_modes": [{
+    "id": "EVIDENCE_GONE_WHEN_NEEDED",
+    "title": "The record you need is gone, or the person involved could change it",
+    "description": "The events were recorded and are still useless: rolled over before anyone looked, lost with the system they described, or editable by the account whose actions they describe."
+  }],
+  "control_objective": "Confirm how long records must remain answerable, keep them where the failure they describe cannot erase them, and separate the authority to act from the authority to change the record of acting.",
+  "questions": [
+    {
+      "id": "OBS-004-Q1",
+      "type": "threshold",
+      "text": "How far back should you be able to answer a question about what the system did?",
+      "why": "Problems are usually noticed long after they start. This number decides where records live and what they cost, and it is a poor thing to discover during an investigation.",
+      "unit": "days",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["OBS-004-R1"]
+    },
+    {
+      "id": "OBS-004-Q2",
+      "type": "choice",
+      "text": "Who can change or delete the record of an action?",
+      "why": "If the account that performs an action can also edit its trail, the record cannot answer the one question it exists for.",
+      "choices": [
+        "nobody_records_are_append_only",
+        "a_separate_role_only",
+        "the_same_administrators_who_act",
+        "not_decided_yet"
+      ],
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["OBS-004-R2"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "OBS-004-R1",
+      "statement": "Retain records for the confirmed period, keep them somewhere the failure they describe does not also destroy, and make an expiry that removes them a deliberate, recorded action rather than a silent rollover.",
+      "severity": "high",
+      "parameter_schema": { "type": "object", "properties": { "retention_days": { "type": "integer", "minimum": 1 } } },
+      "observability_refs": ["EVIDENCE_LIFECYCLE_EVENT"],
+      "test_refs": ["RECORD_RETENTION_TEST"]
+    },
+    {
+      "id": "OBS-004-R2",
+      "statement": "Enforce the confirmed separation between acting and altering the record of acting, so an account cannot remove or rewrite the evidence of its own actions without that removal itself being recorded.",
+      "severity": "critical",
+      "observability_refs": ["EVIDENCE_LIFECYCLE_EVENT"],
+      "test_refs": ["RECORD_INTEGRITY_TEST"]
+    }
+  ],
+  "observability": {
+    "required_events": ["EVIDENCE_LIFECYCLE_EVENT"],
+    "required_fields": ["CORRELATION_ID", "ACTOR", "SCOPE", "OUTCOME"],
+    "excluded_fields": ["RAW_DATA", "SECRET"]
+  },
+  "verification": {
+    "required_tests": [
+      { "id": "RECORD_RETENTION_TEST", "description": "Ask the record store for an event older than the confirmed period minus one day and verify it is still answerable." },
+      { "id": "RECORD_INTEGRITY_TEST", "description": "Attempt to edit or delete an action record as the account that performed the action and verify it is refused, or that the attempt is itself recorded where that account cannot reach." }
+    ],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "operational_procedure"]
+  },
+  "prompt_template": "Do not choose a retention period yourself. Write records where the failure they describe cannot delete them, and never give the account performing an action the ability to silently remove the record of it. If the retention period or the separation is not confirmed, say so and ask.",
+  "evidence_refs": [
+    { "source_id": "GUIDANCE_AUDITABILITY", "relationship": "authoritative_guidance" },
+    { "source_id": "INC_TOKEN_FORGERY_INTRUSION_2023", "relationship": "incident_fact" },
+    { "source_id": "INC_PRIVILEGED_CREDENTIAL_BREACH_2022", "relationship": "analogous_incident" }
+  ],
+  "incident_pattern_refs": ["EVIDENCE_GONE_WHEN_NEEDED"],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "AU-9",
+      "control_title": "Protection of Audit Information",
+      "relationship": "partially_addresses",
+      "rationale": "Separating the authority to act from the authority to alter the record addresses protection of audit information at the design boundary. It does not cover cryptographic protection, backup of audit records, or operational access review.",
+      "source_id": "GUIDANCE_AUDITABILITY"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "AU-11",
+      "control_title": "Audit Record Retention",
+      "relationship": "partially_addresses",
+      "rationale": "Confirming a retention period and making expiry deliberate addresses retention as a design decision; it does not establish an organization-wide records schedule or legal-hold handling.",
+      "source_id": "GUIDANCE_AUDITABILITY"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "AU-4",
+      "control_title": "Audit Log Storage Capacity",
+      "relationship": "partially_addresses",
+      "rationale": "Requiring that records survive the period they are meant to answer for touches storage capacity planning only insofar as a silent rollover is refused.",
+      "source_id": "GUIDANCE_AUDITABILITY"
+    }
+  ]
+}

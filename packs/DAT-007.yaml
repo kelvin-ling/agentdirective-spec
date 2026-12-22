@@ -1,0 +1,138 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "DAT-007",
+  "version": "1.0.0",
+  "title": "Stored Data and Key Boundary",
+  "summary": "Name every store and copy that holds the data, state what protects each one at rest, and confirm who holds the key, what it opens, and how it is replaced.",
+  "status": "review",
+  "categories": ["DATA", "PRIVACY", "RECOVERY"],
+  "applies_when": { "any": [
+    { "characteristic": "SENSITIVE_DATA", "equals": true },
+    { "characteristic": "MULTI_TENANT", "equals": true }
+  ] },
+  "priority": 4,
+  "failure_modes": [{
+    "id": "UNPROTECTED_STORED_COPY",
+    "title": "A copy of the data is readable without going through the system",
+    "description": "A backup, snapshot, export, replica, log, or retired disk holds the data in a form that can be read without the application's access checks, and often without leaving a trace in them."
+  }],
+  "control_objective": "State which stores and copies hold the data, what protects each at rest, who holds the key and what its scope is, and how a key is replaced without losing access to what it already protects.",
+  "questions": [
+    {
+      "id": "DAT-007-Q1",
+      "type": "scope",
+      "text": "Which stores and copies hold this data, including backups, snapshots, exports, replicas and caches?",
+      "why": "The primary database is usually the one that gets protected. The copies made by backup jobs, analytics exports and log pipelines are where this tends to go wrong, and the service cannot infer that list from the feature description.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["DAT-007-R1"]
+    },
+    {
+      "id": "DAT-007-Q2",
+      "type": "choice",
+      "text": "Who holds the key that opens this data, and what else does that key open?",
+      "why": "A key held by the same platform that holds the data, and one held separately, protect against different things. Neither is wrong, but the difference has to be a decision, and the scope of a key is what determines how much one compromise reaches.",
+      "choices": [
+        "platform_managed_key",
+        "customer_or_tenant_held_key",
+        "separately_managed_key_service",
+        "not_decided_yet"
+      ],
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["DAT-007-R2"]
+    },
+    {
+      "id": "DAT-007-Q3",
+      "type": "choice",
+      "text": "What happens when a key has to be replaced?",
+      "why": "Replacement is the part that is usually discovered during an incident. Data already written under the old key still has to be readable, or the replacement destroys it.",
+      "choices": [
+        "rotate_and_re_encrypt_existing_data",
+        "rotate_forward_and_retain_old_key_for_reads",
+        "no_rotation_path_yet",
+        "not_decided_yet"
+      ],
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["DAT-007-R3"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "DAT-007-R1",
+      "statement": "Record every store and copy that holds the data, including backups, snapshots, exports, replicas, caches and log destinations, and state what protects each one at rest.",
+      "severity": "high",
+      "observability_refs": ["STORED_DATA_EVENT"],
+      "test_refs": ["STORED_COPY_COVERAGE_TEST"]
+    },
+    {
+      "id": "DAT-007-R2",
+      "statement": "State who holds the key for each protected store and what else that key opens, so the reach of a single compromised key is a recorded decision rather than an assumption.",
+      "severity": "critical",
+      "observability_refs": ["STORED_DATA_EVENT"],
+      "test_refs": ["KEY_SCOPE_TEST"]
+    },
+    {
+      "id": "DAT-007-R3",
+      "statement": "Provide a key replacement path that keeps data written under a previous key readable, and record each replacement without recording the key.",
+      "severity": "high",
+      "observability_refs": ["STORED_DATA_EVENT"],
+      "test_refs": ["KEY_REPLACEMENT_TEST"]
+    }
+  ],
+  "observability": {
+    "required_events": ["STORED_DATA_EVENT"],
+    "required_fields": ["CORRELATION_ID", "DATA_CLASS", "SCOPE", "OUTCOME"],
+    "excluded_fields": ["RAW_DATA", "SECRET"]
+  },
+  "verification": {
+    "required_tests": [
+      {
+        "id": "STORED_COPY_COVERAGE_TEST",
+        "description": "Enumerate the stores and copies the system actually writes to and verify each one appears in the recorded list with a stated protection."
+      },
+      {
+        "id": "KEY_SCOPE_TEST",
+        "description": "Verify that a key scoped to one store cannot open another store the record says it does not cover."
+      },
+      {
+        "id": "KEY_REPLACEMENT_TEST",
+        "description": "Replace a key and verify that data written under the previous key is still readable and that the replacement is recorded."
+      }
+    ],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "operational_procedure"]
+  },
+  "prompt_template": "List every store and copy that will hold this data, including backups, snapshots, exports and logs, before writing storage code. Do not assume the hosting platform protects data at rest by default, and do not choose a key holder or a rotation approach yourself. If a key holder or replacement path is not confirmed, say so and ask.",
+  "evidence_refs": [
+    { "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0", "relationship": "authoritative_guidance" },
+    { "source_id": "GUIDANCE_DATA_MINIMIZATION", "relationship": "supporting_guidance" }
+  ],
+  "incident_pattern_refs": ["UNPROTECTED_STORED_COPY"],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SC-28",
+      "control_title": "Protection of Information at Rest",
+      "relationship": "partially_addresses",
+      "rationale": "Naming stores and copies, stating key ownership and scope, and requiring a replacement path address the design decisions behind protection at rest. They do not cover cryptographic implementation, media sanitization, or deployed storage configuration.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SC-12",
+      "control_title": "Cryptographic Key Establishment and Management",
+      "relationship": "partially_addresses",
+      "rationale": "Confirming who holds a key, what it opens, and how it is replaced addresses part of key management as a design decision; it does not cover key generation, distribution, escrow, or algorithm selection.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "CP-9",
+      "control_title": "System Backup",
+      "relationship": "partially_addresses",
+      "rationale": "Requiring backups and snapshots to appear in the protected-store list addresses their confidentiality only. Backup scheduling, coverage and restore testing are addressed separately by REL-004.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    }
+  ]
+}

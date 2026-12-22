@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "OBS-002",
+  "version": "1.0.0",
+  "title": "Administrative Change Visibility",
+  "summary": "Make privileged production changes attributable, reviewable, and distinguishable from automated routine activity.",
+  "status": "review",
+  "categories": ["OBSERVABILITY", "AUDIT", "PRODUCTION"],
+  "applies_when": { "all": [{ "characteristic": "PRIVILEGED_ACTION", "equals": true }, { "characteristic": "PRODUCTION_MODIFICATION", "equals": true }] },
+  "priority": 5,
+  "failure_modes": [{ "id": "INVISIBLE_ADMINISTRATIVE_CHANGE", "title": "Privileged production change cannot be reconstructed", "description": "An administrative change lacks an attributable actor, approval, scope, outcome, or correlation with the deployment and recovery record." }],
+  "control_objective": "Record privacy-minimized evidence for privileged production changes, approvals, outcomes, and recovery actions.",
+  "questions": [{ "id": "OBS-002-Q1", "type": "multi_select", "text": "Which administrative events must be available for reconstruction and review?", "why": "Auditability must support a defined review purpose without silently creating a broad retention policy.", "choices": ["approval_and_execution", "configuration_diff_digest", "rollback_and_recovery"], "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["OBS-002-R1"] }],
+  "requirements": [{ "id": "OBS-002-R1", "statement": "Emit privacy-minimized events for privileged production changes with actor, approval, scope, outcome, and recovery correlation.", "severity": "high", "observability_refs": ["ADMIN_CHANGE_EVENT"], "test_refs": ["ADMIN_AUDIT_TRAIL_TEST"] }],
+  "observability": { "required_events": ["ADMIN_CHANGE_EVENT"], "required_fields": ["CORRELATION_ID", "ACTOR", "CHANGE_ID", "APPROVAL_STATE", "OUTCOME"], "excluded_fields": ["SECRET", "ACCESS_TOKEN", "RAW_CONFIGURATION"] },
+  "verification": { "required_tests": [{ "id": "ADMIN_AUDIT_TRAIL_TEST", "description": "Verify approved, denied, emergency, failed, rolled-back, and automated administrative changes are distinguishable." }], "evidence_expected": ["implementation_location", "test_result", "telemetry_definition", "operational_procedure"] },
+  "prompt_template": "Make administrative change visibility useful for reconstruction while excluding credentials, raw configuration, and unnecessary content.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_AUDITABILITY", "relationship": "supporting_guidance" }, { "source_id": "GUIDANCE_LEAST_AUTHORITY", "relationship": "authoritative_guidance" }],
+  "incident_pattern_refs": ["INVISIBLE_ADMINISTRATIVE_CHANGE"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-2", "control_title": "Event Logging", "relationship": "partially_addresses", "rationale": "Administrative change events provide focused logging for reconstruction; they do not establish a complete logging program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-3", "control_title": "Content of Audit Records", "relationship": "partially_addresses", "rationale": "Actor, approval, scope, outcome, and recovery correlation define focused audit content; they do not cover every record.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "CM-3", "control_title": "Configuration Change Control", "relationship": "partially_addresses", "rationale": "Administrative change visibility supports controlled change review; it does not establish complete configuration governance.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

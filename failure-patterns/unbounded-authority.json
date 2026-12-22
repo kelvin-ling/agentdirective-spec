@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNBOUNDED_AUTHORITY",
+  "version": "1.0.0",
+  "title": "Unbounded automated authority",
+  "description": "An automated component can perform a consequential action without a confirmed scope, threshold, approval boundary, or escalation path.",
+  "families": ["AUTOMATION", "AUTHORITY"],
+  "evidence_layers": [
+    {
+      "id": "FACT_AUTOMATION",
+      "kind": "disclosed_fact",
+      "statement": "Automated systems can repeat an incorrect or unauthorized action at machine speed when authority boundaries are absent.",
+      "source_refs": ["GUIDANCE_AUTOMATION"]
+    },
+    {
+      "id": "INTERPRETATION_AUTOMATION",
+      "kind": "supported_interpretation",
+      "statement": "Explicit scope, bounded authority, escalation, and disable paths reduce the consequences of an incorrect automated decision.",
+      "source_refs": ["GUIDANCE_AUTOMATION"]
+    },
+    {
+      "id": "ANALOGY_DUPLICATE_ACTION",
+      "kind": "analogy",
+      "statement": "Duplicate or repeated external actions are an analogous failure class when retries are not idempotent.",
+      "source_refs": ["RESEARCH_IDEMPOTENCY"]
+    }
+  ],
+  "control_implications": ["AUT-001", "OBS-001"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented a particular incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

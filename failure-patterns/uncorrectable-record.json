@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNCORRECTABLE_RECORD",
+  "version": "1.0.0",
+  "title": "A wrong record about a person cannot be found or fixed",
+  "description": "Records about people are created, copied between systems, and acted on, with no stated way to locate every copy, no way for the subject or an operator to correct one, and no record of where a value came from. A single early error is then reproduced by every downstream decision that reads it.",
+  "families": [
+    "DATA"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A published national privacy framework treats data quality management and the ability of individuals to access and correct data about themselves as named outcomes an organization is expected to be able to demonstrate.",
+      "source_refs": [
+        "GUIDANCE_NIST_PRIVACY_FRAMEWORK_1_0"
+      ]
+    },
+    {
+      "id": "DISCLOSED_FACT_2",
+      "kind": "disclosed_fact",
+      "statement": "A 2024 consumer-protection order required an organization to delete personal data it no longer needed and to improve its data-handling practices, which records data retained beyond its purpose as an enforceable concern rather than a theoretical one.",
+      "source_refs": [
+        "INC_RETENTION_ENFORCEMENT_2024"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "Where a decision is taken automatically from stored data, the accuracy of that data becomes a property of the decision, so being able to correct a record is part of being able to correct an outcome.",
+      "source_refs": [
+        "GUIDANCE_NIST_AI_RMF_1_0"
+      ]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever a value is copied onward without provenance \u2014 a mistyped address that reappears after every fix, a stale eligibility flag that keeps denying a request, a duplicate customer record only one copy of which is ever updated. It is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": [
+        "GUIDANCE_DATA_MINIMIZATION"
+      ]
+    }
+  ],
+  "control_implications": [
+    "DAT-005"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The cited order describes findings about the referenced organization's own matter; it is not evidence about any other organization.",
+    "A correction path makes an error fixable. It does not prevent the error, and it does not establish that any particular stored value is currently correct."
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "IDN-005",
+  "version": "1.0.0",
+  "title": "Account Identity and Session Boundary",
+  "summary": "Establish who a request is from where the work happens, decide how long a session lasts and how it ends, and make sure one account's identifier cannot be substituted for another's.",
+  "status": "review",
+  "categories": [
+    "IDENTITY"
+  ],
+  "applies_when": {
+    "any": [
+      {
+        "characteristic": "SENSITIVE_DATA",
+        "equals": true
+      },
+      {
+        "characteristic": "MULTI_TENANT",
+        "equals": true
+      },
+      {
+        "characteristic": "PRIVILEGED_ACTION",
+        "equals": true
+      }
+    ]
+  },
+  "priority": 4,
+  "failure_modes": [
+    {
+      "id": "UNBOUNDED_ACCOUNT_SESSION",
+      "title": "The system never firmly establishes who is asking",
+      "description": "A request is trusted because it carries a session, without the holder, scope, or age of that session being checked where the work happens. Sessions never end, credentials are stored recoverably, and one account's identifier can be substituted for another in a request."
+    }
+  ],
+  "control_objective": "Ensure the identity behind a request is established at the point the work is performed, that the account identifier is never taken from client-supplied input without a check, and that a session has a confirmed lifetime and a way to be ended.",
+  "questions": [
+    {
+      "id": "IDN-005-Q1",
+      "type": "scope",
+      "text": "Which parts of the system require a signed-in account, and what may be reached without one?",
+      "why": "Naming the boundary is what makes it checkable. Anything not named tends to end up reachable by default.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": [
+        "IDN-005-R1"
+      ]
+    },
+    {
+      "id": "IDN-005-Q2",
+      "type": "choice",
+      "text": "How long should a signed-in session stay valid, and what ends it early?",
+      "why": "A session that never expires is a credential with no end date. The right answer depends on who uses the system and from where, so it cannot be chosen for you.",
+      "choices": [
+        "short_lived_with_refresh",
+        "fixed_expiry_then_sign_in_again",
+        "idle_timeout_only",
+        "not_decided_yet"
+      ],
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": [
+        "IDN-005-R2"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "IDN-005-R1",
+      "statement": "Establish the acting account server-side at the point the work is performed, and never take the account or tenant identifier from client-supplied input without verifying it against the established session. Deny by default for anything outside the confirmed unauthenticated surface.",
+      "severity": "critical",
+      "observability_refs": [
+        "AUTHENTICATION_EVENT"
+      ],
+      "test_refs": [
+        "IDENTITY_SUBSTITUTION_TEST"
+      ]
+    },
+    {
+      "id": "IDN-005-R2",
+      "statement": "Implement the confirmed session lifetime and end conditions, store credentials and tokens in a non-recoverable or protected form, and provide a way to invalidate one account's sessions without affecting others.",
+      "severity": "high",
+      "observability_refs": [
+        "SESSION_LIFECYCLE_EVENT"
+      ],
+      "test_refs": [
+        "SESSION_LIFETIME_TEST"
+      ]
+    }
+  ],
+  "observability": {
+    "required_events": [
+      "AUTHENTICATION_EVENT",
+      "SESSION_LIFECYCLE_EVENT"
+    ],
+    "required_fields": [
+      "CORRELATION_ID",
+      "ACCOUNT_REFERENCE",
+      "OUTCOME",
+      "REASON"
+    ],
+    "excluded_fields": [
+      "CREDENTIAL",
+      "SECRET",
+      "TOKEN",
+      "RAW_USER_CONTENT"
+    ]
+  },
+  "verification": {
+    "required_tests": [
+      {
+        "id": "IDENTITY_SUBSTITUTION_TEST",
+        "description": "Call each protected operation while substituting another account's or tenant's identifier in the request, and confirm the substituted value is refused rather than honoured."
+      },
+      {
+        "id": "SESSION_LIFETIME_TEST",
+        "description": "Exercise an expired session, an invalidated session, and the confirmed end condition, and confirm access stops and the lifecycle event is recorded."
+      }
+    ],
+    "evidence_expected": [
+      "configuration_or_policy",
+      "implementation_location",
+      "test_result",
+      "telemetry_definition"
+    ]
+  },
+  "prompt_template": "Establish the acting account server-side for every protected operation and never trust a client-supplied account or tenant identifier. Implement the confirmed session lifetime and invalidation path, and report any operation whose only protection is the interface.",
+  "evidence_refs": [
+    {
+      "source_id": "GUIDANCE_LEAST_AUTHORITY",
+      "relationship": "authoritative_guidance"
+    },
+    {
+      "source_id": "GUIDANCE_AUDITABILITY",
+      "relationship": "authoritative_guidance"
+    }
+  ],
+  "incident_pattern_refs": [
+    "UNBOUNDED_ACCOUNT_SESSION"
+  ],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "IA-2",
+      "control_title": "Identification and Authentication (Organizational Users)",
+      "relationship": "partially_addresses",
+      "rationale": "Establishing the acting account server-side addresses identification for these operations; it does not cover the full control family.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "IA-5",
+      "control_title": "Authenticator Management",
+      "relationship": "partially_addresses",
+      "rationale": "Holding credentials in a non-recoverable form and providing invalidation addresses part of authenticator management; it is not a complete programme.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "AC-12",
+      "control_title": "Session Termination",
+      "relationship": "partially_addresses",
+      "rationale": "A confirmed session lifetime and end condition is session termination for this system; it does not establish organization-wide session policy.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    }
+  ]
+}

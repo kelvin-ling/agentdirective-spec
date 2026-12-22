@@ -1,0 +1,62 @@
+{
+  "$comment": "Control areas the external crosswalk recognises. Each is either closed by a named Control Pack a reader can inspect, or still open with the reason it is open.",
+  "coverage_version": "1.1.0",
+  "updated_at": "2026-09-06",
+  "framework_id": "NIST_SP_800_53_5_2_0",
+  "limitations": [
+    "An open area is a boundary of this library. It is not a finding that your system lacks the control.",
+    "A closed area means a pack now asks about it. The pack is still maintainer-reviewed, not independently reviewed, and asking a question is not the same as verifying an answer.",
+    "This list is a curated first pass. It is not a complete coverage analysis of NIST SP 800-53."
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-SC-8",
+      "control_id": "SC-8",
+      "title": "Data moving between components",
+      "description": "Two parts of a system exchange data over a connection nobody decided about. Anyone sitting on that hop can read what passes, and the application's own access rules never get a say, because the request has not reached them yet.",
+      "status": "closed",
+      "closed_by": ["DAT-006"],
+      "closed_on": "2026-09-06",
+      "rationale": "DAT-006 asks which connections carry data worth protecting, how the far end is confirmed to be the intended one, and what should happen when a protected connection cannot be established. That last question is the one that matters: a fallback to an unprotected path turns the safeguard into a preference.",
+      "next_step": "The pack covers the design decision. Which algorithms are acceptable, how keys are distributed, and whether the deployed configuration matches the decision remain outside it."
+    },
+    {
+      "gap_id": "GAP-SC-28",
+      "control_id": "SC-28",
+      "title": "Data sitting in storage",
+      "description": "The application decides who may read a record, and then the data sits somewhere a copy can be taken from without asking the application at all: a backup, a snapshot, an export, a replica, a log line, a retired disk. Whoever reaches that copy gets everything in it, and nothing in the access records shows a read.",
+      "status": "closed",
+      "closed_by": ["DAT-007"],
+      "closed_on": "2026-09-06",
+      "rationale": "DAT-007 asks for the full list of stores and copies rather than just the main database, then asks who holds the key, what else that key opens, and what happens when it has to be replaced. Replacement is the part usually discovered during an incident, when data written under the old key still has to be readable.",
+      "next_step": "The pack covers ownership, scope and replacement as decisions. Cryptographic implementation, media sanitisation, and whether the deployed storage is actually configured that way remain outside it."
+    },
+    {
+      "gap_id": "GAP-SR-3",
+      "control_id": "SR-3",
+      "title": "Code you did not write, running with your privileges",
+      "description": "Most of what ships is third-party code. It updates without being read, and it runs with everything the application can reach. A coding agent adding a package is the same decision made faster.",
+      "status": "uncovered",
+      "rationale": "This is a real gap rather than a scoping decision, and it is open for a specific reason: a pack needs grounded evidence, and the evidence registry does not yet hold a source that describes this failure. Writing the pack first and finding evidence for it afterwards is the wrong order, and it is the failure this project's own governance exists to prevent.",
+      "next_step": "Register verifiable public sources on component provenance and dependency update control, then draft a pack around which third-party code may enter, how a version is pinned and checked, and what happens when a new one is proposed."
+    },
+    {
+      "gap_id": "GAP-IR-4",
+      "control_id": "IR-4",
+      "title": "Responding to an incident",
+      "description": "Preparation, detection, analysis, containment, eradication and recovery, run by people with defined roles when something has gone wrong.",
+      "status": "uncovered",
+      "rationale": "Partly covered, and deliberately not more. The build-time half already has packs: OBS-003 asks which failures reach a person and how fast, OBS-001 asks what record a consequential action leaves, and AUT-001 asks for a way to switch an automated action off. What is left is an organisational programme, with roles, authority and rehearsal. That is not a decision made while designing software, and a pack that asked about it would be a checklist rather than a safeguard.",
+      "next_step": "No pack planned. If a build-time slice appears that the three existing packs do not already ask about, it belongs in one of them rather than in a new one."
+    },
+    {
+      "gap_id": "GAP-AT-2",
+      "control_id": "AT-2",
+      "title": "Training the people who use the system",
+      "description": "Role-appropriate awareness and training, so that the people working with a system understand the safeguards around it.",
+      "status": "uncovered",
+      "rationale": "Out of scope by decision. AgentDirective turns a description of a build into design decisions and machine-readable requirements. It has no view of who will operate the result, and a question about training would produce an answer nothing could check.",
+      "next_step": "No pack planned. This is a boundary of the product, not a backlog item."
+    }
+  ]
+}

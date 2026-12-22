@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "DUPLICATE_IRREVERSIBLE_EFFECT",
+  "version": "1.0.0",
+  "title": "Unknown dependency result is retried unsafely",
+  "description": "A system retries an operation after an ambiguous result without confirming the first attempt's outcome, so a non-idempotent, irreversible effect like a charge or a message can happen twice.",
+  "families": [
+    "RELIABILITY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "HTTP semantics standards define idempotent methods precisely because retrying a non-idempotent operation after an unclear result is a well-known way to cause a duplicate, irreversible effect.",
+      "source_refs": [
+        "RESEARCH_IDEMPOTENCY"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Reconciling the dependency's true state before retrying, and using a stable idempotency key when one is available, prevents an ambiguous result from becoming a duplicate irreversible effect.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "REL-002"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

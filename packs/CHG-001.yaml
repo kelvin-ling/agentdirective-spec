@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "CHG-001",
+  "version": "1.0.0",
+  "title": "Protected Production Change",
+  "summary": "Make production changes reviewable, bounded, reversible where possible, and observable before automation can apply them.",
+  "status": "review",
+  "categories": ["CHANGE_SAFETY", "PRODUCTION", "AUTHORITY"],
+  "applies_when": { "characteristic": "PRODUCTION_MODIFICATION", "equals": true },
+  "priority": 5,
+  "failure_modes": [{ "id": "UNREVIEWED_PRODUCTION_CHANGE", "title": "Automated production change bypasses a confirmed boundary", "description": "A deployment or configuration change reaches production without precondition checks, approval, rollback, or an accountable record." }],
+  "control_objective": "Protect production changes with explicit scope, preflight validation, approval, staged rollout, rollback, and auditability.",
+  "questions": [{ "id": "CHG-001-Q1", "type": "confirmation", "text": "Which production changes require explicit approval and staged rollout?", "why": "The system must not infer the acceptable blast radius for a production change.", "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["CHG-001-R1"] }],
+  "requirements": [{ "id": "CHG-001-R1", "statement": "Require preflight validation, scoped approval, staged or bounded rollout, rollback readiness, and an audit record for production changes.", "severity": "critical", "observability_refs": ["PRODUCTION_CHANGE_EVENT"], "test_refs": ["PRODUCTION_CHANGE_TEST"] }],
+  "observability": { "required_events": ["PRODUCTION_CHANGE_EVENT"], "required_fields": ["CORRELATION_ID", "CHANGE_ID", "ACTOR", "APPROVAL_STATE", "OUTCOME"], "excluded_fields": ["SECRET", "TOKEN", "RAW_CONFIGURATION"] },
+  "verification": { "required_tests": [{ "id": "PRODUCTION_CHANGE_TEST", "description": "Verify preflight rejection, approval, staged rollout, rollback, disable, and audit behavior." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition", "operational_procedure"] },
+  "prompt_template": "Treat production modification as a protected change. Preserve unresolved approval, rollout, and rollback decisions.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_LEAST_AUTHORITY", "relationship": "authoritative_guidance" }, { "source_id": "GUIDANCE_AUDITABILITY", "relationship": "supporting_guidance" }],
+  "incident_pattern_refs": ["UNREVIEWED_PRODUCTION_CHANGE"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "CM-3", "control_title": "Configuration Change Control", "relationship": "partially_addresses", "rationale": "Approval, staged rollout, and rollback requirements operationalize a slice of change control; they do not establish complete configuration governance.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "CM-4", "control_title": "Impact Analyses", "relationship": "partially_addresses", "rationale": "Preflight validation and bounded blast radius support focused impact analysis; they do not replace a full analysis process.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-2", "control_title": "Event Logging", "relationship": "partially_addresses", "rationale": "Production change events provide focused logging for reconstruction; they do not represent a complete audit program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

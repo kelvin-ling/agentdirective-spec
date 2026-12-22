@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNBOUNDED_RESOURCE_CONSUMPTION",
+  "version": "1.0.0",
+  "title": "Automation consumes resources without a confirmed limit",
+  "description": "An automated process can call an expensive dependency or run a large batch without a rate, concurrency, or spending limit, so a bug or unexpected input can consume unbounded time, quota, or money.",
+  "families": [
+    "AUTOMATION",
+    "RELIABILITY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "Guidance on remote dependency handling documents that unbounded retries, unlimited concurrency, and unbounded batch sizes are a recurring cause of runaway resource and cost consumption in automated systems.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "An explicit, enforced limit on requests, batch size, concurrency, or spend stops a single misbehaving process from consuming unbounded resources before anyone notices.",
+      "source_refs": [
+        "GUIDANCE_AUTOMATION"
+      ]
+    }
+  ],
+  "control_implications": [
+    "AUT-003"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

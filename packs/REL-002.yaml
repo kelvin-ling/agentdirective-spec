@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "REL-002",
+  "version": "1.0.0",
+  "title": "Irreversible Dependency Reconciliation",
+  "summary": "Reconcile ambiguous external results before retrying an irreversible operation.",
+  "status": "review",
+  "categories": ["RELIABILITY", "RECOVERY", "EXTERNAL_DEPENDENCY"],
+  "applies_when": { "all": [{ "characteristic": "EXTERNAL_DEPENDENCY", "equals": true }, { "characteristic": "IRREVERSIBLE_ACTION", "equals": true }] },
+  "priority": 5,
+  "failure_modes": [{ "id": "DUPLICATE_IRREVERSIBLE_EFFECT", "title": "Unknown dependency result is retried unsafely", "description": "A timeout or partial response leads to a duplicate irreversible effect because the local system does not reconcile the remote state." }],
+  "control_objective": "Make irreversible dependency operations idempotent where possible and reconcile ambiguous outcomes before retry or compensation.",
+  "questions": [{ "id": "REL-002-Q1", "type": "choice", "text": "What is the recovery path when an irreversible dependency operation has an unknown result?", "why": "The system must not silently choose retry, compensation, or operator escalation.", "choices": ["reconcile_before_retry", "hold_for_operator", "compensate_if_supported"], "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["REL-002-R1"] }],
+  "requirements": [{ "id": "REL-002-R1", "statement": "Use idempotency or reconciliation before retry, preserve ambiguous outcomes, bound compensation, and expose unresolved operations for review.", "severity": "critical", "observability_refs": ["RECONCILIATION_EVENT"], "test_refs": ["IRREVERSIBLE_RECONCILIATION_TEST"] }],
+  "observability": { "required_events": ["RECONCILIATION_EVENT"], "required_fields": ["CORRELATION_ID", "DEPENDENCY", "IDEMPOTENCY_KEY", "REMOTE_STATE", "OUTCOME"], "excluded_fields": ["SECRET", "RAW_RESPONSE_BODY"] },
+  "verification": { "required_tests": [{ "id": "IRREVERSIBLE_RECONCILIATION_TEST", "description": "Exercise success, timeout, duplicate request, ambiguous result, reconciliation, compensation, and operator hold." }], "evidence_expected": ["implementation_location", "test_result", "telemetry_definition", "operational_procedure"] },
+  "prompt_template": "An unknown external result is unresolved state. Reconcile before repeating an irreversible effect.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_RELIABILITY", "relationship": "supporting_guidance" }, { "source_id": "RESEARCH_IDEMPOTENCY", "relationship": "technical_research" }],
+  "incident_pattern_refs": ["DUPLICATE_IRREVERSIBLE_EFFECT"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "CP-10", "control_title": "System Recovery", "relationship": "partially_addresses", "rationale": "Reconciliation, compensation bounds, and operator hold address a defined recovery path; they do not cover all contingencies.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-13", "control_title": "Predictable Failure Prevention", "relationship": "partially_addresses", "rationale": "Idempotency and reconciliation reduce duplicate-effect failure modes; they do not establish full prevention.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-10", "control_title": "Non-repudiation", "relationship": "informs", "rationale": "Preserved remote state and correlation inform attribution of ambiguous operations; they do not establish non-repudiation.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

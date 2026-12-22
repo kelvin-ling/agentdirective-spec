@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentdirective.org/schemas/evidence-source-registry-v1.schema.json",
+  "title": "AgentDirective Evidence Source Registry v1",
+  "description": "Versioned public source metadata used by Control Pack evidence references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_version", "methodology_version", "sources"],
+  "properties": {
+    "$schema": { "type": "string", "format": "uri-reference" },
+    "registry_version": { "$ref": "#/$defs/semver" },
+    "methodology_version": { "$ref": "#/$defs/semver" },
+    "sources": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/source" } }
+  },
+  "$defs": {
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
+    "token": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,79}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "title", "publisher", "source_type", "url", "citation", "scope", "accessed_at", "status"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/token" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "publisher": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "source_type": { "enum": ["guidance", "standard", "technical_research", "incident_fact"] },
+        "url": { "type": "string", "format": "uri-reference" },
+        "citation": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "scope": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "accessed_at": { "type": "string", "format": "date-time" },
+        "status": { "enum": ["active", "archived"] }
+      }
+    }
+  }
+}

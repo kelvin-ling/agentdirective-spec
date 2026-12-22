@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "INVISIBLE_ADMINISTRATIVE_CHANGE",
+  "version": "1.0.0",
+  "title": "Privileged production change cannot be reconstructed",
+  "description": "An administrative or configuration change to production happens without a retained record of who approved it, what changed, and what the rollback path was, so a later investigation cannot reconstruct what happened.",
+  "families": [
+    "OBSERVABILITY",
+    "CHANGE_SAFETY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "Event-logging guidance documents that administrative and configuration changes are a common gap in audit trails, since routine operational changes are less consistently logged than customer-facing actions.",
+      "source_refs": [
+        "GUIDANCE_AUDITABILITY"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Recording a privacy-minimized summary of who approved a change, what changed, and the rollback path closes the gap between what happened and what can later be reviewed.",
+      "source_refs": [
+        "GUIDANCE_AUDITABILITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "OBS-002"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

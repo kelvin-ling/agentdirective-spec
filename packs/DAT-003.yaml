@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "DAT-003",
+  "version": "1.0.0",
+  "title": "Tenant Data Isolation",
+  "summary": "Define storage, query, cache, and operational boundaries that prevent one tenant's data from appearing in another tenant's context.",
+  "status": "review",
+  "categories": ["DATA", "PRIVACY", "MULTI_TENANCY"],
+  "applies_when": { "all": [{ "characteristic": "MULTI_TENANT", "equals": true }, { "characteristic": "SENSITIVE_DATA", "equals": true }] },
+  "priority": 5,
+  "failure_modes": [{ "id": "TENANT_DATA_MIXING", "title": "Tenant data is mixed across a boundary", "description": "Storage, cache, search, logs, or exports allow data from one tenant to be selected or disclosed in another tenant's context." }],
+  "control_objective": "Make tenant isolation explicit across storage, retrieval, caching, logging, deletion, and export paths.",
+  "questions": [{ "id": "DAT-003-Q1", "type": "multi_select", "text": "Which data paths require an explicit tenant-isolation check?", "why": "Isolation can fail outside the primary database query, including caches, search, logs, and exports.", "choices": ["storage_and_queries", "cache_and_search", "logs_and_exports"], "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["DAT-003-R1"] }],
+  "requirements": [{ "id": "DAT-003-R1", "statement": "Enforce tenant context at storage, retrieval, cache, search, logging, deletion, and export boundaries, and test cross-tenant denial.", "severity": "critical", "observability_refs": ["TENANT_DATA_EVENT"], "test_refs": ["TENANT_DATA_BOUNDARY_TEST"] }],
+  "observability": { "required_events": ["TENANT_DATA_EVENT"], "required_fields": ["CORRELATION_ID", "TENANT_ID", "DATA_CLASS", "OPERATION", "OUTCOME"], "excluded_fields": ["RAW_DATA", "SECRET"] },
+  "verification": { "required_tests": [{ "id": "TENANT_DATA_BOUNDARY_TEST", "description": "Verify tenant-scoped reads, writes, cache keys, search filters, deletion, export, and denied cross-tenant access." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"] },
+  "prompt_template": "Treat tenant isolation as an end-to-end data boundary, not only a UI or database convention.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_DATA_MINIMIZATION", "relationship": "authoritative_guidance" }, { "source_id": "GUIDANCE_LEAST_AUTHORITY", "relationship": "supporting_guidance" }],
+  "incident_pattern_refs": ["TENANT_DATA_MIXING"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-3", "control_title": "Access Enforcement", "relationship": "partially_addresses", "rationale": "Tenant context at authorization and data boundaries supports a defined access partition; it does not cover all access enforcement.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-4", "control_title": "Information Flow Enforcement", "relationship": "partially_addresses", "rationale": "Cross-tenant denial across storage, cache, search, logs, and export addresses selected information flows; it is not complete flow coverage.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "PT-5", "control_title": "Processing Personally Identifiable Information", "relationship": "partially_addresses", "rationale": "Tenant-scoped processing and deletion boundaries reduce inappropriate PII processing; they do not establish privacy compliance.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

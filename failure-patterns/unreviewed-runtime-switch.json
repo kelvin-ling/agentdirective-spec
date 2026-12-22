@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNREVIEWED_RUNTIME_SWITCH",
+  "version": "1.0.0",
+  "title": "Production behaviour changes without going through a deployment",
+  "description": "A feature flag, environment variable, tuning parameter, or remote configuration value changes what the system does in production. No code was deployed, so the approval, staged rollout, health check and rollback the deployment path provides were never involved. The change is often made by someone other than the person who wrote the behaviour it enables, sometimes in a hurry, sometimes reusing a switch whose original meaning has been forgotten -- and there may be no record of who turned it on or what it now controls.",
+  "families": ["CHANGE", "RECOVERY"],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2012 U.S. regulatory order describes a production trading system in which activating a flag caused dormant code that had been left on a server to begin executing, producing erroneous orders at scale within minutes.",
+      "source_refs": ["INC_PROD_DEPLOY_FAILURE_2012"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "That record describes a switch whose current effect differed from what those flipping it understood it to do, which supports treating a runtime switch as a change that needs a stated owner, a stated effect, and a way back -- rather than as configuration that sits outside change control.",
+      "source_refs": ["INC_PROD_DEPLOY_FAILURE_2012", "GUIDANCE_NIST_SP_800_53_5_2_0"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_3",
+      "kind": "supported_interpretation",
+      "statement": "A published control catalog treats configuration change control and access restrictions for change as their own control areas, distinct from deployment, which is consistent with a runtime switch needing its own record of who changed it and to what.",
+      "source_refs": ["GUIDANCE_NIST_SP_800_53_5_2_0", "GUIDANCE_AUDITABILITY"]
+    }
+  ],
+  "control_implications": ["CHG-003"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization.",
+    "Naming which switches are consequential records an intended boundary; it does not demonstrate that the deployed system enforces it.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "OBS-003",
+  "version": "1.0.0",
+  "title": "Failure Visibility and Escalation",
+  "summary": "Decide which failures a person must be told about, who is told, and how fast \u2014 so a broken job, a backed-up queue, or a degraded dependency is not discovered by a customer first.",
+  "status": "review",
+  "categories": [
+    "OBSERVABILITY",
+    "RELIABILITY"
+  ],
+  "applies_when": {
+    "any": [
+      {
+        "characteristic": "CONSEQUENTIAL_ACTION",
+        "equals": true
+      },
+      {
+        "characteristic": "EXTERNAL_DEPENDENCY",
+        "equals": true
+      }
+    ]
+  },
+  "priority": 3,
+  "failure_modes": [
+    {
+      "id": "INVISIBLE_FAILURE",
+      "title": "Something is broken and nobody finds out until a customer says so",
+      "description": "Errors are caught and swallowed, a queue backs up with no threshold, a scheduled job stops running, or a dependency degrades, and none of it reaches a person because nothing states which conditions are worth telling someone about."
+    }
+  ],
+  "control_objective": "Ensure the conditions that mean the system is not doing its job reach a named person or channel within a confirmed time, and that a swallowed error is never the end of the story.",
+  "questions": [
+    {
+      "id": "OBS-003-Q1",
+      "type": "scope",
+      "text": "Which failures must reach a person, who is told, and how quickly?",
+      "why": "Alerting everything is the same as alerting nothing. Naming the conditions that matter, and who acts on them, is the decision only you can make.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": [
+        "OBS-003-R1"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "OBS-003-R1",
+      "statement": "Emit a distinguishable signal for each confirmed failure condition, route it to the confirmed recipient within the confirmed time, never discard an error without recording it, and ensure the notification path does not depend solely on the component it reports about.",
+      "severity": "high",
+      "observability_refs": [
+        "FAILURE_SIGNAL_EVENT"
+      ],
+      "test_refs": [
+        "FAILURE_VISIBILITY_TEST"
+      ]
+    }
+  ],
+  "observability": {
+    "required_events": [
+      "FAILURE_SIGNAL_EVENT"
+    ],
+    "required_fields": [
+      "CORRELATION_ID",
+      "CONDITION",
+      "SEVERITY",
+      "NOTIFIED_TARGET",
+      "OUTCOME"
+    ],
+    "excluded_fields": [
+      "RAW_USER_CONTENT",
+      "SECRET",
+      "CUSTOMER_RECORD"
+    ]
+  },
+  "verification": {
+    "required_tests": [
+      {
+        "id": "FAILURE_VISIBILITY_TEST",
+        "description": "Induce each confirmed failure condition, including a dependency timeout and a job that does not run at all, and confirm a signal reaches the confirmed recipient rather than only being logged."
+      }
+    ],
+    "evidence_expected": [
+      "configuration_or_policy",
+      "implementation_location",
+      "test_result",
+      "telemetry_definition",
+      "operational_procedure"
+    ]
+  },
+  "prompt_template": "Implement a distinguishable signal and notification path for each confirmed failure condition. Never swallow an error silently, and report any failure mode that currently has no path to a person.",
+  "evidence_refs": [
+    {
+      "source_id": "GUIDANCE_RELIABILITY",
+      "relationship": "authoritative_guidance"
+    },
+    {
+      "source_id": "GUIDANCE_AUDITABILITY",
+      "relationship": "authoritative_guidance"
+    }
+  ],
+  "incident_pattern_refs": [
+    "INVISIBLE_FAILURE"
+  ],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SI-4",
+      "control_title": "System Monitoring",
+      "relationship": "partially_addresses",
+      "rationale": "Emitting and routing a signal for confirmed failure conditions is monitoring for this system; it does not cover the full control family.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "AU-6",
+      "control_title": "Audit Record Review, Analysis, and Reporting",
+      "relationship": "informs",
+      "rationale": "A confirmed recipient and time for each condition supports review turning a signal into a finding; it is not a complete review programme.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "IR-4",
+      "control_title": "Incident Handling",
+      "relationship": "informs",
+      "rationale": "Getting a failure to a person is a precondition for incident handling; it does not establish an incident-response capability.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    }
+  ]
+}

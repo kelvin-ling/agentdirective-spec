@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "AI-003",
+  "version": "1.0.0",
+  "title": "High-Consequence Model Review",
+  "summary": "Keep high-consequence model suggestions visibly provisional until an authorized person confirms the action boundary.",
+  "status": "review",
+  "categories": ["AI", "HUMAN_CONTROL", "AUTHORITY"],
+  "applies_when": { "all": [{ "characteristic": "AI_CONTROLLED", "equals": true }, { "characteristic": "IRREVERSIBLE_ACTION", "equals": true }] },
+  "priority": 5,
+  "failure_modes": [{ "id": "AUTOMATED_HIGH_CONSEQUENCE_DECISION", "title": "A model suggestion becomes an irreversible decision", "description": "A model's confidence or fluent output is treated as authorization for an action that is difficult or impossible to undo." }],
+  "control_objective": "Separate model suggestion from authorization and require consequence-aware human review before irreversible effects.",
+  "questions": [{ "id": "AI-003-Q1", "type": "confirmation", "text": "Which model-assisted actions require explicit human confirmation before execution?", "why": "A model cannot choose its own level of authority for a high-consequence action.", "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["AI-003-R1"] }],
+  "requirements": [{ "id": "AI-003-R1", "statement": "Keep model output provisional, require explicit human confirmation for irreversible effects, record decision provenance, and provide a stop path.", "severity": "critical", "observability_refs": ["MODEL_REVIEW_EVENT"], "test_refs": ["MODEL_REVIEW_BOUNDARY_TEST"] }],
+  "observability": { "required_events": ["MODEL_REVIEW_EVENT"], "required_fields": ["CORRELATION_ID", "MODEL_VERSION", "DECISION_SOURCE", "REVIEW_STATE", "OUTCOME"], "excluded_fields": ["RAW_PROMPT", "SECRET", "CUSTOMER_CONTENT"] },
+  "verification": { "required_tests": [{ "id": "MODEL_REVIEW_BOUNDARY_TEST", "description": "Verify suggestion, rejection, confirmation, stale decision, duplicate, stop, and audit behavior." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"] },
+  "prompt_template": "A model may suggest, but an authorized person confirms the irreversible boundary. Preserve uncertainty and provenance.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_AI_CONTENT_BOUNDARY", "relationship": "supporting_guidance" }, { "source_id": "GUIDANCE_AUTOMATION", "relationship": "authoritative_guidance" }],
+  "incident_pattern_refs": ["AUTOMATED_HIGH_CONSEQUENCE_DECISION"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-6", "control_title": "Least Privilege", "relationship": "partially_addresses", "rationale": "The provisional-output and explicit-confirmation boundary constrains automated authority; it does not cover the full access-control program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SA-8", "control_title": "Security and Privacy Engineering Principles", "relationship": "partially_addresses", "rationale": "The stop path and decision provenance apply engineering principles to a model-assisted action; they are not a complete engineering review.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_AI_RMF_1_0", "control_id": "MAP 3.5", "control_title": "Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the Govern function", "relationship": "partially_addresses", "rationale": "Explicit confirmation and a stop path operationalize human oversight for this use case; they are not an AI RMF assessment.", "source_id": "GUIDANCE_NIST_AI_RMF_1_0" }]
+}

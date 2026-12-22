@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "IDN-001",
+  "version": "1.0.0",
+  "title": "Least Authority for Automated Tools",
+  "summary": "Constrain automated tool calls to the minimum resources, operations, and approval scope required by the confirmed design.",
+  "status": "review",
+  "categories": ["IDENTITY", "AUTHORITY"],
+  "applies_when": { "all": [
+    { "characteristic": "TOOL_ACCESS", "equals": true },
+    { "any": [{ "characteristic": "PRIVILEGED_ACTION", "equals": true }, { "characteristic": "CONSEQUENTIAL_ACTION", "equals": true }] }
+  ] },
+  "priority": 5,
+  "failure_modes": [{
+    "id": "EXCESS_TOOL_AUTHORITY",
+    "title": "Excess authority on an automated tool",
+    "description": "A tool can read, change, or administer resources beyond the action and scope confirmed by an authorized person."
+  }],
+  "control_objective": "Limit automated tools by operation, resource, environment, actor, and time, with explicit approval for privileged actions.",
+  "questions": [{
+    "id": "IDN-001-Q1",
+    "type": "scope",
+    "text": "Which operations and resources may the automated tool access?",
+    "why": "A tool grant should be a bounded scope rather than an implicit administrator role.",
+    "allows_custom": true,
+    "allows_unresolved": true,
+    "requirement_refs": ["IDN-001-R1"]
+  }],
+  "requirements": [{
+    "id": "IDN-001-R1",
+    "statement": "Use allowlisted operations and resources, separate read and write authority, require explicit approval for privileged changes, and expire temporary grants.",
+    "severity": "critical",
+    "observability_refs": ["AUTHORITY_CHANGE_EVENT"],
+    "test_refs": ["TOOL_AUTHORITY_TEST"]
+  }],
+  "observability": {
+    "required_events": ["AUTHORITY_CHANGE_EVENT"],
+    "required_fields": ["CORRELATION_ID", "ACTOR", "OPERATION", "RESOURCE", "APPROVAL_STATE"],
+    "excluded_fields": ["ACCESS_TOKEN", "RAW_PROMPT"]
+  },
+  "verification": {
+    "required_tests": [{ "id": "TOOL_AUTHORITY_TEST", "description": "Verify allowlists, denied operations, privileged approval, and grant expiry." }],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "operational_procedure"]
+  },
+  "prompt_template": "Implement least authority for every automated tool. Do not expand permissions to resolve an unknown without an explicit decision.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_LEAST_AUTHORITY", "relationship": "authoritative_guidance" }],
+  "incident_pattern_refs": ["EXCESS_TOOL_AUTHORITY"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-6", "control_title": "Least Privilege", "relationship": "partially_addresses", "rationale": "Operation, resource, environment, and expiry allowlists operationalize least authority for tools; they do not cover the full access program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-3", "control_title": "Access Enforcement", "relationship": "partially_addresses", "rationale": "Denied operations and explicit approval support access enforcement at the tool boundary; they do not establish complete enforcement.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

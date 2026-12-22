@@ -1,0 +1,122 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "INP-002",
+  "version": "1.0.0",
+  "title": "Uploaded File and Document Handling",
+  "summary": "Decide which file types and sizes you accept, store them under a name and location the uploader does not control, and never serve or open one in a way that lets its content or name reach somewhere it should not.",
+  "status": "review",
+  "categories": [
+    "DATA",
+    "AUTOMATION"
+  ],
+  "applies_when": {
+    "characteristic": "UNTRUSTED_INPUT",
+    "equals": true
+  },
+  "priority": 4,
+  "failure_modes": [
+    {
+      "id": "UNSAFE_FILE_HANDLING",
+      "title": "A file someone else chose is treated like a file you wrote",
+      "description": "An uploaded document, image, or archive is stored under a name the uploader controls, served from a path that also serves code, opened by a parser with no size or depth bound, or handed to another user without a check."
+    }
+  ],
+  "control_objective": "Ensure supplied files have a confirmed accepted set of types and sizes, are stored under a system-controlled name and location outside any path that executes code, are bounded when parsed, and are only ever returned to a party entitled to them.",
+  "questions": [
+    {
+      "id": "INP-002-Q1",
+      "type": "scope",
+      "text": "Which file types and sizes do you accept, and who may download them afterwards?",
+      "why": "An accept-anything upload is the easiest thing to build and the hardest to bound later. The types, the size, and who may read the file back are all yours to state.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": [
+        "INP-002-R1"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "INP-002-R1",
+      "statement": "Accept only the confirmed file types and sizes, verify type by content rather than by extension alone, store each file under a system-generated name and location outside any path that serves or executes application code, bound the size and nesting depth of anything parsed or expanded, and authorize every download against the confirmed audience.",
+      "severity": "critical",
+      "observability_refs": [
+        "FILE_UPLOAD_EVENT"
+      ],
+      "test_refs": [
+        "FILE_HANDLING_TEST"
+      ]
+    }
+  ],
+  "observability": {
+    "required_events": [
+      "FILE_UPLOAD_EVENT"
+    ],
+    "required_fields": [
+      "CORRELATION_ID",
+      "DETECTED_TYPE",
+      "SIZE",
+      "DECISION",
+      "OUTCOME"
+    ],
+    "excluded_fields": [
+      "FILE_CONTENT",
+      "RAW_USER_CONTENT",
+      "SECRET"
+    ]
+  },
+  "verification": {
+    "required_tests": [
+      {
+        "id": "FILE_HANDLING_TEST",
+        "description": "Upload a file whose extension disagrees with its content, a name containing path separators, an archive that expands far beyond its compressed size, and an oversize file, and confirm each is refused; then attempt to download another party's file and confirm denial."
+      }
+    ],
+    "evidence_expected": [
+      "configuration_or_policy",
+      "implementation_location",
+      "test_result",
+      "telemetry_definition"
+    ]
+  },
+  "prompt_template": "Implement the confirmed accepted file types, sizes, and download audience. Store files under system-generated names outside any executable path, bound anything parsed or expanded, and report any upload path that cannot be bounded.",
+  "evidence_refs": [
+    {
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0",
+      "relationship": "authoritative_guidance"
+    },
+    {
+      "source_id": "GUIDANCE_AI_CONTENT_BOUNDARY",
+      "relationship": "authoritative_guidance"
+    }
+  ],
+  "incident_pattern_refs": [
+    "UNSAFE_FILE_HANDLING"
+  ],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SI-3",
+      "control_title": "Malicious Code Protection",
+      "relationship": "informs",
+      "rationale": "Constraining accepted types and storing files outside executable paths reduces one avenue for malicious content; it is not malicious-code protection on its own.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SI-10",
+      "control_title": "Information Input Validation",
+      "relationship": "partially_addresses",
+      "rationale": "Verifying type by content and bounding size is input validation for the upload path; it does not cover the full control family.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "SC-5",
+      "control_title": "Denial-of-Service Protection",
+      "relationship": "informs",
+      "rationale": "Bounding parse size and expansion depth limits one avenue of resource exhaustion; it is not a denial-of-service strategy.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    }
+  ]
+}

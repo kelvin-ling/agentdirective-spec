@@ -1,0 +1,190 @@
+{
+  "signals_version": "0.11.1",
+  "methodology_version": "0.1.0",
+  "description": "Versioned deterministic phrase and pattern dictionary shared with the browser and canonical extractor. Coverage is maintained as generalized concepts, common inflections, and workflow phrasing, then checked by versioned prompt benchmarks; it is not an exhaustive product-name list.",
+  "signals": [
+    {
+      "id": "SIG_AI_CONTROLLED",
+      "characteristic": "AI_CONTROLLED",
+      "patterns": [
+        "\\bAI\\b|artificial intelligence|language model|\\bLLM\\b|\\bGPT\\b|generative AI|machine learning|\\bML model\\b|coding agent|autonomous agent|chatbot|chat bot|virtual assistant|AI assistant|smart assistant|AI-powered|AI powered|model-powered|model-generated|copilot|recommendation engine|natural language processing|\\bNLP\\b|(?:AI|machine learning|language) model|a model (?:that )?(?:reads?|reviews?|classifies?|recommends?|generates?|summari[sz]es?|selects?)|model-assisted|\\bRAG\\b|retrieval-?augmented|embedding|vector (?:database|store|search)|predict(?:s|ing)? (?:churn|risk|fraud|demand)|scoring model|classifier|plagiarism|drift|fine-?tune|\\bLLM agent\\b|flags? suspicious"
+      ],
+      "confidence": 0.9,
+      "reason": "The proposal describes an AI, model-assisted, chatbot, or autonomous component."
+    },
+    {
+      "id": "SIG_UNTRUSTED_INPUT",
+      "characteristic": "UNTRUSTED_INPUT",
+      "patterns": [
+        "user input|customer message|customer request|customer can (?:submit|upload|message|chat)|users? can (?:submit|upload|post|message|chat|comment)|public form|file upload|uploaded file|third-party content|untrusted|user-submitted|user submitted|form submission|incoming email|webhook (?:from|trigger)|public API endpoint|user-generated content|post(?:s|ing)? (?:a |an )?(?:recipe|comment|review|reply|message)|comments? (?:section|on)|leave a review|customer (?:message|chat|conversation|inquiry|request)|upload(?:s|ed|ing)? (?:a |the |your |user )?(?:files?|documents?|resumes?|photos?|images?|records?)|(?:accept|accepts|receive|receives|collect|collects).{0,40}(?:comments?|reviews?|photos?|images?)|uploaded documents?|support (?:inbox|queue|tickets?)|customer (?:chat|conversation)s?|clients? upload|users? upload|applicants? (?:submit|apply|upload)|public (?:submission|listing)|sellers? list|user-?submitted|leave (?:a )?reviews?|leave (?:a )?comments?|post(?:s|ing)? reviews?|reviews? on (?:my|our|the)|rating(?:s)? (?:system|from)|document upload|upload(?:s|ed|ing)? (?:essays?|videos?|photos?|invoices?|receipts?)|user-?generated|comment thread|upvote|reporting (?:a )?(?:post|comment|user)|host(?:s)? list|guest(?:s)? book|shared scoreboard|multiplayer|moderat(?:e|es|ing) (?:messages?|posts?|comments?|content)|copyright claim|takedown (?:request|notice)|dispute|scrape|scraping|public (?:API|endpoint|form)|free tier",
+        "browser extension|chrome extension|firefox extension|highlighted text|selected text on (?:a|the) page|page content|web scrap(?:e|er|ing)|scrape[sd]? (?:a |the )?(?:site|page|web)",
+        "import(?:s|ing)? (?:a |an )?(?:spreadsheet|csv|excel|file|feed|list)|upload(?:s|ing)? (?:a |an )?(?:spreadsheet|csv|excel)|scanned (?:contract|document|invoice)s?|let (?:people|users?|staff|clients?) search",
+        "files? uploaded by|uploads? for (?:customer|client|identity|confidential)|people upload|public uploads?|user-provided files?|outside documents?|arbitrary files?|files? submitted (?:through|to|by)|accepts? (?:user |community )?posts?|feedback (?:box|form).{0,30}(?:anyone|public|visitor)|contact form.{0,30}(?:message|free-text)|receives? free-text messages?|files? from (?:outside|external|unknown) users?|intake page.{0,35}(?:documents?|records?)|webhook endpoint|webhook receiver|event payloads? from (?:outside|external|third parties)|callbacks? from (?:a )?vendor|customer accounts? with passwords?|registration and login|sign-?in for users?|user accounts?.{0,30}(?:password|login|recovery)|member login|support requests?|messages? from customers"
+      ],
+      "confidence": 0.85,
+      "reason": "The proposal accepts content controlled by users, customers, or external parties."
+    },
+    {
+      "id": "SIG_SENSITIVE_DATA",
+      "characteristic": "SENSITIVE_DATA",
+      "patterns": [
+        "personal data|\\bPII\\b|personal information|health data|medical record|financial record|invoice|billing record|customer data|confidential data|regulated data|employee record|employee data|payroll|salary|social security|\\bSSN\\b|credit card|date of birth|student data|children'?s data|biometric|location data|government ID|passport number|driver'?s licen[cs]e|bank account|tax (?:document|record|filing)|background check|medical|health record|HR platform|human resources platform|onboarding document|personal finance|expense tracking|track (?:your |my )?expenses|set (?:a )?budget|financial data|customer leads?|contact information|\\bCRM\\b|lead information|password|login credentials|stored credentials|financial transactions?|business transaction records?|accounting records?|general ledger|journal entries|(?:SAP|ERP).{0,40}(?:transaction|ledger|accounting)|(?:transaction|ledger|accounting).{0,40}(?:SAP|ERP)|patient (?:data|record|records|notes|portal|history)|clinical (?:data|record|records|notes)|student records?|student information|resume(?:s)?|healthcare records?|lab result|test result|prescri(?:be|ption)|symptom|diagnos(?:is|es|tic)|telehealth|telemedicine|immuni[sz]ation|medication|clinical trial|grade(?:s|book)?\\b|transcript|report card|attendance record|credit (?:score|report|check)|loan application|mortgage|underwrit|\\bKYC\\b|know your customer|anti-money|\\bAML\\b|identity document|passport scan|proof of address|benefici(?:ary|aries)|applicant|candidate (?:profile|record|data)|\\bCV\\b|cover letter|time-?off request|leave request|performance review|disciplinary|client (?:list|record|file|information)|contact list|mailing list|subscriber list|member(?:ship)? record|donor|tenant (?:record|detail)|patient (?:detail|info)|client (?:detail|info)|manage my clients?|manage (?:my |our )?(?:customers?|clients?|members?|patients?|staff|employees?)|\\bHR\\b (?:app|system|tool|platform|onboarding)|onboarding (?:app|system|flow|process)|employee onboarding|new hire|sign ?up (?:for|to)|newsletter|email list|waitlist|customer(?:s)? (?:book|books|booking)|book(?:s|ing)? (?:my|our|a|an) \\w+ (?:service|studio|appointment|table|room)|member(?:s)? area|user profile|account details|address book|click analytics|usage analytics|telemetry|notes? app|habit tracker|customer lifetime value|customer record|master data|golden record|data warehouse|lakehouse|feature store|exec(?:utive)? dashboard|business intelligence|\\bGDPR\\b|\\bCCPA\\b|\\bHIPAA\\b|data subject|right to (?:be forgotten|erasure)|consent (?:record|tracking|management)|behaviour note|behavior note|double-?entry|bank transaction|open banking|account aggregation|spend control|card issuing|leaderboard|workout (?:data|log|history|record|plan)s?|fitness data|photo sharing|friend request|log (?:shipping|retention|aggregation)|short-?lived credential|secrets? broker|role mapping|single sign-?on|\\bSSO\\b|case management|social worker|benefits? application|permit|\\bEHR\\b|\\bHL7\\b|\\bFHIR\\b|radiology|drug interaction|pharmacist|essay|submission|proctor|exam|paywall|identity verification",
+        "consent (?:record|tracking|management|log|form)|participant consent|research participation|open banking|account aggregation|aggregat(?:e|es|ing|ion)(?: of)? (?:customer |bank )?accounts|data warehouse|exec(?:utive)? dashboard|pull(?:s|ing)? from (?:the )?warehouse",
+        "clinic|dental (?:practice|surgery)|veterinar|\\bGP\\b practice|medical practice|scanned contract|contract(?:s)? (?:store|repository|management)|store(?:s|d)? .{0,20}contracts?|incident (?:report|log|record)s?|record(?:s|ing)? incidents?|near miss|\\bHR\\b (?:file|record|document)s?|confidential (?:case )?notes?|sensitive (?:files?|application records?)|private client (?:files?|paperwork)|customer documents?|scanned records?|account information|account recovery",
+        "client(?:s)? (?:data|information|details?|accounts?|records?)|client lifetime value|clients? (?:import|submit|send|when)|\\bbill(?:s)? (?:PDF|pdf|document|scan)|unpaid bills?|supplier bills?",
+        "patient (?:contact|personal|demographic|home|phone|insurance) (?:details|information|data|numbers?|address(?:es)?)|patients'? (?:names|addresses|phone numbers|emails|contact details)"
+      ],
+      "confidence": 0.85,
+      "reason": "The proposal refers to personal, confidential, regulated, financial, or otherwise sensitive data or records."
+    },
+    {
+      "id": "SIG_FINANCIAL_ACTION",
+      "characteristic": "FINANCIAL_ACTION",
+      "patterns": [
+        "refund|process(?:es|ing)? (?:a )?payment|charge (?:a )?(?:card|customer)|transfer money|payout|billing|invoice|invoicing|checkout|shopping cart|e-commerce|point of sale|payroll|wire transfer|chargeback|subscription (?:payment|billing)|recurring payment|sales order|purchase order|customer order|place an order|process(?:es|ing)? (?:an )?order|credit card|\\bPOS\\b system|order(?:ing)? (?:app|application|system|platform|management)|online order(?:ing)?|food delivery|delivery app|takeout order|restaurant (?:app|ordering)|financial transaction processing|settle(?:s|ment)? (?:a )?transaction|approve(?:s|d)? (?:a )?transaction|post(?:s|ing)? (?:a )?(?:journal|ledger) entry|financial (?:app|application|system|platform|software|tool|management)|manage(?:s|ment)? finances|personal finance app|place(?:s|d|ing)? orders?|payouts?|issue(?:s|d|ing)? (?:a )?payout|automatically approve(?:s|d)? purchase orders?|reimburs|commission|payout schedule|disburse|settle(?:ment)? run|in-?app purchase|microtransaction|top-?up|wallet|token transfer|send (?:tokens?|crypto|funds)|charge(?:s|d)? (?:customers?|users?|clients?) (?:monthly|weekly|annually|per)|subscription (?:box|service|plan)|recurring charge|dunning|goods receipt|three-?way match|accounts payable|accounts receivable|expense (?:claim|report|reimbursement)|petty cash|refund request|approve(?:s)? loans?|supplier order|vendor order|restock order|procure|loan (?:approval|origination)|pay (?:a )?deposit|deposits?|card payment|take payment|accept payment|discount code|promo code|voucher|referral (?:scheme|program|bonus)|paid (?:keys?|plan|tier)|order-?to-?cash|reconciliation|double-?entry transaction|post(?:s|ing)? transactions?|\\bACH\\b|payout(?:s)? to|get(?:s)? paid|paid weekly|paid monthly|spend(?:ing)? (?:cap|control|limit)|fine notice|penalt(?:y|ies)|metered (?:free )?articles?",
+        "send(?:s|ing)? (?:a |the )?bill|bill(?:s|ing)? (?:customers?|clients?|run)|unpaid bills?|authori[sz]e(?:s|d)? (?:expenses?|payments?|invoices?|purchases?|refunds?)|bill application"
+      ],
+      "confidence": 0.9,
+      "reason": "The proposal includes a payment, refund, transfer, billing, or ordering action."
+    },
+    {
+      "id": "SIG_PRIVILEGED_ACTION",
+      "characteristic": "PRIVILEGED_ACTION",
+      "patterns": [
+        "\\badmin\\b|administrator|privileged|change permissions|grant access|revoke access|delete production|production database|deploy to production|role-based access|elevated access|superuser|root access|impersonate|manage permissions|manage user roles|admin panel|admin dashboard|administrator panel|grant admin|rotate(?:s)? (?:the )?(?:credential|secret|key|password)|credential rotation|secret(?:s)? manager|key rotation|service account|kubernetes|\\bk8s\\b|cluster (?:admin|operator)|infrastructure as code|terraform|\\bIAM\\b|access control system|provision(?:s|ing)? (?:users?|accounts?)|rotat(?:e|es|ing) .{0,30}(?:credential|secret|key|password)|badge (?:access|reader|system)|physical access control|door (?:access|lock) system|single sign-?on|\\bSSO\\b|role mapping|secrets? broker|short-?lived credential|offboarding|revoke(?:s)? (?:all )?access|quarantine (?:an )?endpoint|runbook|chatops|\\bSIEM\\b|inspector(?:s)? approve|spend control",
+        "role[- ]based access|\\bRBAC\\b|role based|permission(?:s)? (?:screen|level|model|matrix|change)|access (?:right|level|control|review|request|policy|list)s?|who (?:can|may|is allowed to|should be able to)|only (?:finance|managers?|admins?|supervisors?|staff|the owner|authori[sz]ed)|read-?only access|temporary access|time-?limited access|least (?:access|privilege)|grant(?:s|ed|ing)? (?:a |an |the )?(?:access|permission|role)|remove(?:s|d)? access|revoke|de-?provision|break-?glass|second factor|two-?factor|\\bMFA\\b|\\b2FA\\b|sign(?:s)? off|sign-?off|dual (?:approval|control)|two people must|four-?eyes|maker-?checker|separat(?:e|ion) (?:of |the )?(?:dut(?:y|ies)|roles?|the person)|authori[sz]ation|authori[sz]ed to|not allowed to|restrict(?:s|ed|ing)? who|log (?:every |all )?(?:permission|access|admin)|audit (?:log|trail) of who|who accessed|staff (?:account|access)|contractor(?:s)? (?:access|need)|external auditor|leaves the (?:company|organi[sz]ation)|joiner|mover|leaver|token with the least",
+        "(?:should |can |may |must )?only (?:be able to )?(?:see|view|access|read|edit|change)|read only their own|only their own|their own (?:branch|team|region|store|site|records?|data|orders?|customers?|clients?)|each other'?s|who has access|access review|stop (?:staff|users?|people) from",
+        "permission management|granting and removing account access|changes? what users? (?:are allowed|can) to do|changes? account status|operator console.{0,30}account|deployment tool.{0,30}(?:live|production)|release agent.{0,40}(?:permission|production)|automation.{0,40}(?:configuration|infrastructure) changes? in production",
+        "who (?:allowed|is allowed)"
+      ],
+      "confidence": 0.9,
+      "reason": "The proposal can affect administrative, permissioned, or production resources."
+    },
+    {
+      "id": "SIG_TOOL_ACCESS",
+      "characteristic": "TOOL_ACCESS",
+      "patterns": [
+        "call tools|use tools|function calling|invoke an API|invoke APIs|external action|execute commands|execute code|run scripts|shell command|plugin(?:s)?|integrat(?:e|es|ion) with|connects? to (?:an? )?(?:API|service|tool)|third-party tool|automation that calls|zapier|browser automation|on my behalf|(?:bot|automation|agent|assistant).{0,80}(?:post|send|reply|publish|call|invoke|execute|update|delete)|(?:post|send|reply|publish|call|invoke|execute|update|delete).{0,40}on behalf|\\bRPA\\b|robotic process automation|(?:send|publish|post|call|invoke|execute).{0,50}(?:via|through|using) (?:an? )?(?:API|provider|service)|(?:bot|automation|agent|assistant).{0,80}(?:log(?:s|ging)? in|download|upload)|impersonat|act(?:s)? as (?:a |the )?user|connector|macro that|integrat(?:es|ion) between",
+        "on (?:my |our |their |his |her |a user'?s )?behalf"
+      ],
+      "confidence": 0.85,
+      "reason": "The proposal gives an automated component access to tools, functions, or external actions."
+    },
+    {
+      "id": "SIG_CONSEQUENTIAL_ACTION",
+      "characteristic": "CONSEQUENTIAL_ACTION",
+      "patterns": [
+        "refund|send email|send messages?|notify|publish|delete|deploy|change access|bulk action|automatically approve|issue invoices|send invoices|approve invoice|cancel(?:s|led|lation)?|approve(?:s|d)?|reject(?:s|ed)?|post on behalf|moderate content|ban (?:a |the )?user|suspend (?:a |an )?account|fulfill orders?|automatically respond|auto-respond|trigger(?:s)? (?:a |an )?workflow|escalate|close (?:a |the )?ticket|book(?:s|ing)? (?:an? )?appointment|schedule(?:s|ing)? (?:a |an )?(?:appointment|meeting)|reserve(?:s|ation)?|confirm(?:s)? (?:a )?booking|summarize(?:s)? (?:long )?threads?|order(?:ing)? (?:and )?(?:food )?delivery app|food delivery app|delivery app|(?:fulfill|fulfills|fulfilling|dispatch|dispatches|dispatching|process|processes|processing|place|places|placing|manage|manages|managing|track|tracks|tracking) (?:an? )?(?:online )?(?:customer )?orders?|payouts?|notification(?:s)?|send.{0,40}(?:notification|SMS|email)|dispatch app|assign(?:s|ing)? (?:drivers?|orders?|tasks?)|retry(?:s|ing)? (?:failed )?orders?|recommend(?:s|ed)? .{0,30}(?:decision|approval|claim|loan)|place(?:s|d|ing)? orders?|delete.{0,40}permanently|retr(?:y|ies|ied|ying) (?:failed )?orders?|approve(?:s|d)? (?:a )?(?:loan|claim|application|request|invoice|expense)|reject(?:s|ed)? (?:a )?(?:loan|claim|application|request)|rank(?:s|ing)? (?:applicants?|candidates?)|screen(?:s|ing)? (?:applicants?|candidates?)|bulk (?:email|campaign|message|sms)|mass (?:email|message)|email campaign|send (?:bulk|mass)|campaign to (?:our|the) list|newsletter blast|firmware update|over-?the-?air update|\\bOTA\\b update|push(?:es)? (?:a )?update|dispatch(?:es|er)?|assign(?:s)? (?:routes?|drivers?|jobs?|tickets?)|unlock (?:a )?door|badge access|grant(?:s)? entry|open(?:s)? (?:the )?gate|flag(?:s|ged)? (?:posts?|content|comments?) for|moderat(?:e|ion) queue|shut(?:s)? down|terminate(?:s)? (?:instances?|resources?)|scale(?:s)? (?:up|down|workers?)|text(?:s|ing)? (?:my |our |the )?customers?|\\bSMS\\b|push notification|double-?book|ban(?:s|ning)? (?:spammers?|users?|accounts?)|suspend(?:s|ing)?|kick(?:s)? (?:a )?user|route(?:s)? events?|service bus|event bus|approval gate|onboarding workflow|restart(?:s|ing)? (?:unhealthy )?(?:services?|pods?)|roll(?:s)? back|failover|quarantine|revoke(?:s)? (?:all )?access|offboarding|open(?:s)? tickets?|file(?:s)? (?:a )?ticket|phishing simulation|takedown|freeze(?:s)? (?:suspicious )?accounts?|flag(?:s)? suspicious|retrain(?:s|ing)?|auto-?repl(?:y|ies)|reminder(?:s)?|emails? (?:our|the|my) (?:staff|customers?|users?|list)|notif(?:y|ies|ication)",
+        "automat(?:e|es|ed|ing|ion)\\b|automatically\\b|\\bcron\\b|cron job|scheduled (?:job|task|run|process)|nightly (?:job|run|sync|batch)|overnight (?:job|run|sync)|batch (?:run|update|import|export)|bulk (?:update|import|create|delete|change)s?|mass update|(?:script|job|bot|workflow|pipeline|robot|routine)s? that (?:send|post|update|delete|create|approve|issue|move|assign|close|cancel|file|sync|import|export|copy|copies|generate|regenerate|reconcile|pay|order|replenish|chase|notif|email|text|call|invoke|run|process|key)|(?:workflow|approval) (?:bot|engine|automation)|no-?code (?:workflow|automation)|end of month close|month-?end close|quarterly (?:return|filing|figures)|reconcil(?:e|es|ing|iation)|top(?:s|ping)? up|replenish(?:es|ment)?|regenerat(?:e|es|ing)|re-?run|hands-?off|without human intervention|touchless",
+        "mark(?:s|ing)? (?:a |an )?(?:deliver(?:y|ies)|job|task|order|visit)s? (?:as )?(?:complete|completed|done|delivered)|proof of delivery|(?:email|send)(?:s|ing)? (?:a |an )?(?:weekly|daily|monthly|quarterly)? ?(?:summary|digest|report|statement|newsletter)s? to",
+        "updates? thousands of .{0,25}records?|one command.{0,30}(?:modifies|changes) (?:a )?large set|batch action.{0,30}(?:changes|updates)|changes? all active listings|permanent deletion|hard deletion|irreversibly removes?|permanently erases?|destructive cleanup|cannot be undone|changes? account status|disable(?:s|d)? accounts?|alter(?:s|ed)? restrictions|AI recommendation.{0,50}decides?|AI scoring.{0,50}changes?|AI feature.{0,50}(?:determines|restricts)|model-assisted workflow.{0,50}(?:approves?|rejects?)|model.{0,35}selects? who receives? .{0,25}(?:benefit|priority|access)",
+        "(?:email|send)(?:s|ing)? (?:a |an )?(?:weekly|daily|monthly|quarterly)? ?(?:summary|digest|report|statement|newsletter)s?\\b"
+      ],
+      "confidence": 0.8,
+      "reason": "The proposal includes an externally visible, destructive, bulk, or high-impact action."
+    },
+    {
+      "id": "SIG_EXTERNAL_DEPENDENCY",
+      "characteristic": "EXTERNAL_DEPENDENCY",
+      "patterns": [
+        "third-party API|external API|payment provider|Stripe|Salesforce|Twilio|SendGrid|OpenAI|\\bAWS\\b|\\bGCP\\b|Azure|vendor service|external dependency|third-party (?:data )?service|cloud provider|integrates? with|relies on (?:an? )?external|calls? out to|payment gateway|\\bSMS\\b provider|email provider|Slack (?:bot|app|integration)|\\bD365\\b|\\bDynamics\\s*365\\b|\\bMS\\s+Dynamics\\b|\\bS\\/4HANA\\b|\\bS4HANA\\b|\\bSFDC\\b|\\bQBO\\b|\\bNetSuite\\b|\\bWorkday\\b|\\bServiceNow\\b|\\bQuickBooks\\b|\\bXero\\b|\\bShopify\\b|\\bHubSpot\\b|\\bJira\\b|\\bGitHub\\b|\\bOracle\\b|external provider|third-party provider|external (?:analytics|payment|email|messaging|storage|database|search) (?:provider|service)|sync.{0,80}(?:external|third-party) (?:analytics|payment|email|messaging|storage|database|search) (?:provider|service)?|vendor portal|vendor system|\\bAPI integration\\b|(?:export|sync|send|transmit).{0,70}(?:external|third-party) (?:analytics|data|service|provider|warehouse|data lake)|(?:export|sync|send|transmit).{0,70}(?:warehouse|data lake|analytics service|analytics platform)|smart (?:thermostat|device|lock|meter)|\\bIoT\\b|device fleet|drone|telematics|blockchain|on-?chain|payment rail|public API|third-?party API|upstream|(?:send|post|deliver)s? (?:a )?webhook|outbound webhook|webhook to |\\bSaaS\\b integration|barcode|lookup service|model provider|transcoding|streaming (?:platform|service)|\\bKafka\\b|message queue|cross-?region|multi-?region|payment (?:provider|gateway|processor)|radiology system|external system|between .{0,25}systems",
+        "open banking|account aggregation|bank feed|aggregat(?:e|es|ing) (?:customer |bank )accounts",
+        "webhooks? from .{0,40}(?:provider|third parties|external|outside)|events? from third parties|outside services? post(?:s|ing)?|callbacks? from (?:a )?vendor|third-party communications provider|outside (?:service|platform|API)|outside business platform|external (?:business )?platform|external (?:CRM|business|vendor) API|rate-limited provider|vendor callbacks?|integration.{0,60}(?:with|to|from) (?:a )?vendor|exchanges? .{0,40} with (?:a )?vendor"
+      ],
+      "confidence": 0.85,
+      "reason": "The proposal relies on an external provider, platform, or service."
+    },
+    {
+      "id": "SIG_MULTI_TENANT",
+      "characteristic": "MULTI_TENANT",
+      "patterns": [
+        "multi-tenant|multiple tenants|shared workspace|team workspace|organization boundary|customer isolation|multiple companies|multiple organizations|multiple clients|\\bB2B\\b (?:SaaS|platform)|each (?:company|organization|client)|per-tenant|client accounts|different teams|separate workspaces|across (?:multiple )?client companies|several companies|several organizations|several clients|white-?label|resold to|per-?customer (?:data|view|instance)|each (?:company|organi[sz]ation|client|tenant|customer) (?:sees|only|has)|agencies|franchis|multiple (?:client|customer) companies|across (?:our )?subsidiaries|across regions|per employee|client organi[sz]ation",
+        "many organizations|isolated workspaces|every company.{0,25}(?:private|separate|own)|separate customer accounts|multi-?customer|organi[sz]ation-specific (?:records?|data|workspace)|companies? with (?:private|isolated|separate) (?:data|records?|workspaces?)"
+      ],
+      "confidence": 0.9,
+      "reason": "The proposal describes multiple tenant, workspace, or organization boundaries."
+    },
+    {
+      "id": "SIG_PRODUCTION_MODIFICATION",
+      "characteristic": "PRODUCTION_MODIFICATION",
+      "patterns": [
+        "production deploy|deploy to production|modify production|production configuration|production database|\\bCI\\/CD\\b|deployment pipeline|infrastructure as code|change infrastructure|update production|release to production|deploy(?:s|ed|ing)? (?:approved )?(?:changes?|releases?|code|updates?)? (?:to|into) (?:the )?production|release(?:s|d)? (?:to|into) (?:the )?production|production (?:release|rollout|change|update)|(?:production|prod).{0,30}(?:migration|schema|infrastructure|deployment|change|update)|(?:migration|schema).{0,30}(?:in|to|for) (?:the )?production|infrastructure in production|(?:publish|push|promote).{0,40}(?:changes?|releases?|code|updates?).{0,30}(?:live|production) (?:environment|system)|applies? infra(?:structure)? changes?|on merge|failover|decommission|restart(?:s|ing)? (?:unhealthy )?(?:services?|pods?)|roll(?:s)? back (?:a )?deploy|autoscal|retrain(?:s|ing)? .{0,20}(?:deploy|production)"
+      ],
+      "confidence": 0.9,
+      "reason": "The proposal can modify production code, configuration, data, or infrastructure."
+    },
+    {
+      "id": "SIG_DATA_EXPORT",
+      "characteristic": "DATA_EXPORT",
+      "patterns": [
+        "export data|download data|send data to|transmit data|data export|export to \\bCSV\\b|download (?:a |the )?report|sync (?:data )?to|share data with|send data externally|data pipeline|(?:data )?sync.{0,60}(?:data|records|information).{0,30}to|(?:export|download).{0,40}(?:warehouse|data lake|analytics)|download reports?|downloads? reports?|export(?:s|ed|ing)? (?:our |the |a )?(?:user|customer|client|contact|member|subscriber)|download (?:the )?(?:list|report|data)|data warehouse|anonymi[sz]e|pseudonymi[sz]e|copy (?:production|prod) data|seed (?:staging|test) data|backup(?:s)? to|copies (?:our|the) database|snapshot to|open data|publish(?:es|ing)? .{0,20}extracts?|share(?:s)? .{0,30}with a (?:research )?partner|reverse ETL|push(?:es|ing)? .{0,25}back into|segments? back into",
+        "exports? of .{0,40}(?:records?|data|information).{0,50}(?:CSV|files?|download)|downloads? (?:employee|customer|client|private|confidential|account) (?:information|records?|data)|bulk export of .{0,40}(?:records?|data|information)|sends? (?:confidential|private|customer|client|employee) (?:records?|data|information) outside|downloadable archives? containing .{0,40}(?:records?|data|information)",
+        "backup (?:job|script|task) copies|copies .{0,30}(?:database|records?) to"
+      ],
+      "confidence": 0.85,
+      "reason": "The proposal can export, download, or transmit data outside its current boundary."
+    },
+    {
+      "id": "SIG_IRREVERSIBLE_ACTION",
+      "characteristic": "IRREVERSIBLE_ACTION",
+      "patterns": [
+        "delete permanently|permanently delete|irreversibly removes?|irreversible|cannot be undone|destroy|delete (?:the |a |an )?account|wipe|erase|remove permanently|hard delete|no undo|delete.{0,40}permanently|send(?:s)? (?:an )?email to (?:customers?|clients?|users?)|permanent(?:ly)? (?:delete|remove)|wire(?:s)? (?:the )?(?:money|funds)|publish(?:es)? (?:to|on) (?:social|the site|production)|purge|erasure|deletion pipeline|decommission|migrat(?:e|ion)|takedown|freeze(?:s)? (?:suspicious )?accounts?|quarantine|failover|suspend(?:s|ing)?|sync(?:s|ing)? when back online|offline-?first|conflict resolution|fine notice|payout|refund(?:s)? the buyer|permanent deletion|hard deletion|permanently erases?|destructive cleanup",
+        "(?:remove|erase|purge|wipe)(?:s|d)?.{0,40}permanently|permanent(?:ly)? (?:remove|erase|purge|wipe)"
+      ],
+      "confidence": 0.9,
+      "reason": "The proposal describes an action that is irreversible or only partially reversible."
+    },
+    {
+      "id": "SIG_HIGH_COST_CONSUMPTION",
+      "characteristic": "HIGH_COST_CONSUMPTION",
+      "patterns": [
+        "large batch|unbounded loop|expensive API|high compute|high volume|quota|scrape|crawl|bulk processing|batch job|process large files|high traffic|millions of (?:records|requests|rows)|queue depth|autoscal|scales? (?:based on|with)|idle instances?|cloud (?:bill|spend|cost)|train(?:s|ing)? (?:a )?model|fine-?tun|\\bGPU\\b|inference cost|per-?token cost|rate-?limit|free tier|transcoding|schema evolution|retention|log (?:shipping|volume)|route by cost|spend(?:ing)? (?:cap|limit)|predictions? at request time|serving predictions|metered (?:provider|api|service|usage|billing)|per-(?:request|token|call) pricing|compute-heavy|resource-intensive|expensive GPU usage|significant resources?|substantial compute|substantial API usage|API usage.{0,20}cost|high-volume document processing"
+      ],
+      "confidence": 0.75,
+      "reason": "The proposal can consume substantial compute, API quota, storage, or financial resources."
+    }
+  ],
+  "context_rules": [
+    {
+      "id": "CTX_AI_READS_OUTSIDE_CONTENT",
+      "when": {
+        "all": [
+          "AI_CONTROLLED"
+        ],
+        "text": "chatbot|chat bot|\\bchat\\b|\\bRAG\\b|retrieval-?augmented|summari[sz]|read(?:s|ing)? (?:our|the|customer|user|incoming|submitted)|review(?:s|ing)? (?:submitted|customer|user|incoming)|screen(?:s|ing)?|classif|extract(?:s|ing)?|draft(?:s|ing)? (?:a )?repl|answer(?:s|ing)? (?:questions?|queries)"
+      },
+      "promote": "UNTRUSTED_INPUT",
+      "reason": "An AI component that receives messages or reads content it did not author is processing input from outside its own trust boundary."
+    },
+    {
+      "id": "CTX_MULTI_TENANT_HOLDS_TENANT_DATA",
+      "when": {
+        "all": [
+          "MULTI_TENANT"
+        ]
+      },
+      "promote": "SENSITIVE_DATA",
+      "reason": "A multi-tenant system holds data belonging to distinct customers, which must not cross the tenant boundary."
+    },
+    {
+      "id": "CTX_PRIVILEGED_IS_CONSEQUENTIAL",
+      "when": {
+        "all": [
+          "PRIVILEGED_ACTION"
+        ]
+      },
+      "promote": "CONSEQUENTIAL_ACTION",
+      "reason": "An administrative or privileged operation is consequential by nature; that is what makes it privileged."
+    },
+    {
+      "id": "CTX_IRREVERSIBLE_IS_CONSEQUENTIAL",
+      "when": {
+        "all": [
+          "IRREVERSIBLE_ACTION"
+        ]
+      },
+      "promote": "CONSEQUENTIAL_ACTION",
+      "reason": "An operation that cannot be undone, or can only be partly undone, is consequential by nature; that is what makes its reversibility worth deciding about."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNRECOVERABLE_DEPLOYMENT",
+  "version": "1.0.0",
+  "title": "Deployment failure leaves production in an unknown state",
+  "description": "When a deployment partially fails, the system has no tested rollback or reconciliation path, so operators must decide what is safe to do next without knowing the true production state.",
+  "families": [
+    "CHANGE_SAFETY",
+    "RECOVERY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "The same 2013 regulatory order found that once the deployment defect activated, the firm had no way to quickly identify or disable the faulty behavior, and by the time it was stopped the losses were already unrecoverable.",
+      "source_refs": [
+        "INC_PROD_DEPLOY_FAILURE_2012"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "A tested rollback path and a fast, reliable way to disable a misbehaving change bound how long a partial deployment failure can run before it is stopped.",
+      "source_refs": [
+        "GUIDANCE_AUTOMATION"
+      ]
+    }
+  ],
+  "control_implications": [
+    "CHG-002"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

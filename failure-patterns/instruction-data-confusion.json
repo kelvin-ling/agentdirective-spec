@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "INSTRUCTION_DATA_CONFUSION",
+  "version": "1.0.0",
+  "title": "Untrusted content changes authority",
+  "description": "A model treats user-supplied or externally sourced content as if it were an operating instruction, so content the system never should have trusted can redirect what the model does or claims.",
+  "families": [
+    "AI"
+  ],
+  "evidence_layers": [
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "An independently catalogued 2023 incident described a customer-facing chatbot whose operating instructions were overridden by user-supplied conversational text, causing it to state a binding-sounding commitment the business never authorized.",
+      "source_refs": [
+        "INC_ASSISTANT_INJECTION_2023"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Marking external content as data rather than instructions, and routing any high-consequence output through a confirmed review boundary, keeps untrusted content from expanding what the system is authorized to do.",
+      "source_refs": [
+        "GUIDANCE_AI_CONTENT_BOUNDARY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "AI-001"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

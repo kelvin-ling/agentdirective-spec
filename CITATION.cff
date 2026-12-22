@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these packs or datasets, please cite them."
+title: "AgentDirective specification: Control Packs, schemas and benchmarks"
+type: dataset
+authors:
+  - family-names: "Ling"
+    given-names: "Ka Hong (Kelvin)"
+version: "0.1.0"
+license: CC-BY-4.0
+url: "https://agentdirective.org"
+keywords:
+  - AI coding agents
+  - software safeguards
+  - prompt injection
+  - MCP

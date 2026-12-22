@@ -1,0 +1,20 @@
+{
+  "taxonomy_version": "0.1.0",
+  "methodology_version": "0.1.0",
+  "characteristics": [
+    { "id": "AI_CONTROLLED", "family": "system_type", "value_type": "boolean", "description": "An AI or model-assisted component influences system behavior." },
+    { "id": "UNTRUSTED_INPUT", "family": "trust_boundary", "value_type": "boolean", "description": "The system receives content controlled by users, customers, or external parties." },
+    { "id": "SENSITIVE_DATA", "family": "data", "value_type": "boolean", "description": "The proposal handles data that may be personal, confidential, regulated, or otherwise sensitive." },
+    { "id": "FINANCIAL_ACTION", "family": "consequence", "value_type": "boolean", "description": "The system can initiate or authorize a payment, refund, transfer, or other financial action." },
+    { "id": "PRIVILEGED_ACTION", "family": "authority", "value_type": "boolean", "description": "The system can change permissions, administration, production state, or other privileged resources." },
+    { "id": "TOOL_ACCESS", "family": "authority", "value_type": "boolean", "description": "An automated component can call tools, functions, APIs, or external actions." },
+    { "id": "CONSEQUENTIAL_ACTION", "family": "consequence", "value_type": "boolean", "description": "The system can perform an externally visible, bulk, destructive, or high-impact action." },
+    { "id": "EXTERNAL_DEPENDENCY", "family": "dependency", "value_type": "boolean", "description": "The design depends on an external provider, service, API, or data source." },
+    { "id": "MULTI_TENANT", "family": "boundary", "value_type": "boolean", "description": "The system serves multiple tenants, workspaces, organizations, or customer boundaries." },
+    { "id": "PRODUCTION_MODIFICATION", "family": "change_safety", "value_type": "boolean", "description": "The system can modify production code, configuration, data, or infrastructure." },
+    { "id": "DATA_EXPORT", "family": "data", "value_type": "boolean", "description": "The system can export, download, or transmit data outside its current boundary." },
+    { "id": "IRREVERSIBLE_ACTION", "family": "recovery", "value_type": "boolean", "description": "The system can perform an action that is irreversible or only partially reversible." },
+    { "id": "HIGH_COST_CONSUMPTION", "family": "resource", "value_type": "boolean", "description": "The system can consume substantial compute, API quota, storage, or financial resources." }
+  ],
+  "provenance_values": ["user_stated", "rule_inferred", "model_suggested", "user_corrected"]
+}

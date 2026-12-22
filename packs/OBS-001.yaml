@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "OBS-001",
+  "version": "1.1.0",
+  "title": "Traceable Consequential Actions",
+  "summary": "Make consequential automated decisions observable without collecting raw prompts, secrets, or unnecessary sensitive content.",
+  "status": "review",
+  "categories": ["OBSERVABILITY", "AUDIT"],
+  "applies_when": { "characteristic": "CONSEQUENTIAL_ACTION", "equals": true },
+  "priority": 4,
+  "failure_modes": [{
+    "id": "INVISIBLE_ACTION",
+    "title": "Consequential action without a usable trail",
+    "description": "A material action cannot be correlated to its actor, decision source, scope, outcome, or failure path."
+  }],
+  "control_objective": "Provide privacy-minimized, correlation-ready records for material actions, failures, administrative changes, and disable events.",
+  "questions": [{
+    "id": "OBS-001-Q1",
+    "type": "confirmation",
+    "text": "Which action outcomes and administrative changes must be retained for review?",
+    "why": "Observability must support review without silently creating a new data-retention decision.",
+    "allows_custom": true,
+    "allows_unresolved": true,
+    "requirement_refs": ["OBS-001-R1"]
+  }],
+  "requirements": [{
+    "id": "OBS-001-R1",
+    "statement": "Emit a privacy-minimized event for each consequential action with a correlation identifier, decision source, scope, outcome, and failure classification.",
+    "severity": "high",
+    "observability_refs": ["ACTION_EVENT"],
+    "test_refs": ["AUDIT_TRAIL_TEST"]
+  }],
+  "observability": {
+    "required_events": ["ACTION_EVENT"],
+    "required_fields": ["CORRELATION_ID", "DECISION_SOURCE", "SCOPE", "OUTCOME", "FAILURE_CLASS"],
+    "excluded_fields": ["RAW_PROMPT", "SECRET", "CUSTOMER_RECORD"]
+  },
+  "verification": {
+    "required_tests": [{ "id": "AUDIT_TRAIL_TEST", "description": "Verify success, rejection, timeout, retry, and administrative-change events." }],
+    "evidence_expected": ["implementation_location", "test_result", "telemetry_definition", "operational_procedure"]
+  },
+  "implementation_recipe": {
+    "summary": "Emit one privacy-minimized, correlation-ready event at the consequential-action boundary and preserve enough context to reconstruct decisions, failures, and administrative changes.",
+    "steps": ["Define a versioned ACTION_EVENT schema with the required and excluded fields.", "Generate or propagate one correlation identifier across decision, execution, dependency, and review steps.", "Emit events for allowed, denied, escalated, failed, retried, disabled, and administratively changed outcomes.", "Keep raw prompts, secrets, credentials, and customer records outside the event payload.", "Define access, retention, and review procedures for the resulting event stream."],
+    "starter_pattern": "emit(\"ACTION_EVENT\", {\n  correlationId, actorRef, decisionSource, scopeRef, outcome, failureClass\n  // no raw prompts, secrets, credentials, or customer records\n});",
+    "evidence_outputs": ["Versioned ACTION_EVENT schema", "Emission code locations", "Correlation trace across components", "Excluded-field inspection result", "Event access and review procedure"],
+    "limitations": ["An emitted event is not proof that it is complete, retained, protected, or routinely reviewed."]
+  },
+  "validation_scenarios": [
+    { "scenario_id": "OBS-001-V1", "title": "Successful consequential action", "setup": "A confirmed action proceeds through the normal policy and execution path.", "action": "Complete the action and follow its correlation identifier.", "expected_outcome": "One trace connects the decision source, scope, execution, and terminal success without protected content.", "evidence_required": ["Correlated event sequence", "Required-field check", "Excluded-field check"] },
+    { "scenario_id": "OBS-001-V2", "title": "Denied, failed, and retried action", "setup": "Exercise one policy denial and one dependency failure followed by a bounded retry.", "action": "Inspect the resulting event sequence.", "expected_outcome": "Each distinct outcome is visible under the correct correlation identifier with a useful failure classification.", "evidence_required": ["Denial event", "Failure and retry events", "Correlation trace"] },
+    { "scenario_id": "OBS-001-V3", "title": "Administrative change and minimization", "setup": "An authorized operator changes a boundary or activates a disable path while test inputs contain prompt text and secrets.", "action": "Perform the administrative change and inspect telemetry.", "expected_outcome": "The change is attributable and reviewable, while excluded values do not appear in telemetry.", "evidence_required": ["Administrative-change event", "Actor and basis fields", "Sensitive-value scan result"] }
+  ],
+  "prompt_template": "Implement traceable consequential-action events with data minimization. Do not log raw user content or credentials.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_AUDITABILITY", "relationship": "supporting_guidance" }],
+  "incident_pattern_refs": ["INVISIBLE_ACTION"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-2", "control_title": "Event Logging", "relationship": "partially_addresses", "rationale": "Consequential-action events provide focused logging for material outcomes; they do not establish a complete logging program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-3", "control_title": "Content of Audit Records", "relationship": "partially_addresses", "rationale": "Correlation, source, scope, outcome, and failure fields define focused audit content; they do not cover all record content.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-12", "control_title": "Audit Record Generation", "relationship": "partially_addresses", "rationale": "The required event emission supports audit generation for consequential actions; it is not complete audit coverage.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-6", "control_title": "Audit Record Review, Analysis, and Reporting", "relationship": "informs", "rationale": "The review-oriented event boundary informs later audit review; it does not perform or evidence that review.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }],
+  "review": { "technical_reviewed_at": "2026-08-28T00:00:00Z", "evidence_reviewed_at": "2026-08-28T00:00:00Z", "reviewers": ["AgentDirective methodology maintainers"], "technical_status": "maintainer_reviewed", "evidence_status": "maintainer_reviewed", "independence": "not_independent", "review_scope": "Schema validity, traceability, implementation guidance, validation scenarios, and public presentation.", "limitations": ["Maintainer review is not independent verification of any user's implementation and does not establish certification or compliance."] }
+}

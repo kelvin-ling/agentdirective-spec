@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNCONTROLLED_DATA_BOUNDARY",
+  "version": "1.0.0",
+  "title": "Sensitive data crosses an unclear boundary",
+  "description": "A component or role can read or process sensitive data far beyond what its function requires, so a single compromised or misconfigured component exposes data it never needed to touch.",
+  "families": [
+    "DATA",
+    "IDENTITY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2020 U.S. banking regulator's order found that a financial institution had not established effective controls limiting which data an internal cloud role could reach, contributing to a large-scale exposure of customer data.",
+      "source_refs": [
+        "INC_CLOUD_ACCESS_BREACH_2019"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Naming which actors, components, and destinations may handle sensitive data, and enforcing that boundary in code, limits how much a single compromised component can expose.",
+      "source_refs": [
+        "GUIDANCE_DATA_MINIMIZATION"
+      ]
+    }
+  ],
+  "control_implications": [
+    "DAT-001"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

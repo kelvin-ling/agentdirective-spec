@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNCONTROLLED_DATA_EXPORT",
+  "version": "1.0.0",
+  "title": "Data leaves its boundary without a confirmed purpose",
+  "description": "A system can export, download, or transmit data to a new destination without an explicit allowlist of fields, destinations, and approvers, so an export path can grow beyond what was ever reviewed.",
+  "families": [
+    "DATA"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "Data-boundary guidance documents that export and third-party sharing paths are a common way sensitive data ends up somewhere it was never approved to go.",
+      "source_refs": [
+        "GUIDANCE_DATA_MINIMIZATION"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Naming the exact fields, destinations, and required approval for an export, and enforcing that list in code, prevents an export path from silently growing beyond what was reviewed.",
+      "source_refs": [
+        "GUIDANCE_AI_CONTENT_BOUNDARY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "DAT-002"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

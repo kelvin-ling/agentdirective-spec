@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "REL-003",
+  "version": "1.0.0",
+  "title": "Dependency Rate and Load Protection",
+  "summary": "Protect a metered or fragile dependency from unbounded concurrency, retry amplification, and quota exhaustion.",
+  "status": "review",
+  "categories": ["RELIABILITY", "COST", "EXTERNAL_DEPENDENCY"],
+  "applies_when": { "all": [{ "characteristic": "HIGH_COST_CONSUMPTION", "equals": true }, { "characteristic": "EXTERNAL_DEPENDENCY", "equals": true }] },
+  "priority": 4,
+  "failure_modes": [{ "id": "RETRY_LOAD_AMPLIFICATION", "title": "Failure handling amplifies dependency load", "description": "Retries, fan-out, or concurrent work exhaust a provider quota or make an outage worse." }],
+  "control_objective": "Bound concurrency and retries, apply backoff, respect provider limits, and fail safely when capacity is exhausted.",
+  "questions": [{ "id": "REL-003-Q1", "type": "scope", "text": "Which concurrency, retry, and quota rules govern calls to the dependency?", "why": "A generic retry loop cannot safely determine a dependency's capacity boundary.", "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["REL-003-R1"] }],
+  "requirements": [{ "id": "REL-003-R1", "statement": "Enforce bounded concurrency, timeouts, retry budgets, backoff, quota handling, and safe degradation for external dependencies.", "severity": "high", "observability_refs": ["DEPENDENCY_LOAD_EVENT"], "test_refs": ["DEPENDENCY_LOAD_TEST"] }],
+  "observability": { "required_events": ["DEPENDENCY_LOAD_EVENT"], "required_fields": ["CORRELATION_ID", "DEPENDENCY", "ATTEMPT", "BACKOFF", "OUTCOME"], "excluded_fields": ["SECRET", "RAW_RESPONSE_BODY"] },
+  "verification": { "required_tests": [{ "id": "DEPENDENCY_LOAD_TEST", "description": "Exercise normal load, timeout, rate limit, retry budget, backoff, quota exhaustion, and degraded mode." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"] },
+  "prompt_template": "Bound dependency load before adding retries or fan-out. Preserve unresolved quota and degradation decisions.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_RELIABILITY", "relationship": "supporting_guidance" }, { "source_id": "GUIDANCE_AUTOMATION", "relationship": "authoritative_guidance" }],
+  "incident_pattern_refs": ["RETRY_LOAD_AMPLIFICATION"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SC-5", "control_title": "Denial-of-Service Protection", "relationship": "partially_addresses", "rationale": "Bounded concurrency, retry budgets, and quota handling reduce overload amplification for the dependency boundary; they are not a complete denial-of-service control.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SC-6", "control_title": "Resource Availability", "relationship": "partially_addresses", "rationale": "Timeouts, backoff, and bounded load protect a defined resource boundary; they do not establish overall availability.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-4", "control_title": "System Monitoring", "relationship": "partially_addresses", "rationale": "Dependency load events support focused monitoring of retries and quotas; they do not cover system monitoring broadly.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

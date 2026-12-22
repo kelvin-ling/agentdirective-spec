@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNBOUNDED_IRREVERSIBLE_ACTION",
+  "version": "1.0.0",
+  "title": "Irreversible action exceeds its confirmed boundary",
+  "description": "An operational or automated action runs without a scope limit or dry run, so a small input error can remove or destroy far more than intended before anyone can react.",
+  "families": [
+    "AUTOMATION",
+    "RECOVERY",
+    "CHANGE_SAFETY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A cloud provider's own 2017 public post-event summary described how a single mistyped parameter in an operational command removed far more server capacity than intended, taking a major storage service down for hours because the command had no safeguard bounding its scope.",
+      "source_refs": [
+        "INC_STORAGE_CAPACITY_OUTAGE_2017"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Bounding the scope of an operational command, and requiring a preview or minimum-capacity safeguard before it runs, limits how much damage a single mistaken input can cause.",
+      "source_refs": [
+        "GUIDANCE_AUTOMATION"
+      ]
+    }
+  ],
+  "control_implications": [
+    "AUT-002"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNDEFINED_ACCESS_RIGHTS",
+  "version": "1.0.0",
+  "title": "Who may do what is never written down, so everyone can do everything",
+  "description": "Roles and permissions are implied by the interface rather than stated and enforced at the point of action. Access is granted when someone asks and is never removed, temporary access has no expiry, privileged operations require no second person, and changes to who holds what access are not recorded — so the effective permission set drifts away from the intended one and nobody can say what it currently is.",
+  "families": ["IDENTITY", "OBSERVABILITY"],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2020 U.S. banking regulator's order found that access to a cloud environment was not restricted to what the relevant role required, and that the excess access contributed to a large-scale 2019 exposure of customer data.",
+      "source_refs": ["INC_CLOUD_ACCESS_BREACH_2019"]
+    },
+    {
+      "id": "DISCLOSED_FACT_2",
+      "kind": "disclosed_fact",
+      "statement": "A 2024 review by a U.S. federal cyber safety board into a 2023 cloud email intrusion described an attacker using an obtained signing credential to mint tokens and reach accounts across many organizations, and recorded that the operator could not initially determine the scope of what had been accessed.",
+      "source_refs": ["INC_TOKEN_FORGERY_INTRUSION_2023"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "Established control catalogues treat account management, access enforcement, least privilege, and audit record generation as four separate named controls, which supports treating the grant, the check at the point of action, the size of the grant, and the record of change as four distinct obligations rather than one.",
+      "source_refs": ["GUIDANCE_LEAST_AUTHORITY", "GUIDANCE_AUDITABILITY"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "A 2022 vendor security update describing a compromise reached through privileged credentials is consistent with the reach of an incident being bounded by how much authority the compromised identity held.",
+      "source_refs": ["INC_PRIVILEGED_CREDENTIAL_BREACH_2022"]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever access is a matter of custom rather than record — a departed contractor whose login still works, an auditor granted permanent access for a two-week engagement, a support tool that can act as any customer, a shared administrator account nobody owns. It is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": ["GUIDANCE_LEAST_AUTHORITY"]
+    }
+  ],
+  "control_implications": ["IDN-004"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The cited records describe findings about the referenced organizations' own incidents; they are not evidence about any other organization.",
+    "Stating who may do what bounds intended authority. It does not by itself establish that the enforcement point cannot be bypassed, nor that the recorded access list matches what the running system actually permits."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$comment": "A technique identifies an adversary behavior; a Control Pack identifies a design decision. These are comparable areas, not equivalence, compliance, or prevention claims.",
+  "crosswalk_version": "1.0.0",
+  "updated_at": "2026-08-29",
+  "framework_id": "MITRE_ATTACK_ENTERPRISE",
+  "limitations": [
+    "ATT&CK techniques describe adversary behavior while Control Packs describe safeguards a builder may choose to implement.",
+    "A mapping is a maintained comparability statement and does not establish that a pack prevents or detects a technique.",
+    "This initial crosswalk covers a small, high-signal subset and is not a complete ATT&CK coverage claim."
+  ],
+  "mappings": [
+    { "technique_id": "T1059", "name": "Command and Scripting Interpreter", "packs": ["INP-001", "IDN-001"], "relationship": "partially_addresses", "rationale": "Input handling and least-authority tool boundaries bear on commands or scripts proposed from untrusted or automated inputs, but do not implement complete endpoint detection." },
+    { "technique_id": "T1078", "name": "Valid Accounts", "packs": ["IDN-005", "IDN-004"], "relationship": "partially_addresses", "rationale": "Account identity, session boundaries, and authorization decisions constrain the use of valid credentials, but do not cover the full identity-defense lifecycle." },
+    { "technique_id": "T1190", "name": "Exploit Public-Facing Application", "packs": ["INP-001", "IDN-004"], "relationship": "partially_addresses", "rationale": "Input validation and access-control boundaries bear on exposed application paths, but do not substitute for vulnerability management or perimeter defense." },
+    { "technique_id": "T1552.001", "name": "Unsecured Credentials: Credentials In Files", "packs": ["DAT-001", "IDN-001"], "relationship": "partially_addresses", "rationale": "Sensitive-data boundaries and least-authority tool design reduce credential exposure paths, but do not provide a complete secrets-discovery or remediation program." },
+    { "technique_id": "T1562.001", "name": "Impair Defenses: Disable or Modify Tools", "packs": ["OBS-003", "CHG-001"], "relationship": "partially_addresses", "rationale": "Failure visibility, escalation, and protected production change make disabling safeguards observable and reviewable, but do not establish complete defense evasion coverage." }
+  ]
+}

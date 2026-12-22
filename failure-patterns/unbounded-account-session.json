@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNBOUNDED_ACCOUNT_SESSION",
+  "version": "1.0.0",
+  "title": "The system never firmly establishes who is asking",
+  "description": "A request is trusted because it carries a session, without the session's holder, scope, or age being checked where the work happens. Sessions do not end, credentials are stored in a recoverable form, one account's identifier can be substituted for another in a request, and a compromised session cannot be revoked without affecting everyone.",
+  "families": [
+    "IDENTITY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2024 review by a U.S. federal cyber safety board into a 2023 cloud email intrusion described an attacker obtaining a signing key and using it to mint authentication tokens accepted as valid across many organizations' accounts.",
+      "source_refs": [
+        "INC_TOKEN_FORGERY_INTRUSION_2023"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "Established control catalogues treat identification and authentication, authenticator management, and session termination as separate named controls, which supports treating who the request is from, how their credential is held, and when the session ends as three distinct obligations.",
+      "source_refs": [
+        "GUIDANCE_LEAST_AUTHORITY"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "A 2022 vendor security update describing a compromise reached through credentials is consistent with the reach of a session incident being bounded by how quickly the credential can be invalidated.",
+      "source_refs": [
+        "INC_PRIVILEGED_CREDENTIAL_BREACH_2022"
+      ]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever the caller's identity is inferred rather than checked \u2014 a customer identifier taken from a request parameter, a session that outlives employment, a password kept in a form that can be read back. It is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": [
+        "GUIDANCE_LEAST_AUTHORITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "IDN-005"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The cited records describe findings about the referenced organizations' own incidents; they are not evidence about any other organization.",
+    "Establishing who is asking does not establish what they are allowed to do. Authorization is a separate obligation."
+  ]
+}

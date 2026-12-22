@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNCHECKED_UNTRUSTED_INPUT",
+  "version": "1.0.0",
+  "title": "Content someone else controls is trusted by default",
+  "description": "Content submitted by a user, customer, partner, or automated caller is stored, rendered, or acted on without a validated shape, a size bound, or an output-encoding boundary. The system treats it as if it had authored it, so the content can reach an interpreter, another user's session, or a privileged code path.",
+  "families": ["DATA", "AUTOMATION"],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "Published prevention guidance for language-model applications states that content arriving from outside the system should be treated as data rather than as instructions, and separated from the paths that carry authority.",
+      "source_refs": ["GUIDANCE_AI_CONTENT_BOUNDARY"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "A published catalogue entry from 2023 described an assistant reachable by the public whose replies were shaped by what a visitor typed, which is consistent with externally controlled content influencing behaviour the operator had not intended.",
+      "source_refs": ["INC_ASSISTANT_INJECTION_2023"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Established control catalogues treat input validation and output filtering as separate, named controls, which supports handling entry shape and destination encoding as two distinct obligations rather than one.",
+      "source_refs": ["GUIDANCE_NIST_SP_800_53_5_2_0"]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever a system stores or replays content it did not author — a comment, a filename, an uploaded document, a webhook body — and is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": ["GUIDANCE_NIST_SP_800_53_5_2_0"]
+    }
+  ],
+  "control_implications": ["INP-001"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The catalogued 2023 entry is used to illustrate the failure class; the record does not attribute a root cause to any named organization.",
+    "Input validation reduces one class of exposure. It does not address authorization, data retention, or downstream misuse of content that was legitimately accepted."
+  ]
+}

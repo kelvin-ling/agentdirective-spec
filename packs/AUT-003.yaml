@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "AUT-003",
+  "version": "1.0.0",
+  "title": "Cost and Quota Boundary",
+  "summary": "Make expensive, high-volume, or quota-consuming automation bounded and observable.",
+  "status": "review",
+  "categories": ["AUTOMATION", "COST", "RELIABILITY"],
+  "applies_when": { "characteristic": "HIGH_COST_CONSUMPTION", "equals": true },
+  "priority": 4,
+  "failure_modes": [{ "id": "UNBOUNDED_RESOURCE_CONSUMPTION", "title": "Automation consumes resources without a confirmed limit", "description": "A loop, batch, model, or provider call can exceed a budget, quota, or rate boundary without a safe stop or operator-visible warning." }],
+  "control_objective": "Define and enforce resource, cost, rate, and quota boundaries with safe degradation and operator visibility.",
+  "questions": [{ "id": "AUT-003-Q1", "type": "threshold", "text": "What resource, rate, or cost limit must stop or escalate the operation?", "why": "A safe boundary cannot be invented from the feature description.", "unit": "custom", "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["AUT-003-R1"] }],
+  "requirements": [{ "id": "AUT-003-R1", "statement": "Enforce confirmed resource and cost limits, bounded concurrency, safe degradation, and an operator-visible stop path.", "severity": "high", "observability_refs": ["RESOURCE_BOUNDARY_EVENT"], "test_refs": ["RESOURCE_LIMIT_TEST"] }],
+  "observability": { "required_events": ["RESOURCE_BOUNDARY_EVENT"], "required_fields": ["CORRELATION_ID", "RESOURCE_CLASS", "LIMIT", "USAGE", "OUTCOME"], "excluded_fields": ["RAW_PROMPT", "SECRET"] },
+  "verification": { "required_tests": [{ "id": "RESOURCE_LIMIT_TEST", "description": "Exercise normal usage, threshold, exhaustion, concurrency, retry, and safe-stop behavior." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"] },
+  "prompt_template": "Do not leave resource or cost boundaries implicit. Preserve the confirmed limit and report safe degradation behavior.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_AUTOMATION", "relationship": "authoritative_guidance" }, { "source_id": "GUIDANCE_RELIABILITY", "relationship": "supporting_guidance" }],
+  "incident_pattern_refs": ["UNBOUNDED_RESOURCE_CONSUMPTION"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SC-6", "control_title": "Resource Availability", "relationship": "partially_addresses", "rationale": "Confirmed limits and bounded concurrency protect a defined resource boundary; they do not establish overall availability.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SC-5", "control_title": "Denial-of-Service Protection", "relationship": "informs", "rationale": "Rate and concurrency limits inform overload protection for this operation; they are not a complete denial-of-service control.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-4", "control_title": "System Monitoring", "relationship": "partially_addresses", "rationale": "Operator-visible usage and limit events support focused monitoring; they do not cover system monitoring broadly.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

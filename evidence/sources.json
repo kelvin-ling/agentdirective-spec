@@ -1,0 +1,205 @@
+{
+  "$schema": "https://agentdirective.org/schemas/evidence-source-registry-v1.schema.json",
+  "registry_version": "1.0.0",
+  "methodology_version": "0.1.0",
+  "sources": [
+    {
+      "source_id": "GUIDANCE_AI_CONTENT_BOUNDARY",
+      "title": "LLM Prompt Injection Prevention Cheat Sheet",
+      "publisher": "OWASP Cheat Sheet Series",
+      "source_type": "guidance",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "citation": "OWASP Cheat Sheet Series, LLM Prompt Injection Prevention Cheat Sheet.",
+      "scope": "Instruction and data separation, output validation, least privilege, human review, and monitoring for LLM applications.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "GUIDANCE_AUTOMATION",
+      "title": "Artificial Intelligence Risk Management Framework",
+      "publisher": "National Institute of Standards and Technology",
+      "source_type": "guidance",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "citation": "Tabassi, E. (2023), Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1.",
+      "scope": "Voluntary, use-case-agnostic risk management for designing, developing, deploying, and using AI systems.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0",
+      "title": "Security and Privacy Controls for Information Systems and Organizations",
+      "publisher": "National Institute of Standards and Technology",
+      "source_type": "standard",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "citation": "NIST SP 800-53 Rev. 5.2.0 (2025), Security and Privacy Controls for Information Systems and Organizations.",
+      "scope": "Versioned security and privacy control catalog used for partial crosswalks; mappings do not imply equivalence, certification, or compliance.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "GUIDANCE_NIST_AI_RMF_1_0",
+      "title": "Artificial Intelligence Risk Management Framework",
+      "publisher": "National Institute of Standards and Technology",
+      "source_type": "guidance",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "citation": "NIST AI 100-1 (2023), Artificial Intelligence Risk Management Framework 1.0.",
+      "scope": "Voluntary AI risk management outcomes used for human oversight and lifecycle governance crosswalks.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "GUIDANCE_NIST_PRIVACY_FRAMEWORK_1_0",
+      "title": "Privacy Framework",
+      "publisher": "National Institute of Standards and Technology",
+      "source_type": "guidance",
+      "url": "https://www.nist.gov/privacy-framework/privacy-framework",
+      "citation": "NIST Privacy Framework: A Tool for Improving Privacy through Enterprise Risk Management, Version 1.0 (2020).",
+      "scope": "Voluntary privacy risk management outcomes used to contextualize data-boundary and lifecycle controls.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "GUIDANCE_LEAST_AUTHORITY",
+      "title": "Security and Privacy Controls for Information Systems and Organizations",
+      "publisher": "National Institute of Standards and Technology",
+      "source_type": "standard",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "citation": "NIST SP 800-53 Rev. 5, including AC-6 Least Privilege.",
+      "scope": "Access control and least-privilege concepts for limiting automated and human authority.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "GUIDANCE_DATA_MINIMIZATION",
+      "title": "Privacy Framework",
+      "publisher": "National Institute of Standards and Technology",
+      "source_type": "guidance",
+      "url": "https://www.nist.gov/privacy-framework",
+      "citation": "NIST Privacy Framework: A Tool for Improving Privacy through Enterprise Risk Management, Version 1.0.",
+      "scope": "Privacy risk management, data processing governance, and privacy-protective product design.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "GUIDANCE_AUDITABILITY",
+      "title": "Security and Privacy Controls for Information Systems and Organizations",
+      "publisher": "National Institute of Standards and Technology",
+      "source_type": "standard",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "citation": "NIST SP 800-53 Rev. 5, including AU-2 Event Logging and related audit controls.",
+      "scope": "Event logging and auditability practices for security-relevant and consequential system activity.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "GUIDANCE_RELIABILITY",
+      "title": "Timeouts, retries, and backoff with jitter",
+      "publisher": "Amazon Web Services Builders' Library",
+      "source_type": "guidance",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "citation": "Brooker, M., AWS Builders' Library, Timeouts, retries, and backoff with jitter.",
+      "scope": "Remote dependency failure handling, bounded retries, timeouts, backoff, and load amplification.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "RESEARCH_IDEMPOTENCY",
+      "title": "HTTP Semantics",
+      "publisher": "Internet Engineering Task Force",
+      "source_type": "standard",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+      "citation": "Fielding, R. T. et al. (2022), RFC 9110: HTTP Semantics, Section 9.2.2 Idempotent Methods.",
+      "scope": "Semantics for safe retries and idempotent effects in HTTP operations.",
+      "accessed_at": "2026-08-09T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_PROD_DEPLOY_FAILURE_2012",
+      "title": "In the Matter of Knight Capital Americas LLC",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "source_type": "incident_fact",
+      "url": "https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf",
+      "citation": "SEC Release No. 34-70694, Admin. Proc. File No. 3-15570 (Oct. 16, 2013), In the Matter of Knight Capital Americas LLC.",
+      "scope": "Official administrative findings describing a 2012 production trading-system deployment that left obsolete code active on one server, causing erroneous orders and over $460 million in losses in 45 minutes.",
+      "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_CLOUD_ACCESS_BREACH_2019",
+      "title": "OCC Assesses $80 Million Civil Money Penalty Against Capital One",
+      "publisher": "Office of the Comptroller of the Currency",
+      "source_type": "incident_fact",
+      "url": "https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html",
+      "citation": "OCC News Release 2020-101 (Aug. 6, 2020).",
+      "scope": "Official regulatory findings describing a bank's failure to establish effective risk assessment and access controls before and after migrating operations to a public cloud environment, connected to a large-scale 2019 data exposure.",
+      "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_STORAGE_CAPACITY_OUTAGE_2017",
+      "title": "Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region",
+      "publisher": "Amazon Web Services",
+      "source_type": "incident_fact",
+      "url": "https://aws.amazon.com/message/41926/",
+      "citation": "Amazon Web Services (Mar. 2, 2017), Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region.",
+      "scope": "Vendor post-event summary describing how a mistyped parameter in an operational command removed far more server capacity than intended, with no safeguard bounding the command's scope.",
+      "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_PRIVILEGED_CREDENTIAL_BREACH_2022",
+      "title": "Security Update",
+      "publisher": "Uber Newsroom",
+      "source_type": "incident_fact",
+      "url": "https://www.uber.com/en-EG/newsroom/security-update",
+      "citation": "Uber Newsroom (Sept. 2022), Security Update.",
+      "scope": "Company disclosure describing how a compromised account was used to locate hardcoded, standing privileged-access credentials, escalating a single-account compromise into broad administrative access.",
+      "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_ASSISTANT_INJECTION_2023",
+      "title": "Incident 622: Chevrolet Dealer Chatbot Agrees to Sell Tahoe for $1",
+      "publisher": "AI Incident Database (Responsible AI Collaborative)",
+      "source_type": "technical_research",
+      "url": "https://incidentdatabase.ai/cite/622/",
+      "citation": "AI Incident Database, Incident 622 (2023), Chevrolet Dealer Chatbot Agrees to Sell Tahoe for $1.",
+      "scope": "Independently catalogued account of a customer-facing chatbot whose operating instructions were overridden by user-supplied conversational text, causing it to state a binding-sounding high-consequence commitment.",
+      "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_TOKEN_FORGERY_INTRUSION_2023",
+      "title": "Review of the Summer 2023 Microsoft Exchange Online Intrusion",
+      "publisher": "Cyber Safety Review Board (via CISA)",
+      "source_type": "incident_fact",
+      "url": "https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf",
+      "citation": "Cyber Safety Review Board (Mar. 20, 2024), Review of the Summer 2023 Microsoft Exchange Online Intrusion.",
+      "scope": "Official U.S. government review finding that a compromised cryptographic key had broader validation scope than intended and that the intrusion was detected only after external notification, not by the provider's own monitoring.",
+      "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_RETENTION_ENFORCEMENT_2024",
+      "title": "FTC Order Will Require Blackbaud to Delete Unnecessary Data, Boost Safeguards",
+      "publisher": "Federal Trade Commission",
+      "source_type": "incident_fact",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-require-blackbaud-delete-unnecessary-data-boost-safeguards-settle-charges-its-lax",
+      "citation": "Federal Trade Commission Press Release (Feb. 2024), FTC Order Will Require Blackbaud to Delete Unnecessary Data, Boost Safeguards.",
+      "scope": "Official regulatory order requiring deletion of data retained longer than necessary across the systems where it was found, following a breach connected to over-retention.",
+      "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_TENANT_ISOLATION_RESEARCH_2021",
+      "title": "ChaosDB Explained: Azure's Cosmos DB Vulnerability Walkthrough",
+      "publisher": "Wiz Research",
+      "source_type": "technical_research",
+      "url": "https://www.wiz.io/blog/chaosdb-explained-azures-cosmos-db-vulnerability-walkthrough",
+      "citation": "Wiz Research (2021), ChaosDB Explained: Azure's Cosmos DB Vulnerability Walkthrough.",
+      "scope": "Independent security research describing how a managed database feature allowed one tenant's credentials to be used to access other tenants' data across a shared cloud platform.",
+      "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    }
+  ]
+}

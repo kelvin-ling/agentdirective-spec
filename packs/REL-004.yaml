@@ -1,0 +1,123 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "REL-004",
+  "version": "1.0.0",
+  "title": "Data Durability and Tested Restore",
+  "summary": "Decide how much data loss and downtime is acceptable, then show that a restore has actually been performed rather than assumed from the existence of a backup.",
+  "status": "review",
+  "categories": [
+    "RELIABILITY",
+    "DATA"
+  ],
+  "applies_when": {
+    "any": [
+      {
+        "characteristic": "SENSITIVE_DATA",
+        "equals": true
+      },
+      {
+        "characteristic": "PRODUCTION_MODIFICATION",
+        "equals": true
+      }
+    ]
+  },
+  "priority": 3,
+  "failure_modes": [
+    {
+      "id": "UNTESTED_RESTORE",
+      "title": "There is a backup, and nobody has ever restored from it",
+      "description": "Durability is assumed from a backup job existing. Nothing states acceptable data loss, acceptable restore time, whether every store is covered, or whether a restore has ever been performed."
+    }
+  ],
+  "control_objective": "Ensure the acceptable data loss and restore time are stated, that every store the system depends on is covered, and that a restore has been performed and dated rather than assumed.",
+  "questions": [
+    {
+      "id": "REL-004-Q1",
+      "type": "threshold",
+      "unit": "hours",
+      "text": "How much data loss, in hours, is acceptable if you have to restore?",
+      "why": "This single number decides backup frequency, storage cost, and design. Guessing it for you would set your recovery expectations without asking.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": [
+        "REL-004-R1"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REL-004-R1",
+      "statement": "Cover every store the system depends on at a frequency consistent with the confirmed acceptable data loss, keep copies outside the failure domain of the primary, and perform and date a restore that demonstrates the data returns usable \u2014 recording the elapsed time.",
+      "severity": "high",
+      "observability_refs": [
+        "BACKUP_AND_RESTORE_EVENT"
+      ],
+      "test_refs": [
+        "RESTORE_REHEARSAL_TEST"
+      ]
+    }
+  ],
+  "observability": {
+    "required_events": [
+      "BACKUP_AND_RESTORE_EVENT"
+    ],
+    "required_fields": [
+      "CORRELATION_ID",
+      "STORE_REFERENCE",
+      "OPERATION",
+      "ELAPSED",
+      "OUTCOME"
+    ],
+    "excluded_fields": [
+      "RAW_USER_CONTENT",
+      "CUSTOMER_RECORD",
+      "SECRET"
+    ]
+  },
+  "verification": {
+    "required_tests": [
+      {
+        "id": "RESTORE_REHEARSAL_TEST",
+        "description": "Restore each covered store into an isolated environment from a copy taken through the normal path, confirm the data is usable and within the confirmed acceptable loss, and record the elapsed time."
+      }
+    ],
+    "evidence_expected": [
+      "configuration_or_policy",
+      "implementation_location",
+      "test_result",
+      "operational_procedure"
+    ]
+  },
+  "prompt_template": "Cover every store at a frequency consistent with the confirmed acceptable data loss and rehearse a restore rather than assuming one. Report any store not covered and any restore that has never been performed.",
+  "evidence_refs": [
+    {
+      "source_id": "GUIDANCE_RELIABILITY",
+      "relationship": "authoritative_guidance"
+    },
+    {
+      "source_id": "GUIDANCE_AUDITABILITY",
+      "relationship": "authoritative_guidance"
+    }
+  ],
+  "incident_pattern_refs": [
+    "UNTESTED_RESTORE"
+  ],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "CP-9",
+      "control_title": "System Backup",
+      "relationship": "partially_addresses",
+      "rationale": "Covering every store at a confirmed frequency addresses backup for this system; it does not cover the full contingency-planning family.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "CP-10",
+      "control_title": "System Recovery and Reconstitution",
+      "relationship": "partially_addresses",
+      "rationale": "A performed and dated restore addresses recovery for the stores tested; it does not establish organization-wide recovery capability.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentdirective.org/schemas/semantic-extraction-request-v1.schema.json",
+  "title": "AgentDirective Optional Semantic Extraction Request v1",
+  "description": "Minimum-data request sent to an explicitly enabled semantic provider.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "request_version", "methodology_version", "source", "content", "content_digest", "deterministic_characteristics", "max_suggestions", "processing_consent"],
+  "properties": {
+    "$schema": { "type": "string", "format": "uri-reference" },
+    "request_id": { "type": "string", "pattern": "^SE-[A-Z0-9]{8,32}$" },
+    "request_version": { "$ref": "#/$defs/semver" },
+    "methodology_version": { "$ref": "#/$defs/semver" },
+    "source": { "enum": ["user_prompt", "sanitized_metadata"] },
+    "content": { "type": "string", "minLength": 1, "maxLength": 10000 },
+    "content_digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "deterministic_characteristics": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/token" } },
+    "max_suggestions": { "type": "integer", "minimum": 1, "maximum": 32 },
+    "processing_consent": { "const": true },
+    "excluded_inputs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 120 } }
+  },
+  "$defs": {
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
+    "token": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,79}$" }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "EXCESS_TOOL_AUTHORITY",
+  "version": "1.0.0",
+  "title": "Excess authority on an automated tool",
+  "description": "An automated component or service role is granted broader operations or resource access than its function requires, so compromising that one component grants far more reach than intended.",
+  "families": [
+    "IDENTITY",
+    "AUTOMATION"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2020 U.S. banking regulator's order found that a cloud-connected service role was not limited to the operations and resources its function required, and that excess authority contributed to a large-scale 2019 data exposure after the role was compromised through an application vulnerability.",
+      "source_refs": [
+        "INC_CLOUD_ACCESS_BREACH_2019"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Allowlisting the specific operations and resources a tool may use, separate from broad administrator access, limits how much a single compromised tool can do.",
+      "source_refs": [
+        "GUIDANCE_LEAST_AUTHORITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "IDN-001"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

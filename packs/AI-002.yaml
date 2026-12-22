@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "AI-002",
+  "version": "1.0.0",
+  "title": "Model Output Validation",
+  "summary": "Treat model output as untrusted data until it passes schema, policy, and consequence-aware validation.",
+  "status": "review",
+  "categories": ["AI", "VALIDATION", "TRUST_BOUNDARY"],
+  "applies_when": { "all": [{ "characteristic": "AI_CONTROLLED", "equals": true }, { "characteristic": "DATA_EXPORT", "equals": true }] },
+  "priority": 5,
+  "failure_modes": [{ "id": "UNVALIDATED_MODEL_OUTPUT", "title": "Model output crosses a boundary without validation", "description": "Generated content is exported, stored, or acted upon before structural, policy, and destination checks are complete." }],
+  "control_objective": "Validate model output against a strict contract, apply policy checks, preserve provenance, and reject unsafe or ambiguous output.",
+  "questions": [{ "id": "AI-002-Q1", "type": "confirmation", "text": "Which model outputs require validation or human review before export?", "why": "The system must not infer that a well-formed output is safe for its destination.", "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["AI-002-R1"] }],
+  "requirements": [{ "id": "AI-002-R1", "statement": "Validate model output against a schema and policy, preserve provenance, reject ambiguity, and require confirmed review before material export.", "severity": "critical", "observability_refs": ["MODEL_OUTPUT_EVENT"], "test_refs": ["MODEL_OUTPUT_VALIDATION_TEST"] }],
+  "observability": { "required_events": ["MODEL_OUTPUT_EVENT"], "required_fields": ["CORRELATION_ID", "MODEL_VERSION", "SCHEMA_VERSION", "REVIEW_STATE", "OUTCOME"], "excluded_fields": ["RAW_PROMPT", "RAW_OUTPUT", "SECRET"] },
+  "verification": { "required_tests": [{ "id": "MODEL_OUTPUT_VALIDATION_TEST", "description": "Verify valid output, malformed output, policy rejection, prompt injection content, ambiguity, and review escalation." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"] },
+  "prompt_template": "Model output is data, not authority. Validate it before export and preserve unresolved review boundaries.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_AI_CONTENT_BOUNDARY", "relationship": "supporting_guidance" }, { "source_id": "GUIDANCE_DATA_MINIMIZATION", "relationship": "supporting_guidance" }],
+  "incident_pattern_refs": ["UNVALIDATED_MODEL_OUTPUT"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-10", "control_title": "Information Input Validation", "relationship": "partially_addresses", "rationale": "Schema and policy validation operationalize a bounded slice of input validation; they do not establish control compliance.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SA-11", "control_title": "Developer Testing and Evaluation", "relationship": "partially_addresses", "rationale": "The required malformed, ambiguous, and injection test cases support focused evaluation; they are not a complete developer testing program.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-10", "control_title": "Non-repudiation", "relationship": "informs", "rationale": "Provenance preservation informs attribution and reconstruction needs without asserting non-repudiation coverage.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

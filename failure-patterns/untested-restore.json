@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNTESTED_RESTORE",
+  "version": "1.0.0",
+  "title": "There is a backup, and nobody has ever restored from it",
+  "description": "Data durability is assumed from the existence of a backup job. Nothing states how much data loss is acceptable, how long a restore may take, whether the backup covers every store the system depends on, or whether a restore has ever been performed \u2014 so the first real restore is also the first test.",
+  "families": [
+    "RELIABILITY",
+    "DATA"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2017 vendor postmortem for a large storage-service disruption described a recovery that took longer than expected because subsystems had not been fully restarted at that scale for an extended period.",
+      "source_refs": [
+        "INC_STORAGE_CAPACITY_OUTAGE_2017"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "Established control catalogues treat system backup and system recovery as separate named controls, which supports treating the existence of a copy and the demonstrated ability to return to service as two different claims.",
+      "source_refs": [
+        "GUIDANCE_AUDITABILITY"
+      ]
+    },
+    {
+      "id": "ANALOGY_1",
+      "kind": "analogy",
+      "statement": "The same failure class appears wherever a copy exists but has never been read back \u2014 an encrypted archive whose key was never tested, a nightly dump missing the newest table, a restore that succeeds but takes days. It is a comparable pattern rather than a claim about any specific product.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "REL-004"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The cited postmortem describes the referenced vendor's own event; it is not evidence about any other provider.",
+    "A tested restore establishes that a restore worked under the conditions tested. It does not establish that every future loss is recoverable."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNBOUNDED_RETENTION",
+  "version": "1.0.0",
+  "title": "Sensitive data remains beyond its confirmed purpose",
+  "description": "A system keeps data after the purpose that justified collecting it has ended, and cannot reliably confirm deletion across every place the data was copied.",
+  "families": [
+    "DATA"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "A 2024 U.S. regulatory order required an organization to delete data it had retained longer than necessary across the systems where it was found, following a breach connected to that over-retention.",
+      "source_refs": [
+        "INC_RETENTION_ENFORCEMENT_2024"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Defining what starts deletion and verifying removal across primary storage, backups, and search indexes closes the gap between a stated retention policy and what is actually deleted.",
+      "source_refs": [
+        "GUIDANCE_DATA_MINIMIZATION"
+      ]
+    }
+  ],
+  "control_implications": [
+    "DAT-004"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "The cited record describes findings about the referenced organization's own incident; it is not evidence about any other organization."
+  ]
+}

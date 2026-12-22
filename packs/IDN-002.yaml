@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "IDN-002",
+  "version": "1.0.0",
+  "title": "Temporary Privilege Expiry",
+  "summary": "Make privileged authority time-bound, purpose-bound, and independently visible when it crosses a dependency boundary.",
+  "status": "review",
+  "categories": ["IDENTITY", "AUTHORITY", "RECOVERY"],
+  "applies_when": { "all": [{ "characteristic": "PRIVILEGED_ACTION", "equals": true }, { "characteristic": "EXTERNAL_DEPENDENCY", "equals": true }] },
+  "priority": 5,
+  "failure_modes": [{ "id": "PERSISTENT_PRIVILEGE", "title": "Temporary authority becomes persistent", "description": "A privileged integration retains access after the task, incident, or approval window that justified it has ended." }],
+  "control_objective": "Use scoped, time-limited privileged grants with approval, expiry, revocation, and failure visibility.",
+  "questions": [{ "id": "IDN-002-Q1", "type": "scope", "text": "Which privileged operations require temporary approval and automatic expiry?", "why": "The system must not assume that an external integration needs permanent authority.", "allows_custom": true, "allows_unresolved": true, "requirement_refs": ["IDN-002-R1"] }],
+  "requirements": [{ "id": "IDN-002-R1", "statement": "Separate privileged operations, require explicit approval, expire grants automatically, and record grant and revocation outcomes.", "severity": "critical", "observability_refs": ["PRIVILEGE_LIFECYCLE_EVENT"], "test_refs": ["PRIVILEGE_EXPIRY_TEST"] }],
+  "observability": { "required_events": ["PRIVILEGE_LIFECYCLE_EVENT"], "required_fields": ["CORRELATION_ID", "ACTOR", "OPERATION", "RESOURCE", "EXPIRY", "OUTCOME"], "excluded_fields": ["ACCESS_TOKEN", "SECRET"] },
+  "verification": { "required_tests": [{ "id": "PRIVILEGE_EXPIRY_TEST", "description": "Verify approval, allowed operation, denied operation, expiry, revocation, and dependency failure behavior." }], "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"] },
+  "prompt_template": "Keep privileged access temporary and purpose-bound. Do not expand authority to compensate for an integration failure.",
+  "evidence_refs": [{ "source_id": "GUIDANCE_LEAST_AUTHORITY", "relationship": "authoritative_guidance" }, { "source_id": "GUIDANCE_AUDITABILITY", "relationship": "supporting_guidance" }],
+  "incident_pattern_refs": ["PERSISTENT_PRIVILEGE"],
+  "control_mappings": [{ "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-2", "control_title": "Account Management", "relationship": "partially_addresses", "rationale": "Approval, expiry, grant, and revocation events address a defined privileged-access lifecycle; they do not cover all account management.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AC-6", "control_title": "Least Privilege", "relationship": "partially_addresses", "rationale": "Temporary, purpose-bound privileged access limits authority; it does not establish complete least privilege.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }, { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-12", "control_title": "Audit Record Generation", "relationship": "partially_addresses", "rationale": "Grant and revocation events provide focused audit generation for privilege changes; they do not cover all audit records.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }]
+}

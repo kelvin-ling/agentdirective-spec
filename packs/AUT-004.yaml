@@ -1,0 +1,78 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "AUT-004",
+  "version": "1.0.0",
+  "title": "Automated Work Completeness and Accuracy",
+  "summary": "Decide what a complete and correct automated run looks like before relying on one, so a run that skipped, duplicated, or mishandled work is distinguishable from a run that did the job.",
+  "status": "review",
+  "categories": ["AUTOMATION", "RELIABILITY"],
+  "applies_when": { "any": [{ "characteristic": "CONSEQUENTIAL_ACTION", "equals": true }, { "characteristic": "TOOL_ACCESS", "equals": true }] },
+  "priority": 4,
+  "failure_modes": [{
+    "id": "UNVERIFIED_AUTOMATED_WORK",
+    "title": "An automated run is treated as finished without being checked",
+    "description": "An automated job, workflow, or agent finishes without raising an error, and its result is accepted as complete and correct. Nothing states what completeness means for a run, nothing compares the result against a source of truth, and skipped, duplicated, or incorrect items look identical to correctly handled ones."
+  }],
+  "control_objective": "Ensure every automated run states what it was expected to process, reports what it actually processed and what it did not, checks its output against a defined expectation or source of truth before the result is relied on, and surfaces discrepancies to a person instead of absorbing them.",
+  "questions": [
+    {
+      "id": "AUT-004-Q1",
+      "type": "scope",
+      "text": "What has to be true for one run to count as complete and correct?",
+      "why": "\"It finished without an error\" is not the same as \"it did the whole job correctly\". Only you can say what the run was supposed to cover and what it should be checked against — a record count, a control total, a source system, a reconciliation.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["AUT-004-R1"]
+    },
+    {
+      "id": "AUT-004-Q2",
+      "type": "choice",
+      "text": "What should happen when a run finishes but some items could not be processed?",
+      "why": "Partial completion is the normal case at scale. Continuing silently, holding the whole run, and reporting-and-proceeding are all defensible, but they lead to different implementations and cannot be chosen for you.",
+      "choices": ["hold_run_for_review", "process_rest_and_report_exceptions", "fail_entire_run_and_roll_back", "not_decided_yet"],
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["AUT-004-R2"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "AUT-004-R1",
+      "statement": "For each automated run, record the intended work set, the items processed, the items skipped or failed with a reason, and the outcome of the confirmed completeness and accuracy check. Make a re-run safe against duplicates, and do not report a run as successful when its own check did not pass.",
+      "severity": "high",
+      "observability_refs": ["AUTOMATED_RUN_EVENT"],
+      "test_refs": ["RUN_COMPLETENESS_TEST"]
+    },
+    {
+      "id": "AUT-004-R2",
+      "statement": "Implement the confirmed behaviour for a run that could not process every item, surface the exceptions to a person with enough detail to act on them, and never discard an unprocessed item without recording it.",
+      "severity": "high",
+      "observability_refs": ["AUTOMATED_RUN_EXCEPTION_EVENT"],
+      "test_refs": ["PARTIAL_RUN_TEST"]
+    }
+  ],
+  "observability": {
+    "required_events": ["AUTOMATED_RUN_EVENT", "AUTOMATED_RUN_EXCEPTION_EVENT"],
+    "required_fields": ["CORRELATION_ID", "RUN_ID", "EXPECTED_COUNT", "PROCESSED_COUNT", "EXCEPTION_COUNT", "CHECK_RESULT", "OUTCOME"],
+    "excluded_fields": ["RAW_USER_CONTENT", "CUSTOMER_RECORD", "SECRET"]
+  },
+  "verification": {
+    "required_tests": [
+      { "id": "RUN_COMPLETENESS_TEST", "description": "Run against a known work set with a deliberately missing, duplicated, and malformed item, and confirm the completeness and accuracy check fails rather than reporting success." },
+      { "id": "PARTIAL_RUN_TEST", "description": "Interrupt a run mid-way and re-run it, and confirm the confirmed partial-completion behaviour, no duplicate effects, and an exception record for every unprocessed item." }
+    ],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition", "operational_procedure"]
+  },
+  "prompt_template": "Implement the confirmed definition of a complete and correct run and the confirmed behaviour for partial completion. Report counts and exceptions per run, make re-runs safe against duplicates, and report any path where the automation can report success without its check having passed.",
+  "evidence_refs": [
+    { "source_id": "GUIDANCE_AUTOMATION", "relationship": "authoritative_guidance" },
+    { "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0", "relationship": "authoritative_guidance" },
+    { "source_id": "RESEARCH_IDEMPOTENCY", "relationship": "authoritative_guidance" }
+  ],
+  "incident_pattern_refs": ["UNVERIFIED_AUTOMATED_WORK"],
+  "control_mappings": [
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-7", "control_title": "Software, Firmware, and Information Integrity", "relationship": "partially_addresses", "rationale": "Checking automated output against a defined expectation is an integrity check on information the system produced; it does not cover the full control family.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "CA-7", "control_title": "Continuous Monitoring", "relationship": "informs", "rationale": "Per-run completeness and exception reporting supplies monitorable evidence for this automation; it is not a continuous-monitoring programme.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-2", "control_title": "Event Logging", "relationship": "informs", "rationale": "Recording expected, processed, and exception counts per run supports later reconstruction of what an automated run did; it is not a complete audit programme.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }
+  ]
+}

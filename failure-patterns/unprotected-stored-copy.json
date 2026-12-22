@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNPROTECTED_STORED_COPY",
+  "version": "1.0.0",
+  "title": "A copy of the data is readable without going through the system",
+  "description": "The application controls who may read a record, and then the data sits somewhere that copy can be taken from without asking the application at all: a backup, a database snapshot, an export left in object storage, a replica in another region, a log line, a decommissioned disk. Whoever reaches that copy inherits everything in it at once. The failure is usually not in the store the team thought about, but in a copy of it made by something else, and it stays invisible because nothing in the application's own access records shows a read.",
+  "families": ["DATA", "RECOVERY"],
+  "evidence_layers": [
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "A published control catalog treats protection of information at rest as a control area distinct from access enforcement, which is consistent with the observation that reaching a stored copy bypasses the checks the application performs on a request.",
+      "source_refs": ["GUIDANCE_NIST_SP_800_53_5_2_0"]
+    },
+    {
+      "id": "DISCLOSED_FACT_2",
+      "kind": "disclosed_fact",
+      "statement": "A 2024 U.S. regulatory order required an organization to delete data it had retained across the systems where it was found, which describes data existing in more places than a single primary store.",
+      "source_refs": ["INC_RETENTION_ENFORCEMENT_2024"]
+    },
+    {
+      "id": "DISCLOSED_FACT_3",
+      "kind": "disclosed_fact",
+      "statement": "A 2024 U.S. government review found that a compromised cryptographic key had broader validation scope than expected, describing a case where what a single key unlocked was wider than its holders understood.",
+      "source_refs": ["INC_TOKEN_FORGERY_INTRUSION_2023"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_4",
+      "kind": "supported_interpretation",
+      "statement": "Taken together, these support stating which stores hold the data, which copies of them exist, who holds the key that opens each, and what that key's scope is -- rather than treating storage protection as a property the hosting platform supplies by default.",
+      "source_refs": ["GUIDANCE_NIST_SP_800_53_5_2_0", "GUIDANCE_DATA_MINIMIZATION"]
+    }
+  ],
+  "control_implications": ["DAT-007"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "The two cited records describe findings about the referenced organizations' own events; they are not evidence about any other organization.",
+    "Neither cited record is a finding about storage encryption specifically. They are cited for the narrower points stated in each layer: that data exists in more copies than one, and that a key's real scope can exceed its holders' assumption.",
+    "Recording which stores are protected and who holds the key states an intended design; it does not demonstrate that the deployed storage is configured that way.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

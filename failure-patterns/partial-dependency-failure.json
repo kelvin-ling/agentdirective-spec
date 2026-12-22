@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "PARTIAL_DEPENDENCY_FAILURE",
+  "version": "1.0.0",
+  "title": "Ambiguous partial failure",
+  "description": "When an external dependency times out or returns an unclear result, the calling system cannot tell whether the operation succeeded, so it risks treating an unknown outcome as either a false success or an unsafe retry.",
+  "families": [
+    "RELIABILITY"
+  ],
+  "evidence_layers": [
+    {
+      "id": "DISCLOSED_FACT_1",
+      "kind": "disclosed_fact",
+      "statement": "Guidance on remote dependency handling documents that timeouts and ambiguous responses are routine, expected conditions for any networked dependency, not edge cases.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Holding an ambiguous outcome for reconciliation, instead of assuming success or failure, prevents an unclear dependency result from silently becoming the wrong answer.",
+      "source_refs": [
+        "GUIDANCE_RELIABILITY"
+      ]
+    }
+  ],
+  "control_implications": [
+    "REL-001"
+  ],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions."
+  ]
+}

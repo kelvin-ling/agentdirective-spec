@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "CHG-003",
+  "version": "1.0.0",
+  "title": "Runtime Configuration and Feature Switches",
+  "summary": "Name the switches that change what production does, say who may change each one and what it currently controls, and keep a record of every change and the way back.",
+  "status": "review",
+  "categories": ["CHANGE_SAFETY", "PRODUCTION", "AUTHORITY"],
+  "applies_when": { "any": [
+    { "characteristic": "PRODUCTION_MODIFICATION", "equals": true },
+    { "characteristic": "CONSEQUENTIAL_ACTION", "equals": true }
+  ] },
+  "priority": 4,
+  "failure_modes": [{
+    "id": "UNREVIEWED_RUNTIME_SWITCH",
+    "title": "Production behaviour changes without going through a deployment",
+    "description": "A flag, environment value or remote setting changes what the system does, bypassing the approval, rollout, health check and rollback that a deployment would have carried, and often with no record of who changed it."
+  }],
+  "control_objective": "Identify the switches whose change is consequential, state who may change each and what it currently controls, record every change with the person and the previous value, and keep a stated way back.",
+  "questions": [
+    {
+      "id": "CHG-003-Q1",
+      "type": "scope",
+      "text": "Which settings change what the system does in production without a deployment?",
+      "why": "A switch nobody has listed is a switch nobody reviews. The service cannot tell from a feature description which values are merely tuning and which turn behaviour on and off.",
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["CHG-003-R1"]
+    },
+    {
+      "id": "CHG-003-Q2",
+      "type": "choice",
+      "text": "Who may change a consequential switch, and what happens at the moment it changes?",
+      "why": "Changing a switch is usually far easier than shipping code, which is exactly why it needs its own answer rather than inheriting the deployment process by assumption.",
+      "choices": [
+        "same_approval_as_a_deployment",
+        "named_role_with_a_recorded_reason",
+        "anyone_with_production_access",
+        "not_decided_yet"
+      ],
+      "allows_custom": true,
+      "allows_unresolved": true,
+      "requirement_refs": ["CHG-003-R2"]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "CHG-003-R1",
+      "statement": "Record the switches whose change alters production behaviour, and for each one state what it currently controls, so a switch cannot be flipped on an understanding of it that is out of date.",
+      "severity": "high",
+      "observability_refs": ["CONFIGURATION_CHANGE_EVENT"],
+      "test_refs": ["SWITCH_INVENTORY_TEST"]
+    },
+    {
+      "id": "CHG-003-R2",
+      "statement": "Enforce the confirmed authority for changing a consequential switch, and record each change with the acting person, the previous value, the new value and the time, without recording secrets.",
+      "severity": "critical",
+      "observability_refs": ["CONFIGURATION_CHANGE_EVENT"],
+      "test_refs": ["SWITCH_AUTHORITY_TEST", "SWITCH_REVERSAL_TEST"]
+    }
+  ],
+  "observability": {
+    "required_events": ["CONFIGURATION_CHANGE_EVENT"],
+    "required_fields": ["CORRELATION_ID", "ACTOR", "SCOPE", "OUTCOME"],
+    "excluded_fields": ["RAW_DATA", "SECRET"]
+  },
+  "verification": {
+    "required_tests": [
+      { "id": "SWITCH_INVENTORY_TEST", "description": "Compare the switches the running system reads against the recorded list and fail on one that is not described." },
+      { "id": "SWITCH_AUTHORITY_TEST", "description": "Attempt a switch change as an actor outside the confirmed authority and verify it is refused and recorded." },
+      { "id": "SWITCH_REVERSAL_TEST", "description": "Change a consequential switch, verify the change is recorded with its previous value, then restore that value and verify the system returns to the prior behaviour." }
+    ],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "operational_procedure"]
+  },
+  "prompt_template": "Treat a feature flag or runtime setting that changes production behaviour as a change, not as configuration. Do not add a switch that silently alters a confirmed boundary, and do not read a switch that is not in the recorded list. If who may change it is not confirmed, say so and ask.",
+  "evidence_refs": [
+    { "source_id": "INC_PROD_DEPLOY_FAILURE_2012", "relationship": "incident_fact" },
+    { "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0", "relationship": "authoritative_guidance" },
+    { "source_id": "GUIDANCE_AUDITABILITY", "relationship": "supporting_guidance" }
+  ],
+  "incident_pattern_refs": ["UNREVIEWED_RUNTIME_SWITCH"],
+  "control_mappings": [
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "CM-3",
+      "control_title": "Configuration Change Control",
+      "relationship": "partially_addresses",
+      "rationale": "Listing consequential switches, confirming who may change them, and recording each change address change control for runtime settings only. They do not cover the wider configuration management baseline.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "CM-5",
+      "control_title": "Access Restrictions for Change",
+      "relationship": "partially_addresses",
+      "rationale": "Enforcing a confirmed authority at the point a switch changes addresses access restriction for that path; it does not cover restrictions across the whole change environment.",
+      "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0"
+    },
+    {
+      "framework_id": "NIST_SP_800_53_5_2_0",
+      "control_id": "AU-2",
+      "control_title": "Event Logging",
+      "relationship": "partially_addresses",
+      "rationale": "Recording the actor, previous value and new value covers this event class only, and does not establish an organization-wide logging policy.",
+      "source_id": "GUIDANCE_AUDITABILITY"
+    }
+  ]
+}

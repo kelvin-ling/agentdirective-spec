@@ -1,0 +1,54 @@
+{
+  "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
+  "pack_id": "AI-004",
+  "version": "1.0.0",
+  "title": "Grounded Model Output and Instruction Separation",
+  "summary": "Decide what a model's output is allowed to be used for before it is used, keep retrieved or user-supplied content separated from the instructions that carry authority, and make a low-confidence or unavailable answer a defined outcome rather than a silent one.",
+  "status": "review",
+  "categories": ["AI"],
+  "applies_when": { "characteristic": "AI_CONTROLLED", "equals": true },
+  "priority": 4,
+  "failure_modes": [{
+    "id": "UNGROUNDED_MODEL_OUTPUT",
+    "title": "A fluent answer is used as if it were established fact",
+    "description": "A model's output is consumed by a downstream step, shown to a person as an answer, or stored as a record without a stated basis, a confidence expectation, or a defined behaviour when the model is uncertain or unavailable. Content the model retrieved is also carried in the same channel as its instructions, so retrieved text can redirect what it does."
+  }],
+  "control_objective": "Ensure model output has a stated permitted use and a defined behaviour when it is uncertain or unavailable, and that retrieved or user-supplied content is kept separate from the instructions that grant the component its authority.",
+  "questions": [{
+    "id": "AI-004-Q1",
+    "type": "choice",
+    "text": "What should happen when the model is uncertain, unavailable, or returns something unusable?",
+    "why": "A model that cannot answer well must have a defined outcome. Without one, an empty, malformed, or invented answer flows onward as if it were correct.",
+    "choices": ["refuse_and_escalate", "return_defined_fallback", "hold_for_human_review", "not_decided_yet"],
+    "allows_custom": true,
+    "allows_unresolved": true,
+    "requirement_refs": ["AI-004-R1"]
+  }],
+  "requirements": [{
+    "id": "AI-004-R1",
+    "statement": "State what model output may be used for, keep retrieved and user-supplied content in a separate channel from the instructions that carry authority, and implement the confirmed behaviour for uncertain, unavailable, or unusable output rather than passing it downstream.",
+    "severity": "high",
+    "observability_refs": ["MODEL_OUTPUT_EVENT"],
+    "test_refs": ["MODEL_GROUNDING_TEST"]
+  }],
+  "observability": {
+    "required_events": ["MODEL_OUTPUT_EVENT"],
+    "required_fields": ["CORRELATION_ID", "MODEL_VERSION", "PERMITTED_USE", "OUTCOME"],
+    "excluded_fields": ["RAW_USER_CONTENT", "RAW_PROMPT", "SECRET"]
+  },
+  "verification": {
+    "required_tests": [{ "id": "MODEL_GROUNDING_TEST", "description": "Exercise uncertain, empty, malformed, and provider-unavailable responses, and confirm the confirmed fallback behaviour rather than downstream use." }],
+    "evidence_expected": ["configuration_or_policy", "implementation_location", "test_result", "telemetry_definition"]
+  },
+  "prompt_template": "Implement the confirmed permitted use for model output and the confirmed behaviour for uncertain or unavailable results. Keep retrieved content separate from instructions and report any path where output is used without a stated basis.",
+  "evidence_refs": [
+    { "source_id": "GUIDANCE_NIST_AI_RMF_1_0", "relationship": "authoritative_guidance" },
+    { "source_id": "GUIDANCE_AI_CONTENT_BOUNDARY", "relationship": "authoritative_guidance" }
+  ],
+  "incident_pattern_refs": ["UNGROUNDED_MODEL_OUTPUT"],
+  "control_mappings": [
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-10", "control_title": "Information Input Validation", "relationship": "partially_addresses", "rationale": "Treating model output as data to be checked before use applies input-validation thinking at an internal boundary; it does not cover the full control family.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "SI-17", "control_title": "Fail-Safe Procedures", "relationship": "partially_addresses", "rationale": "A confirmed behaviour for uncertain or unavailable model output is a fail-safe path for this component; it does not establish fail-safe coverage system-wide.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" },
+    { "framework_id": "NIST_SP_800_53_5_2_0", "control_id": "AU-2", "control_title": "Event Logging", "relationship": "informs", "rationale": "Recording model version and permitted use supports later reconstruction of how an answer was used; it is not a complete audit programme.", "source_id": "GUIDANCE_NIST_SP_800_53_5_2_0" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agentdirective.org/schemas/failure-pattern-v1.schema.json",
+  "pattern_id": "UNPROTECTED_TRANSIT_BOUNDARY",
+  "version": "1.0.0",
+  "title": "Data crosses a boundary without a confirmed protected path",
+  "description": "Two components exchange data over a hop nobody decided about. The path may be unprotected, may fall back to an unprotected one when the protected attempt fails, or may reach whichever endpoint answers, because the caller never establishes that the far end is the one it meant to reach. Anyone positioned on that hop can read what passes and, in the worst case, change it. The application's own access rules are not involved and cannot help: the request never reaches them.",
+  "families": ["DATA", "CHANGE"],
+  "evidence_layers": [
+    {
+      "id": "SUPPORTED_INTERPRETATION_1",
+      "kind": "supported_interpretation",
+      "statement": "A published control catalog treats protection of transmitted information as its own control area, separate from who may access the data and what the system stores. Naming the hops that carry data, and what protects each one, is therefore a decision to be made rather than a property inherited from the surrounding system.",
+      "source_refs": ["GUIDANCE_NIST_SP_800_53_5_2_0"]
+    },
+    {
+      "id": "SUPPORTED_INTERPRETATION_2",
+      "kind": "supported_interpretation",
+      "statement": "Verifying the identity of the far end is what makes a protected path meaningful. Encryption to an endpoint that was never confirmed to be the intended one protects the data from onlookers while still delivering it to whoever answered.",
+      "source_refs": ["GUIDANCE_LEAST_AUTHORITY", "GUIDANCE_NIST_SP_800_53_5_2_0"]
+    },
+    {
+      "id": "ANALOGY_3",
+      "kind": "analogy",
+      "statement": "A comparable failure class appears where a credential or key turns out to be accepted more widely than its holder assumed. The shared shape is that a trust decision was inherited rather than stated, so nobody checked what it actually covered. This is offered as a comparable pattern, not as a claim about the cause of any transport failure.",
+      "source_refs": ["INC_TOKEN_FORGERY_INTRUSION_2023"]
+    }
+  ],
+  "control_implications": ["DAT-006"],
+  "limitations": [
+    "This pattern does not establish that a particular control would have prevented this or any specific incident.",
+    "Applicability still depends on the confirmed architecture characteristics and user decisions.",
+    "Naming the hops that must be protected records an intended design; it does not demonstrate that the deployed configuration matches it.",
+    "The cited catalog is referenced for its control objective. Citing it does not mean its publisher endorses AgentDirective."
+  ]
+}
