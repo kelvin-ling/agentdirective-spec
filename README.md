@@ -33,7 +33,7 @@ Packs are design guidance, not certification, compliance or proof of safety.
 | `AI-002` | Model Output Validation | 1.0.0 | review |
 | `AI-003` | High-Consequence Model Review | 1.0.0 | review |
 | `AI-004` | Grounded Model Output and Instruction Separation | 1.0.0 | review |
-| `AUT-001` | Bounded Autonomous Action | 1.1.0 | review |
+| `AUT-001` | Bounded Autonomous Action | 1.2.0 | review |
 | `AUT-002` | Bounded Irreversible and Bulk Action | 1.1.0 | review |
 | `AUT-003` | Cost and Quota Boundary | 1.0.0 | review |
 | `AUT-004` | Automated Work Completeness and Accuracy | 1.0.0 | review |
@@ -72,6 +72,15 @@ hand-off wording 1.0.0, listed under `superseded_handoffs`: the model raised 97%
 of the open decisions but answered 87% of them itself instead of leaving them to
 the user. The wording was rewritten as 2.0.0 because of that result. A full run
 of 2.0.0 is not finished, so the file has no assisted result for it.
+
+**Lexical sensitivity disclosure (2026-12-29):** On identical assisted outputs
+from the 276 original generations (129 scorable answers per arm; 3 zero-topic
+scenarios: `BM-014`, `BM-015`, `BM-016`) plus 8 additional paired responses,
+the frozen lexical rule scores **87.12%** usurped; a post hoc sensitivity
+removing the optional `decision:` label cue regex shifts the score to **4.64%**
+usurped. Both are lexical scores on identical outputs, not human evaluations.
+Any future scoring version must predeclare a semantic audit and an independent
+labeler before viewing new outcomes.
 
 ## Known issues
 

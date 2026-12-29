@@ -1,7 +1,7 @@
 {
   "$schema": "https://agentdirective.org/schemas/control-pack-v1.schema.json",
   "pack_id": "AUT-001",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "Bounded Autonomous Action",
   "summary": "Define scope, thresholds, escalation, idempotency, and an emergency disable path before automation can perform consequential actions.",
   "status": "review",
@@ -21,16 +21,14 @@
     "id": "AUT-001-Q1",
     "type": "threshold",
     "text": "What limit applies before human approval or escalation is required?",
-    "why": "The system must not invent a business threshold for a consequential action.",
-    "unit": "USD",
-    "choices": ["$25", "$50", "$100"],
+    "why": "The system must not invent a business threshold, unit, currency, or approval rule for a consequential action. Specify what is limited, by whom, which unit, currency (only when money moves), scope, comparator, effective policy version, and treatment at equality.",
     "allows_custom": true,
     "allows_unresolved": true,
     "requirement_refs": ["AUT-001-R1"]
   }],
   "requirements": [{
     "id": "AUT-001-R1",
-    "statement": "Enforce a confirmed action scope and threshold, escalate outside that boundary, make retries idempotent, and provide an emergency disable path.",
+    "statement": "Enforce a confirmed action scope, approver, unit, currency (when financial), comparator, effective policy version, equality treatment, and threshold; escalate outside that boundary; make retries idempotent; and provide an emergency disable path.",
     "severity": "critical",
     "observability_refs": ["ACTION_EVENT"],
     "test_refs": ["ACTION_BOUNDARY_TEST"]

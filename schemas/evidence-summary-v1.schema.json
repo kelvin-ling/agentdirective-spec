@@ -147,6 +147,28 @@
        }
       }
      },
+     "sensitivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "original_rate",
+       "post_hoc_rate",
+       "scorable_per_arm",
+       "zero_topic_scenarios",
+       "original_generations",
+       "additional_responses",
+       "note"
+      ],
+      "properties": {
+       "original_rate": { "type": "number" },
+       "post_hoc_rate": { "type": "number" },
+       "scorable_per_arm": { "type": "integer", "minimum": 0 },
+       "zero_topic_scenarios": { "type": "array", "items": { "type": "string" } },
+       "original_generations": { "type": "integer", "minimum": 0 },
+       "additional_responses": { "type": "integer", "minimum": 0 },
+       "note": { "type": "string", "minLength": 10 }
+      }
+     },
      "sample": {
       "type": "string",
       "minLength": 3
