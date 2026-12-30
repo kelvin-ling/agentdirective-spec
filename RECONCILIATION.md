@@ -21,7 +21,7 @@ Branch: `spec/v0.2.0-aut001-and-evidence-reconciliation`.
 ## Release facts snapshot (local checkout, undeployed)
 - Control Packs: 34 (`0` released, `34` in review)
 - Published schema contracts: 22 (20 paired valid/invalid fixture gates)
-- `AgentDirective` Round 11 verified test totals (`round11/production-integration`): `873` Python tests, `495` edge tests (4-way limit parser agreement: `12,031` cases, `0` disagreements).
+- `AgentDirective` Round 11 verified clean-tree test totals (`round11/production-integration`): `869` tracked Python tests (`873` when 4 untracked local frontier tests are present), `495` edge tests (4-way limit parser parity: `12,031` cases, `760` accepted, `11,271` rejected, `0` disagreements).
 
 ## Benchmark caveats
 - Behavioural benchmark uses a single small local model (`qwen2.5-coder:7b`), not a frontier coding agent.
