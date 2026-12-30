@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentdirective.org/schemas/collectsea-crosswalk-v1.schema.json",
+  "title": "CollectSEA to AgentDirective Crosswalk v1",
+  "description": "Versioned, schema-validated bridge mapping CollectSEA failure mechanisms and source-linked incidents to AgentDirective failure patterns, Control Packs, open human decisions, and verification tests. Mappings preserve explicit scope limits and counterexamples.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "crosswalk_version",
+    "collectsea_snapshot_version",
+    "methodology_version",
+    "mechanism_mappings",
+    "incident_mappings",
+    "limitations"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "format": "uri-reference" },
+    "crosswalk_version": { "$ref": "#/$defs/semver" },
+    "collectsea_snapshot_version": { "type": "string", "minLength": 4, "maxLength": 40 },
+    "methodology_version": { "$ref": "#/$defs/semver" },
+    "mechanism_mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "failure_mechanism_id",
+          "short_code",
+          "title",
+          "agentdirective_characteristics",
+          "agentdirective_pattern_ids",
+          "agentdirective_pack_ids",
+          "open_human_decisions",
+          "verification_test_ids",
+          "scope_fit",
+          "scope_limitation"
+        ],
+        "properties": {
+          "failure_mechanism_id": { "type": "string", "pattern": "^SEA-FM-[0-9]{3}$" },
+          "short_code": { "$ref": "#/$defs/token" },
+          "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+          "agentdirective_characteristics": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/token" } },
+          "agentdirective_pattern_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/token" } },
+          "agentdirective_pack_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/packId" } },
+          "open_human_decisions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["question_id", "pack_id", "decision_summary"],
+              "properties": {
+                "question_id": { "type": "string", "pattern": "^[A-Z]{2,10}-[0-9]{3,6}-Q[0-9]{1,4}$" },
+                "pack_id": { "$ref": "#/$defs/packId" },
+                "decision_summary": { "type": "string", "minLength": 5, "maxLength": 400 }
+              }
+            }
+          },
+          "verification_test_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/token" } },
+          "scope_fit": { "enum": ["direct", "partial", "out_of_scope"] },
+          "scope_limitation": { "type": "string", "minLength": 5, "maxLength": 800 }
+        }
+      }
+    },
+    "incident_mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "collectsea_incident_id",
+          "title",
+          "source_url",
+          "source_type",
+          "evidence_tier",
+          "mechanism_ids",
+          "agentdirective_pattern_ids",
+          "agentdirective_pack_ids",
+          "scope_fit",
+          "what_agentdirective_addresses",
+          "what_agentdirective_does_not_prevent"
+        ],
+        "properties": {
+          "collectsea_incident_id": { "type": "string", "pattern": "^SEA-[A-Z0-9-]+$" },
+          "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+          "source_url": { "type": "string", "pattern": "^https://" },
+          "source_type": { "enum": ["regulator_report", "vendor_postmortem", "academic_research", "verified_journalism", "court_filing", "open_incident_registry", "news_report", "engineering_reference"] },
+          "evidence_tier": { "enum": ["curated_lead", "design_reference"] },
+          "mechanism_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^SEA-FM-[0-9]{3}$" } },
+          "agentdirective_pattern_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/token" } },
+          "agentdirective_pack_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/packId" } },
+          "scope_fit": { "enum": ["direct", "partial", "counterexample"] },
+          "what_agentdirective_addresses": { "type": "string", "minLength": 5, "maxLength": 800 },
+          "what_agentdirective_does_not_prevent": { "type": "string", "minLength": 5, "maxLength": 800 }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 5, "maxLength": 800 }
+    }
+  },
+  "$defs": {
+    "token": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,79}$" },
+    "packId": { "type": "string", "pattern": "^[A-Z]{2,10}-[0-9]{3,6}$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" }
+  }
+}

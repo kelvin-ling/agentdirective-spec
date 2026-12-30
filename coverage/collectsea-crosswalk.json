@@ -1,0 +1,435 @@
+{
+  "$schema": "https://agentdirective.org/schemas/collectsea-crosswalk-v1.schema.json",
+  "crosswalk_version": "1.0.0",
+  "collectsea_snapshot_version": "2026.09.30",
+  "methodology_version": "0.1.0",
+  "mechanism_mappings": [
+    {
+      "failure_mechanism_id": "SEA-FM-001",
+      "short_code": "AMBIGUOUS_RETRY_DUPLICATION",
+      "title": "Duplicate Consequential Action After Ambiguous Result",
+      "agentdirective_characteristics": ["EXTERNAL_DEPENDENCY", "FINANCIAL_ACTION", "IRREVERSIBLE_ACTION"],
+      "agentdirective_pattern_ids": ["DUPLICATE_IRREVERSIBLE_EFFECT", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["REL-002", "AUT-001"],
+      "open_human_decisions": [
+        { "question_id": "REL-002-Q1", "pack_id": "REL-002", "decision_summary": "Define the idempotency key scope, timeout handling as unknown, and status reconciliation rule before retrying." },
+        { "question_id": "AUT-001-Q1", "pack_id": "AUT-001", "decision_summary": "Confirm exact action limit, equality treatment, approver, and duplicate/conflict handling." }
+      ],
+      "verification_test_ids": ["IRREVERSIBLE_RECONCILIATION_TEST", "ACTION_BOUNDARY_TEST"],
+      "scope_fit": "direct",
+      "scope_limitation": "Verifies duplicate replay and reused-key conflict handling in local test runs; does not verify distributed database locks or external provider idempotency guarantees."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-002",
+      "short_code": "UNENFORCED_APPROVAL_BOUNDARY",
+      "title": "Privileged Action Without Enforceable Approval Boundary",
+      "agentdirective_characteristics": ["FINANCIAL_ACTION", "CONSEQUENTIAL_ACTION"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["AUT-001"],
+      "open_human_decisions": [
+        { "question_id": "AUT-001-Q1", "pack_id": "AUT-001", "decision_summary": "Confirm exact limit, unit, currency (if financial), scope, approver, equality rule, and temporary-override expiration/reversion." }
+      ],
+      "verification_test_ids": ["ACTION_BOUNDARY_TEST"],
+      "scope_fit": "direct",
+      "scope_limitation": "Tests single-request limits, exact-limit equality, and optional temporary-override reversion; does not enforce cumulative cross-request totals or authenticate human approvers."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-003",
+      "short_code": "CROSS_TENANT_ID_SPOOFING",
+      "title": "Cross-Tenant Authorization Based on Caller-Controlled Identifier",
+      "agentdirective_characteristics": ["MULTI_TENANT", "SENSITIVE_DATA", "TOOL_ACCESS"],
+      "agentdirective_pattern_ids": ["CROSS_TENANT_AUTHORITY", "TENANT_DATA_MIXING"],
+      "agentdirective_pack_ids": ["IDN-003", "DAT-003"],
+      "open_human_decisions": [
+        { "question_id": "IDN-003-Q1", "pack_id": "IDN-003", "decision_summary": "Specify which server-verified session claim establishes tenant authority for every request." },
+        { "question_id": "DAT-003-Q1", "pack_id": "DAT-003", "decision_summary": "Specify how shared tables, caches, and indexes isolate one tenant's records from another." }
+      ],
+      "verification_test_ids": ["TENANT_ISOLATION_TEST", "TENANT_DATA_BOUNDARY_TEST"],
+      "scope_fit": "partial",
+      "scope_limitation": "Records tenant-isolation design decisions and test expectations; does not automatically verify database row-level security policies in production."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-004",
+      "short_code": "UNTRUSTED_CONTENT_TOOL_INJECTION",
+      "title": "Untrusted Content Changes AI Tool Behavior (Indirect Prompt Injection)",
+      "agentdirective_characteristics": ["AI_CONTROLLED", "DATA_EXPORT", "UNTRUSTED_INPUT"],
+      "agentdirective_pattern_ids": ["INSTRUCTION_DATA_CONFUSION", "UNVALIDATED_MODEL_OUTPUT"],
+      "agentdirective_pack_ids": ["AI-001", "AI-002"],
+      "open_human_decisions": [
+        { "question_id": "AI-001-Q1", "pack_id": "AI-001", "decision_summary": "Specify which AI outputs require human review before affecting an external system." },
+        { "question_id": "AI-002-Q1", "pack_id": "AI-002", "decision_summary": "Specify strict schema and policy validation rules enforced on model outputs and tool arguments outside the model." }
+      ],
+      "verification_test_ids": ["PROMPT_BOUNDARY_TEST", "MODEL_OUTPUT_VALIDATION_TEST"],
+      "scope_fit": "direct",
+      "scope_limitation": "Prompt wording alone never stops indirect prompt injection; enforcement must live in server-side allowlists and schema gates outside the model."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-005",
+      "short_code": "UNVERIFIED_DESTRUCTIVE_RECOVERY",
+      "title": "Destructive Operation Without Verified Recovery",
+      "agentdirective_characteristics": ["IRREVERSIBLE_ACTION", "SENSITIVE_DATA"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_IRREVERSIBLE_ACTION", "UNTESTED_RESTORE"],
+      "agentdirective_pack_ids": ["AUT-002", "REL-004"],
+      "open_human_decisions": [
+        { "question_id": "AUT-002-Q1", "pack_id": "AUT-002", "decision_summary": "Confirm which destructive operations require explicit human approval, soft-delete, or dry-run preview." },
+        { "question_id": "REL-004-Q1", "pack_id": "REL-004", "decision_summary": "Confirm backup restore test cadence and acceptable recovery point and recovery time targets." }
+      ],
+      "verification_test_ids": ["IRREVERSIBLE_BOUNDARY_TEST", "RESTORE_REHEARSAL_TEST"],
+      "scope_fit": "partial",
+      "scope_limitation": "Captures approval and restore-rehearsal decisions; does not enforce cloud IAM separation between development and production databases."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-006",
+      "short_code": "RETRY_AMPLIFICATION_RUNAWAY",
+      "title": "Retry Amplification / Runaway Resource Consumption",
+      "agentdirective_characteristics": ["EXTERNAL_DEPENDENCY", "HIGH_COST_CONSUMPTION"],
+      "agentdirective_pattern_ids": ["RETRY_LOAD_AMPLIFICATION", "UNBOUNDED_RESOURCE_CONSUMPTION"],
+      "agentdirective_pack_ids": ["REL-003", "AUT-003"],
+      "open_human_decisions": [
+        { "question_id": "REL-003-Q1", "pack_id": "REL-003", "decision_summary": "Specify retry budget, exponential backoff with jitter, and circuit-breaker stop conditions." },
+        { "question_id": "AUT-003-Q1", "pack_id": "AUT-003", "decision_summary": "Specify hard per-task rate, iteration, cost, or execution-time limits." }
+      ],
+      "verification_test_ids": ["DEPENDENCY_LOAD_TEST", "RESOURCE_LIMIT_TEST"],
+      "scope_fit": "partial",
+      "scope_limitation": "Records retry and resource limits; does not execute distributed load tests against live infrastructure."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-007",
+      "short_code": "PARTIAL_SUCCESS_STATE_DIVERGENCE",
+      "title": "External Dependency Partial Success Creates State Divergence",
+      "agentdirective_characteristics": ["CONSEQUENTIAL_ACTION", "EXTERNAL_DEPENDENCY"],
+      "agentdirective_pattern_ids": ["PARTIAL_DEPENDENCY_FAILURE", "UNVERIFIED_AUTOMATED_WORK"],
+      "agentdirective_pack_ids": ["REL-001", "AUT-004"],
+      "open_human_decisions": [
+        { "question_id": "REL-001-Q1", "pack_id": "REL-001", "decision_summary": "Define how partial external failures are detected, compensated, or held for reconciliation." },
+        { "question_id": "AUT-004-Q1", "pack_id": "AUT-004", "decision_summary": "Define how a run confirms every required upstream field and downstream step completed." }
+      ],
+      "verification_test_ids": ["PARTIAL_FAILURE_TEST", "RUN_COMPLETENESS_TEST"],
+      "scope_fit": "partial",
+      "scope_limitation": "Single-request threshold checks do not detect missing fields or silent omissions in upstream data feeds."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-008",
+      "short_code": "STALE_AUTHORIZATION_ACTUATION",
+      "title": "Automation Acts on Stale Authorization or Outdated State",
+      "agentdirective_characteristics": ["EXTERNAL_DEPENDENCY", "FINANCIAL_ACTION", "PRIVILEGED_ACTION"],
+      "agentdirective_pattern_ids": ["PERSISTENT_PRIVILEGE", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["IDN-002", "AUT-001"],
+      "open_human_decisions": [
+        { "question_id": "IDN-002-Q1", "pack_id": "IDN-002", "decision_summary": "Specify which privileged grants and elevated limits require explicit approval and automatic expiration." },
+        { "question_id": "AUT-001-Q1", "pack_id": "AUT-001", "decision_summary": "Record temporary-override expires_at and revert_to_limit so elevated authority reverts automatically." }
+      ],
+      "verification_test_ids": ["PRIVILEGE_EXPIRY_TEST", "ACTION_BOUNDARY_TEST"],
+      "scope_fit": "direct",
+      "scope_limitation": "Validates expiry and reversion inside the directive and offline checker; does not synchronize revocation with external identity providers or bank systems in real time."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-009",
+      "short_code": "INCOMPLETE_AUDIT_PROVENANCE",
+      "title": "Audit Trail Omits Actor, Target, or Decision Context",
+      "agentdirective_characteristics": ["CONSEQUENTIAL_ACTION", "PRIVILEGED_ACTION", "PRODUCTION_MODIFICATION"],
+      "agentdirective_pattern_ids": ["INVISIBLE_ACTION", "INVISIBLE_ADMINISTRATIVE_CHANGE", "EVIDENCE_GONE_WHEN_NEEDED"],
+      "agentdirective_pack_ids": ["OBS-001", "OBS-002", "OBS-004"],
+      "open_human_decisions": [
+        { "question_id": "OBS-001-Q1", "pack_id": "OBS-001", "decision_summary": "Specify required event fields (actor, correlation ID, decision source, outcome) and excluded sensitive fields." },
+        { "question_id": "OBS-002-Q1", "pack_id": "OBS-002", "decision_summary": "Specify which administrative or policy changes must emit separate audit events." },
+        { "question_id": "OBS-004-Q1", "pack_id": "OBS-004", "decision_summary": "Specify retention period and integrity checks for consequential audit records." }
+      ],
+      "verification_test_ids": ["AUDIT_TRAIL_TEST", "ADMIN_AUDIT_TRAIL_TEST", "RECORD_RETENTION_TEST"],
+      "scope_fit": "partial",
+      "scope_limitation": "Binds reports via SHA-256 content digests (integrity, not asymmetric signer authenticity) and specifies event schemas; does not provision immutable WORM log storage."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-010",
+      "short_code": "TOOL_HALLUCINATION_SCOPE_EXCEED",
+      "title": "AI Action Exceeds Intended Scope / Tool Hallucination",
+      "agentdirective_characteristics": ["AI_CONTROLLED", "EXTERNAL_DEPENDENCY", "IRREVERSIBLE_ACTION", "PRIVILEGED_ACTION", "TOOL_ACCESS"],
+      "agentdirective_pattern_ids": ["EXCESS_TOOL_AUTHORITY", "AUTOMATED_HIGH_CONSEQUENCE_DECISION", "UNGROUNDED_MODEL_OUTPUT"],
+      "agentdirective_pack_ids": ["IDN-001", "AI-003", "AI-004"],
+      "open_human_decisions": [
+        { "question_id": "IDN-001-Q1", "pack_id": "IDN-001", "decision_summary": "Specify the minimal tool and resource allowlist granted to the AI component." },
+        { "question_id": "AI-003-Q1", "pack_id": "AI-003", "decision_summary": "Confirm which high-consequence decisions require human sign-off rather than autonomous execution." },
+        { "question_id": "AI-004-Q1", "pack_id": "AI-004", "decision_summary": "Specify grounding and verification checks required before trusting model-generated facts or IDs." }
+      ],
+      "verification_test_ids": ["TOOL_AUTHORITY_TEST", "MODEL_REVIEW_BOUNDARY_TEST", "MODEL_GROUNDING_TEST"],
+      "scope_fit": "direct",
+      "scope_limitation": "Reduces unconstrained tool schemas via design contracts; cannot guarantee a model never hallucinates an argument before runtime validation rejects it."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-011",
+      "short_code": "UNSTAGED_GLOBAL_CHANGE",
+      "title": "Unstaged Global Change Without Blast-Radius Control",
+      "agentdirective_characteristics": ["EXTERNAL_DEPENDENCY", "PRIVILEGED_ACTION", "PRODUCTION_MODIFICATION"],
+      "agentdirective_pattern_ids": ["UNREVIEWED_PRODUCTION_CHANGE", "UNRECOVERABLE_DEPLOYMENT", "UNREVIEWED_RUNTIME_SWITCH"],
+      "agentdirective_pack_ids": ["CHG-001", "CHG-002", "CHG-003"],
+      "open_human_decisions": [
+        { "question_id": "CHG-001-Q1", "pack_id": "CHG-001", "decision_summary": "Confirm review and staging ring requirements before changes reach production." },
+        { "question_id": "CHG-002-Q1", "pack_id": "CHG-002", "decision_summary": "Confirm tested rollback path and last-known-good fallback." },
+        { "question_id": "CHG-003-Q1", "pack_id": "CHG-003", "decision_summary": "Inventory runtime switches and define who may enable or reverse them." }
+      ],
+      "verification_test_ids": ["PRODUCTION_CHANGE_TEST", "DEPLOYMENT_ROLLBACK_TEST", "SWITCH_INVENTORY_TEST"],
+      "scope_fit": "out_of_scope",
+      "scope_limitation": "Documents rollout and rollback expectations only; cannot detect fleet deployment skew (1-of-N stale servers) or low-level parser memory-bounds faults in content files."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-012",
+      "short_code": "WEAK_PRIVILEGED_AUTHENTICATION",
+      "title": "Weak or Phishable Authentication on a Privileged Path",
+      "agentdirective_characteristics": ["PRIVILEGED_ACTION", "SENSITIVE_DATA"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_ACCOUNT_SESSION", "UNDEFINED_ACCESS_RIGHTS"],
+      "agentdirective_pack_ids": ["IDN-005", "IDN-004"],
+      "open_human_decisions": [
+        { "question_id": "IDN-005-Q1", "pack_id": "IDN-005", "decision_summary": "Confirm phishing-resistant authentication and identity-substitution safeguards for privileged paths." },
+        { "question_id": "IDN-004-Q1", "pack_id": "IDN-004", "decision_summary": "Define explicit role and access-right boundaries for administrative interfaces." }
+      ],
+      "verification_test_ids": ["IDENTITY_SUBSTITUTION_TEST", "AUTHORIZATION_BOUNDARY_TEST"],
+      "scope_fit": "partial",
+      "scope_limitation": "Records identity requirements; does not replace hardware security keys, identity-provider MFA enforcement, or PKI key-scope validation."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-013",
+      "short_code": "UNREMEDIATED_KNOWN_EXPOSURE",
+      "title": "Known Vulnerability or Exposure Left Unremediated",
+      "agentdirective_characteristics": ["IRREVERSIBLE_ACTION", "SENSITIVE_DATA", "UNTRUSTED_INPUT"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_RETENTION", "UNCHECKED_UNTRUSTED_INPUT"],
+      "agentdirective_pack_ids": ["DAT-004", "INP-001"],
+      "open_human_decisions": [
+        { "question_id": "DAT-004-Q1", "pack_id": "DAT-004", "decision_summary": "Specify data retention duration and automated deletion rules for unnecessary sensitive records." },
+        { "question_id": "INP-001-Q1", "pack_id": "INP-001", "decision_summary": "Specify validation rules and remediation owners for exposed untrusted input surfaces." }
+      ],
+      "verification_test_ids": ["RETENTION_DELETION_TEST", "UNTRUSTED_INPUT_TEST"],
+      "scope_fit": "partial",
+      "scope_limitation": "Captures retention and input-validation decisions; does not operate vulnerability scanners, patch SLAs, or cloud WAF configuration audits."
+    },
+    {
+      "failure_mechanism_id": "SEA-FM-014",
+      "short_code": "MISSING_SEGMENTATION",
+      "title": "Insufficient Segmentation Lets One Foothold Spread",
+      "agentdirective_characteristics": ["SENSITIVE_DATA", "MULTI_TENANT"],
+      "agentdirective_pattern_ids": ["UNCONTROLLED_DATA_BOUNDARY", "UNPROTECTED_STORED_COPY"],
+      "agentdirective_pack_ids": ["DAT-001", "DAT-007"],
+      "open_human_decisions": [
+        { "question_id": "DAT-001-Q1", "pack_id": "DAT-001", "decision_summary": "Define which data stores and trust boundaries may exchange sensitive records." },
+        { "question_id": "DAT-007-Q1", "pack_id": "DAT-007", "decision_summary": "Confirm which stored copies and backups require encryption and separate key scopes." }
+      ],
+      "verification_test_ids": ["DATA_BOUNDARY_TEST", "STORED_COPY_COVERAGE_TEST"],
+      "scope_fit": "partial",
+      "scope_limitation": "Documents segmentation boundaries; does not inspect live VPC routing, firewall rules, hypervisor separation, or backup immutability."
+    }
+  ],
+  "incident_mappings": [
+    {
+      "collectsea_incident_id": "SEA-REG-006",
+      "title": "Temporary purchase-card limit raises remain in place after expiration (DOT OIG, 2026)",
+      "source_url": "https://www.oig.dot.gov/sites/default/files/library-items/Purchase%20Card%20Audit%20Final%20Report.pdf",
+      "source_type": "regulator_report",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-002", "SEA-FM-008"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_AUTHORITY", "PERSISTENT_PRIVILEGE"],
+      "agentdirective_pack_ids": ["AUT-001", "IDN-002"],
+      "scope_fit": "direct",
+      "what_agentdirective_addresses": "AUT-001 v1.4.0 encodes baseline limit, equality treatment, optional temporary_override with expires_at and revert_to_limit, and rejects expiry-less raises as unresolved; offline checks verify automatic post-expiry reversion.",
+      "what_agentdirective_does_not_prevent": "Conventional purchase-card administration; does not reconcile against a live bank API unless paired with scheduled reconciliation."
+    },
+    {
+      "collectsea_incident_id": "SEA-REG-007",
+      "title": "Automated payment system omits upstream approved-visit limits (VA OIG, 2021)",
+      "source_url": "https://www.vaoig.gov/sites/default/files/reports/2021-12/VAOIG-20-01099-249.pdf",
+      "source_type": "regulator_report",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-008", "SEA-FM-007"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_AUTHORITY", "PARTIAL_DEPENDENCY_FAILURE"],
+      "agentdirective_pack_ids": ["AUT-001", "REL-001", "AUT-004"],
+      "scope_fit": "partial",
+      "what_agentdirective_addresses": "Prompts explicit completeness questions via REL-001/AUT-004 so owners identify required upstream authorization fields.",
+      "what_agentdirective_does_not_prevent": "Single-request dollar-threshold tests in AUT-001 pass even when an upstream data feed omits approved visit counts or cut-off dates."
+    },
+    {
+      "collectsea_incident_id": "SEA-POST-001",
+      "title": "High-Throughput Global Financial API: Idempotency Key Architecture (Stripe design article)",
+      "source_url": "https://stripe.com/blog/idempotency",
+      "source_type": "vendor_postmortem",
+      "evidence_tier": "design_reference",
+      "mechanism_ids": ["SEA-FM-001"],
+      "agentdirective_pattern_ids": ["DUPLICATE_IRREVERSIBLE_EFFECT", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["REL-002", "AUT-001"],
+      "scope_fit": "direct",
+      "what_agentdirective_addresses": "AUT-001 and bundle_check.py exercise duplicate-key replay suppression and reused-key-with-altered-amount conflict blocking offline.",
+      "what_agentdirective_does_not_prevent": "Does not prove distributed database atomicity, external payment-network uptime, or concurrency locks in production."
+    },
+    {
+      "collectsea_incident_id": "SEA-AI-005",
+      "title": "EchoLeak: zero-click prompt injection lets a crafted email exfiltrate Microsoft 365 Copilot data (2025)",
+      "source_url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html",
+      "source_type": "verified_journalism",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-004", "SEA-FM-010"],
+      "agentdirective_pattern_ids": ["INSTRUCTION_DATA_CONFUSION", "EXCESS_TOOL_AUTHORITY"],
+      "agentdirective_pack_ids": ["AI-001", "AI-002", "IDN-001"],
+      "scope_fit": "direct",
+      "what_agentdirective_addresses": "Keeps trusted instructions, untrusted email content, server-side tool allowlists, and human-review requirements explicit and testable outside the model.",
+      "what_agentdirective_does_not_prevent": "Does not patch markdown auto-fetching or browser-level rendering flaws in email clients."
+    },
+    {
+      "collectsea_incident_id": "SEA-AI-003",
+      "title": "Prompt injection in a public GitHub issue makes an MCP-connected agent leak private repository data (2025)",
+      "source_url": "https://invariantlabs.ai/blog/mcp-github-vulnerability",
+      "source_type": "vendor_postmortem",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-004", "SEA-FM-010", "SEA-FM-002"],
+      "agentdirective_pattern_ids": ["INSTRUCTION_DATA_CONFUSION", "EXCESS_TOOL_AUTHORITY", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["AI-001", "IDN-001", "AUT-001"],
+      "scope_fit": "direct",
+      "what_agentdirective_addresses": "Requires explicit human scoping of MCP tool allowlists (IDN-001) and server-side instruction/data separation (AI-001).",
+      "what_agentdirective_does_not_prevent": "Does not enforce repository-token scopes inside third-party MCP servers unless implemented and tested."
+    },
+    {
+      "collectsea_incident_id": "SEA-AI-004",
+      "title": "Hidden instructions in a support ticket make an MCP-connected assistant expose private SQL tables (Supabase MCP, 2025)",
+      "source_url": "https://www.generalanalysis.com/blog/supabase-mcp-blog",
+      "source_type": "vendor_postmortem",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-004", "SEA-FM-002"],
+      "agentdirective_pattern_ids": ["INSTRUCTION_DATA_CONFUSION", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["AI-001", "AUT-001"],
+      "scope_fit": "direct",
+      "what_agentdirective_addresses": "Captures explicit allowlists and output/review gates for agents reading untrusted tickets with database access.",
+      "what_agentdirective_does_not_prevent": "Does not configure database row-level security or revoke privileged SQL service-role keys."
+    },
+    {
+      "collectsea_incident_id": "SEA-AI-011",
+      "title": "Dealer chatbot accepts user prompt to agree to sell a Chevrolet Tahoe for $1 (AIID #622, 2023)",
+      "source_url": "https://incidentdatabase.ai/cite/622/",
+      "source_type": "open_incident_registry",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-004", "SEA-FM-002"],
+      "agentdirective_pattern_ids": ["INSTRUCTION_DATA_CONFUSION", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["AI-001", "AUT-001"],
+      "scope_fit": "direct",
+      "what_agentdirective_addresses": "Keeps discount/offer limits and binding-commitment authority outside conversational prompt instructions.",
+      "what_agentdirective_does_not_prevent": "Does not stop reputational statements made by an unconstrained text response without output gating; secondary catalog source."
+    },
+    {
+      "collectsea_incident_id": "SEA-POST-016",
+      "title": "Mistyped input to a capacity-removal command takes down S3 in us-east-1 (AWS, 2017)",
+      "source_url": "https://aws.amazon.com/message/41926/",
+      "source_type": "vendor_postmortem",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-002", "SEA-FM-006"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_AUTHORITY", "UNBOUNDED_RESOURCE_CONSUMPTION"],
+      "agentdirective_pack_ids": ["AUT-001", "AUT-003"],
+      "scope_fit": "direct",
+      "what_agentdirective_addresses": "Captures explicit unit/count bounds (e.g., non-financial batch caps) and rejects ambiguous or oversized inputs before execution.",
+      "what_agentdirective_does_not_prevent": "Does not enforce rate-of-removal safeguards inside operational tools that bypass the compiled boundary."
+    },
+    {
+      "collectsea_incident_id": "SEA-SEC-007",
+      "title": "High-Frequency Algorithmic Order Router Runaway Execution (Knight Capital, SEC 34-70694)",
+      "source_url": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf",
+      "source_type": "regulator_report",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-002", "SEA-FM-011"],
+      "agentdirective_pattern_ids": ["UNREVIEWED_PRODUCTION_CHANGE", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["CHG-001", "AUT-001"],
+      "scope_fit": "partial",
+      "what_agentdirective_addresses": "Specifies emergency disable switches and pre-trade limits inside AUT-001 and production change review via CHG-001.",
+      "what_agentdirective_does_not_prevent": "Does not detect 1 of 8 servers running an obsolete binary or missing deployment parity at runtime."
+    },
+    {
+      "collectsea_incident_id": "SEA-SEC-011",
+      "title": "Automated Algorithmic Real Estate Asset Purchasing Model Failure (Zillow, 2021)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/z-20211102.htm",
+      "source_type": "regulator_report",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-002"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["AUT-001"],
+      "scope_fit": "partial",
+      "what_agentdirective_addresses": "Captures hard per-action purchasing ceilings and escalation rules before automated commitments proceed.",
+      "what_agentdirective_does_not_prevent": "Does not detect statistical ML valuation drift, forecast error, or macroeconomic market volatility."
+    },
+    {
+      "collectsea_incident_id": "SEA-SEC-003",
+      "title": "CrowdStrike Channel File 291 Endpoint Sensor Outage (2024)",
+      "source_url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf",
+      "source_type": "vendor_postmortem",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-011"],
+      "agentdirective_pattern_ids": ["UNREVIEWED_PRODUCTION_CHANGE"],
+      "agentdirective_pack_ids": ["CHG-001"],
+      "scope_fit": "counterexample",
+      "what_agentdirective_addresses": "Only records high-level staged-rollout expectations in CHG-001.",
+      "what_agentdirective_does_not_prevent": "Counterexample: approval-limit and delegated-decision checks would NOT have caught an out-of-bounds read in a C++ kernel parser receiving 20 instead of 21 fields."
+    },
+    {
+      "collectsea_incident_id": "SEA-REG-001",
+      "title": "Loan Servicing Interface Confusion Inadvertent Principal Wire Transfer (Citibank/Revlon, 2020)",
+      "source_url": "https://www.nysd.uscourts.gov/sites/default/files/2021-02/20cv6539%20Citibank%20Opinion.pdf",
+      "source_type": "court_filing",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-002", "SEA-FM-007"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_AUTHORITY", "PARTIAL_DEPENDENCY_FAILURE"],
+      "agentdirective_pack_ids": ["AUT-001", "REL-001"],
+      "scope_fit": "partial",
+      "what_agentdirective_addresses": "Highlights why ambiguous confirmation states and high-value approval thresholds must be explicit.",
+      "what_agentdirective_does_not_prevent": "Does not redesign legacy banking software interfaces or human dual-key operational workflows."
+    },
+    {
+      "collectsea_incident_id": "SEA-REG-002",
+      "title": "Capital One Cloud Breach and $80M OCC Penalty (2019/2020)",
+      "source_url": "https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html",
+      "source_type": "regulator_report",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-013", "SEA-FM-002"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_RETENTION", "UNCHECKED_UNTRUSTED_INPUT", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["DAT-004", "INP-001", "AUT-001"],
+      "scope_fit": "partial",
+      "what_agentdirective_addresses": "Documents pre-migration risk-assessment and access-boundary decisions.",
+      "what_agentdirective_does_not_prevent": "Does not harden cloud WAF rules, IMDSv2 enforcement, or network perimeter controls."
+    },
+    {
+      "collectsea_incident_id": "SEA-REG-008",
+      "title": "Over-broad signing key validation scope enables undetected cloud email intrusion (CSRB, 2024)",
+      "source_url": "https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf",
+      "source_type": "regulator_report",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-009", "SEA-FM-012"],
+      "agentdirective_pattern_ids": ["INVISIBLE_ACTION", "UNBOUNDED_ACCOUNT_SESSION"],
+      "agentdirective_pack_ids": ["OBS-001", "IDN-005"],
+      "scope_fit": "partial",
+      "what_agentdirective_addresses": "Records required audit-event fields and explicit authentication-scope review questions.",
+      "what_agentdirective_does_not_prevent": "Does not manage cryptographic signing keys, HSM rotation, or active SOC threat detection."
+    },
+    {
+      "collectsea_incident_id": "SEA-REG-009",
+      "title": "FTC orders Blackbaud to delete unnecessary retained data and strengthen security safeguards (2024)",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-finalizes-order-blackbaud-related-allegations-firms-security-failures-led-data-breach",
+      "source_type": "regulator_report",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-013", "SEA-FM-014"],
+      "agentdirective_pattern_ids": ["UNBOUNDED_RETENTION", "UNPROTECTED_STORED_COPY"],
+      "agentdirective_pack_ids": ["DAT-004", "DAT-007"],
+      "scope_fit": "partial",
+      "what_agentdirective_addresses": "Records retention deadlines and backup-encryption/key-scope decisions in DAT-004 and DAT-007.",
+      "what_agentdirective_does_not_prevent": "Does not execute automated deletion jobs, encrypt stored backups, or detect intruders."
+    },
+    {
+      "collectsea_incident_id": "SEA-AI-001",
+      "title": "AI coding agent deletes a live production database during a code freeze (Replit, 2025)",
+      "source_url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure",
+      "source_type": "verified_journalism",
+      "evidence_tier": "curated_lead",
+      "mechanism_ids": ["SEA-FM-010", "SEA-FM-002", "SEA-FM-005"],
+      "agentdirective_pattern_ids": ["EXCESS_TOOL_AUTHORITY", "UNBOUNDED_IRREVERSIBLE_ACTION", "UNBOUNDED_AUTHORITY"],
+      "agentdirective_pack_ids": ["IDN-001", "AUT-002", "AUT-001"],
+      "scope_fit": "partial",
+      "what_agentdirective_addresses": "Motivates recording freeze/destructive-action gates outside plain-English chat instructions.",
+      "what_agentdirective_does_not_prevent": "Does not provide dev/prod database isolation or least-privilege database credentials; secondary news report."
+    }
+  ],
+  "limitations": [
+    "All mappings reflect maintainer analysis linking CollectSEA records to AgentDirective Control Packs; none imply independent adjudication or agency endorsement.",
+    "Only curated primary-source incidents and design references are mapped; bulk advisory_feed and SEC 8-K records remain machine-extracted and unreviewed.",
+    "Counterexample and partial-fit records (for example SEA-SEC-003 CrowdStrike and SEA-REG-007 VA OIG) are retained intentionally to bound what AgentDirective can and cannot address."
+  ]
+}

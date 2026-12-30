@@ -23,6 +23,15 @@
       "source_refs": [
         "GUIDANCE_AI_CONTENT_BOUNDARY"
       ]
+    },
+    {
+      "id": "FACT_ECHOLEAK_2025",
+      "kind": "disclosed_fact",
+      "statement": "Public vulnerability reporting on CVE-2025-32711 (EchoLeak, CollectSEA SEA-AI-005) described a zero-click indirect prompt injection where crafted external email content could trigger unintended data exfiltration in an AI assistant.",
+      "source_refs": [
+        "INC_ECHOLEAK_COPILOT_2025",
+        "COLLECTSEA_FAILURE_KB"
+      ]
     }
   ],
   "control_implications": [

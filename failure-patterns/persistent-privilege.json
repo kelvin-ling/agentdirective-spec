@@ -23,6 +23,15 @@
       "source_refs": [
         "GUIDANCE_LEAST_AUTHORITY"
       ]
+    },
+    {
+      "id": "ANALOGY_EXPIRED_TEMP_LIMIT",
+      "kind": "analogy",
+      "statement": "Temporary spending-limit raises that never revert after expiration (DOT OIG FI2026038, CollectSEA SEA-REG-006) exhibit the same persistence defect as standing privileged credentials.",
+      "source_refs": [
+        "INC_DOT_OIG_DELEGATED_AUTHORITY_2026",
+        "COLLECTSEA_FAILURE_KB"
+      ]
     }
   ],
   "control_implications": [

@@ -118,7 +118,7 @@
       "title": "In the Matter of Knight Capital Americas LLC",
       "publisher": "U.S. Securities and Exchange Commission",
       "source_type": "incident_fact",
-      "url": "https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf",
+      "url": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf",
       "citation": "SEC Release No. 34-70694, Admin. Proc. File No. 3-15570 (Oct. 16, 2013), In the Matter of Knight Capital Americas LLC.",
       "scope": "Official administrative findings describing a 2012 production trading-system deployment that left obsolete code active on one server, causing erroneous orders and over $460 million in losses in 45 minutes.",
       "accessed_at": "2026-08-10T00:00:00Z",
@@ -181,13 +181,13 @@
     },
     {
       "source_id": "INC_RETENTION_ENFORCEMENT_2024",
-      "title": "FTC Order Will Require Blackbaud to Delete Unnecessary Data, Boost Safeguards",
+      "title": "FTC Finalizes Order with Blackbaud Over Lax Security Practices",
       "publisher": "Federal Trade Commission",
       "source_type": "incident_fact",
-      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-require-blackbaud-delete-unnecessary-data-boost-safeguards-settle-charges-its-lax",
-      "citation": "Federal Trade Commission Press Release (Feb. 2024), FTC Order Will Require Blackbaud to Delete Unnecessary Data, Boost Safeguards.",
-      "scope": "Official regulatory order requiring deletion of data retained longer than necessary across the systems where it was found, following a breach connected to over-retention.",
-      "accessed_at": "2026-08-10T00:00:00Z",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-finalizes-order-blackbaud-related-allegations-firms-security-failures-led-data-breach",
+      "citation": "Federal Trade Commission Press Release (May 20, 2024; following Feb. 1, 2024 proposed order), FTC Finalizes Order with Blackbaud.",
+      "scope": "Official final regulatory order requiring deletion of unnecessary personal data and stronger security safeguards after a 2020 ransomware attack. Note: ftc.gov returns HTTP 403 to automated curl clients; URL verified via search/redirect.",
+      "accessed_at": "2026-12-30T00:00:00Z",
       "status": "active"
     },
     {
@@ -199,6 +199,61 @@
       "citation": "Wiz Research (2021), ChaosDB Explained: Azure's Cosmos DB Vulnerability Walkthrough.",
       "scope": "Independent security research describing how a managed database feature allowed one tenant's credentials to be used to access other tenants' data across a shared cloud platform.",
       "accessed_at": "2026-08-10T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_DOT_OIG_DELEGATED_AUTHORITY_2026",
+      "title": "Purchase Card Audit Final Report (FI2026038)",
+      "publisher": "U.S. Department of Transportation Office of Inspector General",
+      "source_type": "incident_fact",
+      "url": "https://www.oig.dot.gov/sites/default/files/library-items/Purchase%20Card%20Audit%20Final%20Report.pdf",
+      "citation": "DOT OIG Report FI2026038 (Sept. 28, 2026), Purchase Card Audit Final Report, pp. 6-7, 10.",
+      "scope": "Official audit report finding six spending-limit record mismatches, including three temporary raises from 2018, 2021, and 2022 that never reverted, and 17 purchases ($69,674) lacking documented prior approval. Conventional administration, not AI coding.",
+      "accessed_at": "2026-12-30T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_VA_OIG_AUTOMATED_AWARDS_2021",
+      "title": "VA OIG Report 20-01099-249",
+      "publisher": "U.S. Department of Veterans Affairs Office of Inspector General",
+      "source_type": "incident_fact",
+      "url": "https://www.vaoig.gov/sites/default/files/reports/2021-12/VAOIG-20-01099-249.pdf",
+      "citation": "VA OIG Report 20-01099-249 (Dec. 8, 2021), pp. ii, 8-9, 16-18.",
+      "scope": "Official audit report finding automated payment logic omitted approved visit counts absent from the upstream data feed. Scope-boundary reference showing threshold checks alone do not catch upstream feed omissions.",
+      "accessed_at": "2026-12-30T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_ZILLOW_ALGORITHMIC_PURCHASING_2021",
+      "title": "Zillow Group Form 8-K (Wind-Down of Zillow Offers, Nov. 2, 2021)",
+      "publisher": "U.S. Securities and Exchange Commission (Zillow Group)",
+      "source_type": "incident_fact",
+      "url": "https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/z-20211102.htm",
+      "citation": "Zillow Group Form 8-K (Nov. 2, 2021), SEC EDGAR.",
+      "scope": "Public Form 8-K filing disclosing wind-down of algorithmic home-buying operations after pricing-model forecasting errors; motivates hard external limits while acknowledging model drift is out of scope.",
+      "accessed_at": "2026-12-30T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "INC_ECHOLEAK_COPILOT_2025",
+      "title": "EchoLeak: Zero-Click AI Vulnerability Exposes Microsoft 365 Copilot (CVE-2025-32711)",
+      "publisher": "The Hacker News",
+      "source_type": "technical_research",
+      "url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html",
+      "citation": "The Hacker News (June 2025), reporting CVE-2025-32711 (EchoLeak).",
+      "scope": "Public reporting of a zero-click indirect prompt injection vulnerability affecting Microsoft 365 Copilot; illustrates why external text must remain data outside instruction and tool-authority channels.",
+      "accessed_at": "2026-12-30T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "source_id": "COLLECTSEA_FAILURE_KB",
+      "title": "CollectSEA Real-World Failure Knowledge Base",
+      "publisher": "CollectSEA",
+      "source_type": "technical_research",
+      "url": "https://collectsea.com",
+      "citation": "CollectSEA failure knowledge base and canonical crosswalk (snapshot 2026.12.30).",
+      "scope": "Companion real-world failure knowledge base supplying source-linked incident leads and mechanism classifications that ground AgentDirective Control Packs. Records remain unreviewed machine_extracted summaries unless independently adjudicated.",
+      "accessed_at": "2026-12-30T00:00:00Z",
       "status": "active"
     }
   ]

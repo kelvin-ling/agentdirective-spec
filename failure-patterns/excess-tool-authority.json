@@ -24,6 +24,14 @@
       "source_refs": [
         "GUIDANCE_LEAST_AUTHORITY"
       ]
+    },
+    {
+      "id": "ANALOGY_COLLECTSEA_MCP_SCOPE",
+      "kind": "analogy",
+      "statement": "CollectSEA maps excessive AI tool authority (SEA-FM-010) and indirect prompt injection across MCP servers (SEA-AI-003, SEA-AI-004) to IDN-001 explicit tool allowlists and AI-001/AI-002 external validation gates.",
+      "source_refs": [
+        "COLLECTSEA_FAILURE_KB"
+      ]
     }
   ],
   "control_implications": [

@@ -23,6 +23,14 @@
       "source_refs": [
         "GUIDANCE_RELIABILITY"
       ]
+    },
+    {
+      "id": "ANALOGY_COLLECTSEA_FM001",
+      "kind": "analogy",
+      "statement": "CollectSEA classifies ambiguous-retry duplication as SEA-FM-001 and links it directly to REL-002 and AUT-001 duplicate/conflict checks (grounded in engineering design reference SEA-POST-001, not an incident).",
+      "source_refs": [
+        "COLLECTSEA_FAILURE_KB"
+      ]
     }
   ],
   "control_implications": [

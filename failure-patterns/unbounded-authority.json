@@ -23,11 +23,24 @@
       "kind": "analogy",
       "statement": "Duplicate or repeated external actions are an analogous failure class when retries are not idempotent.",
       "source_refs": ["RESEARCH_IDEMPOTENCY"]
+    },
+    {
+      "id": "FACT_DOT_OIG_EXPIRY_DRIFT",
+      "kind": "disclosed_fact",
+      "statement": "A 2026 U.S. Department of Transportation OIG audit (FI2026038) found six purchase-card spending-limit mismatches between recorded limits and the bank system, including three temporary raises from 2018, 2021, and 2022 that expired without restoring the original limit (CollectSEA SEA-REG-006).",
+      "source_refs": ["INC_DOT_OIG_DELEGATED_AUTHORITY_2026", "COLLECTSEA_FAILURE_KB"]
+    },
+    {
+      "id": "ANALOGY_ZILLOW_AUTOMATED_LIMITS",
+      "kind": "analogy",
+      "statement": "Zillow's 2021 SEC Form 8-K disclosed unwinding automated home-buying after pricing-model forecast errors; hard action ceilings can bound exposure but do not detect model drift (CollectSEA SEA-SEC-011).",
+      "source_refs": ["INC_ZILLOW_ALGORITHMIC_PURCHASING_2021", "COLLECTSEA_FAILURE_KB"]
     }
   ],
   "control_implications": ["AUT-001", "OBS-001"],
   "limitations": [
     "This pattern does not establish that a particular control would have prevented a particular incident.",
+    "Single-request limit checks do not detect missing upstream feed fields (such as CollectSEA SEA-REG-007, VA OIG 20-01099-249) or cumulative cross-request totals.",
     "Applicability still depends on the confirmed architecture characteristics and user decisions."
   ]
 }

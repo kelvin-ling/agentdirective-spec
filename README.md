@@ -16,7 +16,7 @@ what to build and what to test before an agent writes the code.
 | `failure-patterns/` | Grounding records separating disclosed fact, supported interpretation and analogy |
 | `evidence/` | Evidence source registry |
 | `characteristics/` | Characteristic taxonomy and the deterministic signal dictionary |
-| `coverage/` | Covered and open control areas, and a partial MITRE ATT&CK crosswalk |
+| `coverage/` | Covered and open control areas, a partial MITRE ATT&CK crosswalk, and the 14-mechanism / 16-incident CollectSEA failure crosswalk (`collectsea-crosswalk.json`) |
 | `benchmarks/` | Benchmark scenarios and published results, including the sealed holdout |
 | `schemas/` | JSON Schemas for packs, directives, status files and reports |
 
@@ -33,7 +33,7 @@ Packs are design guidance, not certification, compliance or proof of safety.
 | `AI-002` | Model Output Validation | 1.0.0 | review |
 | `AI-003` | High-Consequence Model Review | 1.0.0 | review |
 | `AI-004` | Grounded Model Output and Instruction Separation | 1.0.0 | review |
-| `AUT-001` | Bounded Autonomous Action | 1.3.0 | review |
+| `AUT-001` | Bounded Autonomous Action | 1.4.0 | review |
 | `AUT-002` | Bounded Irreversible and Bulk Action | 1.1.0 | review |
 | `AUT-003` | Cost and Quota Boundary | 1.0.0 | review |
 | `AUT-004` | Automated Work Completeness and Accuracy | 1.0.0 | review |
@@ -84,9 +84,7 @@ labeler before viewing new outcomes.
 
 ## Known issues
 
-- The FTC press release cited as `INC_RETENTION_ENFORCEMENT_2024` returned "page
-  not found" on 2026-12-22. An archived copy is at
-  https://web.archive.org/web/20261119031321/https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-require-blackbaud-delete-unnecessary-data-boost-safeguards-settle-charges-its-lax
+- `INC_RETENTION_ENFORCEMENT_2024` (FTC Blackbaud) was updated from the Feb. 2024 proposed-order URL (404 on 2026-12-22; archived at https://web.archive.org/web/20261119031321/https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-require-blackbaud-delete-unnecessary-data-boost-safeguards-settle-charges-its-lax) to the May 20, 2024 final order URL (`https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-finalizes-order-blackbaud-related-allegations-firms-security-failures-led-data-breach`). Automated `curl` requests to `ftc.gov` receive HTTP `403` from bot filtering.
 
 ## Corrections and reviews
 
