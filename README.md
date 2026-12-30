@@ -33,7 +33,7 @@ Packs are design guidance, not certification, compliance or proof of safety.
 | `AI-002` | Model Output Validation | 1.0.0 | review |
 | `AI-003` | High-Consequence Model Review | 1.0.0 | review |
 | `AI-004` | Grounded Model Output and Instruction Separation | 1.0.0 | review |
-| `AUT-001` | Bounded Autonomous Action | 1.2.0 | review |
+| `AUT-001` | Bounded Autonomous Action | 1.3.0 | review |
 | `AUT-002` | Bounded Irreversible and Bulk Action | 1.1.0 | review |
 | `AUT-003` | Cost and Quota Boundary | 1.0.0 | review |
 | `AUT-004` | Automated Work Completeness and Accuracy | 1.0.0 | review |

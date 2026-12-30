@@ -11,6 +11,7 @@
     "status_version": { "$ref": "#/$defs/semver" },
     "directive_id": { "type": "string", "pattern": "^AD-[A-Z0-9]{6,32}$" },
     "directive_version": { "$ref": "#/$defs/semver" },
+    "directive_digest": { "$ref": "#/$defs/digest", "description": "Content digest of the directive this report was written for, copied from its integrity.canonical_digest. It shows which content is meant, not who wrote the report or whether it is true." },
     "reporting_basis": { "const": "agent_reported" },
     "reporting_agent": { "type": "string", "minLength": 1, "maxLength": 160 },
     "repository_revision": { "type": "string", "minLength": 1, "maxLength": 200 },

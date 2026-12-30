@@ -8,9 +8,10 @@ Branch: `spec/v0.2.0-aut001-and-evidence-reconciliation`.
 
 | Artifact | Base (`88d3a3d`) | Local branch | Reason |
 | --- | --- | --- | --- |
-| `packs/AUT-001.yaml` | `1.1.0` (`review`) | `1.2.0` (`review`) | Removed unconditional `unit: "USD"` and dollar `choices` from `AUT-001-Q1`; requires explicit 8 boundary dimensions (what is limited, by whom, unit, currency when financial, scope, comparator, effective policy version, treatment at equality). Status remains `review` (`not_independent`). |
+| `packs/AUT-001.yaml` | `1.1.0` (`review`) | `1.3.0` (`review`) | Removed unconditional `unit: "USD"` and dollar `choices` from `AUT-001-Q1`; requires explicit 8 boundary dimensions, plus scenarios `AUT-001-V4` (exact limit) and `AUT-001-V5` (reused key with different amount). Status remains `review` (`not_independent`). |
+| `schemas/control-status-v1.schema.json` | v1 (no `directive_digest`) | v1 (optional `directive_digest`) | Binds an agent status report to the directive content digest (`integrity.canonical_digest`). Proves which content is meant, not authorship or truth. |
 | `schemas/evidence-summary-v1.schema.json` | v1 (no `sensitivity`) | v1 (optional `sensitivity` block) | Backward-compatible addition capturing original `87.12%` and post hoc `4.64%` lexical sensitivity alongside exact sample counts (`129`, `BM-014`/`BM-015`/`BM-016`, `276`, `8`). |
-| `README.md` | `AUT-001` `1.1.0` | `AUT-001` `1.2.0` + sensitivity caveat | Mirrors updated pack version and lexical sensitivity disclosure. |
+| `README.md` | `AUT-001` `1.1.0` | `AUT-001` `1.3.0` + sensitivity caveat | Mirrors updated pack version and lexical sensitivity disclosure. |
 
 ## Licensing (unchanged)
 - JSON Schemas: **Apache License 2.0** (`LICENSE`).
@@ -20,7 +21,7 @@ Branch: `spec/v0.2.0-aut001-and-evidence-reconciliation`.
 ## Release facts snapshot (local checkout, undeployed)
 - Control Packs: 34 (`0` released, `34` in review)
 - Published schema contracts: 22 (20 paired valid/invalid fixture gates)
-- `AgentDirective` clean-commit Round 6 test totals: `823` Python tests (no untracked frontier files), `478` edge tests.
+- `AgentDirective` Round 11 verified test totals (`round11/production-integration`): `873` Python tests, `495` edge tests (4-way limit parser agreement: `12,031` cases, `0` disagreements).
 
 ## Benchmark caveats
 - Behavioural benchmark uses a single small local model (`qwen2.5-coder:7b`), not a frontier coding agent.
